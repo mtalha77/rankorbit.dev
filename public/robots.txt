@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rankorbit.dev/sitemap.xml
+
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Crawl-delay: 1

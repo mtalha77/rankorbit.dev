@@ -1,0 +1,331 @@
+/* Isolates the custom-software landing page from the portfolio theme. */
+html.csd-active {
+  font-size: 16px;
+  color-scheme: light;
+  --font-archivo: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-sans: "Geist", Arial, Helvetica, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, monospace;
+  --font-source-serif: "Source Serif 4", ui-serif, Georgia, serif;
+}
+
+html.csd-active body {
+  background: #F5F7F6;
+  color: #0C1013;
+  overflow: hidden;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+html.csd-active h1,
+html.csd-active h2,
+html.csd-active h3,
+html.csd-active h4,
+html.csd-active h5,
+html.csd-active h6,
+html.csd-active .font-heading {
+  font-family: var(--font-archivo), sans-serif;
+}
+
+/* Portfolio scroll containers use a transform, which traps position:fixed inside the page. */
+html.csd-active [data-csd-scroll] {
+  transform: none;
+  scroll-behavior: auto;
+}
+
+/*
+  Book a call (/book) — page scroll on all viewports.
+  body is overflow:hidden sitewide, so this shell MUST be a fixed-height
+  scrollport (100dvh). height:auto grows with content and never scrolls.
+  Do NOT put overflow-y:auto around the HubSpot iframe — that breaks
+  date/time clicks.
+*/
+.csd-root.book-shell-root {
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  min-height: 100dvh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  transform: none !important;
+  -webkit-backface-visibility: visible !important;
+  backface-visibility: visible !important;
+  /* Match /book page surface (not CSD mint wash). */
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+html.dark .csd-root.book-shell-root {
+  background-color: #0a0a0a !important;
+  background-image: none !important;
+}
+
+.book-shell-root .book-layout {
+  height: auto !important;
+  min-height: calc(100dvh - 5rem) !important;
+  overflow: visible !important;
+}
+
+.book-shell-root .book-layout-main {
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+.book-shell-root .book-hs-column {
+  flex: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+.book-shell-root .book-hs-inner {
+  flex: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+/* No panel scroll around iframe — page scroll owns scrolling. */
+.book-shell-root .book-layout-main .book-hs-scroll {
+  flex: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  transform: none !important;
+  -webkit-backface-visibility: visible !important;
+  backface-visibility: visible !important;
+  position: relative;
+  z-index: 1;
+}
+
+.book-shell-root .meetings-iframe-container,
+.book-shell-root .meetings-iframe-container iframe,
+.book-shell-root .book-hs-scroll iframe {
+  pointer-events: auto !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Desktop xl+: full-height sticky testimonials column (previous right-side look). */
+@media (min-width: 1280px) {
+  .book-shell-root .book-layout-aside {
+    position: sticky !important;
+    top: 5rem !important;
+    align-self: flex-start !important;
+    height: calc(100dvh - 5rem) !important;
+    min-height: calc(100dvh - 5rem) !important;
+    max-height: calc(100dvh - 5rem) !important;
+    overflow: hidden !important;
+  }
+
+  .book-shell-root .book-layout-aside > aside {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+}
+
+/*
+  MacBook 13" only (1024–1680 wide, ≤1050 tall — covers More Space).
+  Sticky testimonials column; calendar keeps page-scroll behavior above.
+*/
+@media (min-width: 1024px) and (max-width: 1680px) and (max-height: 1050px) {
+  .book-shell-root .book-layout-aside {
+    display: block !important;
+    width: 300px !important;
+    max-width: 300px !important;
+    flex: 0 0 300px !important;
+    align-self: flex-start !important;
+    position: sticky !important;
+    top: 5rem !important;
+    height: calc(100dvh - 5rem) !important;
+    min-height: calc(100dvh - 5rem) !important;
+    max-height: calc(100dvh - 5rem) !important;
+    overflow: hidden !important;
+  }
+
+  .book-shell-root .book-layout-aside > aside {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .book-shell-root .book-layout-aside figure {
+    max-width: 100% !important;
+    padding: 1.15rem !important;
+  }
+
+  .book-shell-root .book-layout-aside blockquote {
+    font-size: 0.875rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .book-shell-root .book-layout-main {
+    width: auto !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .book-shell-root .book-hs-column {
+    max-width: none !important;
+    width: 100% !important;
+  }
+}
+
+/*
+  Book a call — tablet / mid widths (< xl): stack testimonials under calendar.
+  Width-only (no device aspect). Desktop xl+ keeps side column via Tailwind.
+*/
+@media (min-width: 768px) and (max-width: 1279px) {
+  .csd-root.book-shell-root {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .book-shell-root .book-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: calc(100dvh - 5rem) !important;
+    overflow: visible !important;
+  }
+
+  .book-shell-root .book-layout-main {
+    width: 100% !important;
+    flex: none !important;
+    overflow: visible !important;
+  }
+
+  .book-shell-root .book-layout-aside {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex: none !important;
+    align-self: stretch !important;
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 24rem !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .book-shell-root .book-layout-aside > aside {
+    height: auto !important;
+    min-height: 24rem !important;
+    padding: 2.5rem 1.75rem !important;
+  }
+
+  .book-shell-root .book-layout-aside figure {
+    max-width: min(30rem, 92%) !important;
+    padding: 1.75rem !important;
+  }
+
+  .book-shell-root .book-layout-aside blockquote {
+    font-size: 1.0625rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .book-shell-root .book-hs-scroll {
+    flex: none !important;
+    overflow: visible !important;
+  }
+}
+
+.csd-root {
+  color-scheme: light;
+  min-height: 100dvh;
+  background-color: #F5F7F6;
+  background-image:
+    radial-gradient(860px 520px at 50% 16%, rgba(255, 255, 255, 0.92), transparent 72%),
+    radial-gradient(2200px 1280px at 78% -42%, rgba(5, 255, 133, 0.055), transparent 54%),
+    radial-gradient(1700px 1100px at -28% 118%, rgba(5, 255, 133, 0.03), transparent 58%),
+    linear-gradient(180deg, #F8F8F7 0%, #F5F7F6 100%);
+  background-repeat: no-repeat;
+  color: #0C1013;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.csd-root h1,
+.csd-root h2,
+.csd-root h3,
+.csd-root h4,
+.csd-root h5,
+.csd-root h6 {
+  font-family: var(--font-archivo), sans-serif;
+}
+
+@keyframes csd-faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.csd-active .csd-faq-panel {
+  animation: csd-faq-in 320ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.csd-active .csd-faq-panel {
+    animation: none;
+  }
+}
+
+.csd-nav-link,
+.csd-nav-link:hover,
+.csd-nav-link:focus,
+.csd-nav-link:active,
+.csd-nav-link:visited {
+  color: #0C1013;
+  text-decoration: none;
+}
+
+.csd-nav-link-label {
+  font-weight: 500;
+  color: #0C1013;
+}
+
+@media (hover: hover) {
+  .csd-nav-link:hover .csd-nav-link-label {
+    font-weight: 600;
+  }
+}
+
+@property --csd-ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.csd-call-ring {
+  border-radius: 9999px;
+  background: conic-gradient(
+    from var(--csd-ring-angle),
+    #05FF85 0deg,
+    #0C1013 100deg,
+    #555555 180deg,
+    #b8ffe0 270deg,
+    #05FF85 360deg
+  );
+  animation: csd-call-ring 2.8s linear infinite;
+}
+
+.csd-call-ring > button {
+  border-radius: 9999px;
+}
+
+@keyframes csd-call-ring {
+  to {
+    --csd-ring-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csd-call-ring {
+    animation: none;
+  }
+}

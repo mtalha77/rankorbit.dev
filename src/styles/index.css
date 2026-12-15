@@ -1,0 +1,471 @@
+@import "tailwindcss";
+
+/* Tailwind v4: `tailwind.config.js` darkMode is ignored with CSS-first setup —
+   wire `dark:` utilities to `.dark` on <html> (next-themes) instead of prefers-color-scheme */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "lenis/dist/lenis.css";
+
+/* RankOrbit design tokens — TS source of truth: `src/lib/design/*`
+   Portfolio + Custom Software palettes stay separate (do not merge greens). */
+:root {
+  --background: #000000;
+  --foreground: #ededed;
+  --primary: #04e885;
+  --purple: #4c29cf;
+  --yellow: #fbb040;
+  --font-glory: "Glory", ui-sans-serif, system-ui, sans-serif;
+  --font-merriweather: "Merriweather", ui-serif, Georgia, serif;
+  --font-archivo: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-sans: "Geist", Arial, Helvetica, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, monospace;
+  --font-source-serif: "Source Serif 4", ui-serif, Georgia, serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: #04e885;
+  --color-purple: #4c29cf;
+  --color-yellow: #fbb040;
+  --font-sans: var(--font-glory), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-merriweather), ui-serif, Georgia, serif;
+  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --animate-iso-ring-spin: iso-ring-spin 24s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Pixel-exact trusted logos loop (distance set via --marquee-distance) */
+@keyframes trusted-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-1 * var(--marquee-distance, 50%)), 0, 0);
+  }
+}
+
+@keyframes trusted-marquee-reverse {
+  from {
+    transform: translate3d(calc(-1 * var(--marquee-distance, 50%)), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iso-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* next-themes: `dark` / `light` on <html> */
+.dark {
+  --background: #000000;
+  --foreground: #ededed;
+}
+
+.light {
+  --background: #f4f4f5;
+  --foreground: #0a0a0a;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Buttery-smooth scrolling site-wide (inherited by all scroll containers) */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  font-size: 17px;
+}
+
+/* Mobile native scroll root — iOS momentum; scroll-auto so snap RAF isn’t fought. */
+[data-portfolio-scroll-root]:not(.lenis) {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+body::-webkit-scrollbar {
+  display: none;
+}
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth, contained scrolling for main scroll areas */
+.overflow-y-auto,
+.overflow-auto {
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+
+/* Admin-only page scroll (portfolio keeps html/body overflow:hidden + Lenis) */
+[data-admin-scroll-root] {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.35) transparent;
+}
+
+[data-admin-scroll-root]::-webkit-scrollbar {
+  display: block;
+  width: 10px;
+}
+
+[data-admin-scroll-root]::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+[data-admin-scroll-root]::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Lenis owns wheel/touch lerp — CSS smooth on the same node feels sticky/jumpy */
+.lenis {
+  scroll-behavior: auto !important;
+  -webkit-overflow-scrolling: auto;
+  overscroll-behavior-y: contain;
+  /* Keep touch gestures vertical so Lenis syncTouch stays responsive */
+  touch-action: pan-y;
+}
+
+/* Promote scroll containers on fine pointers only.
+   On touch, translateZ(0) often kills iOS momentum / sticky smoothness.
+   Skip any scroll parent that contains an iframe — translateZ breaks iframe
+   pointer hit-testing (HubSpot meeting dates/times stop receiving clicks). */
+@media (pointer: fine) {
+  .overflow-y-auto:not(:has(iframe)):not(:has(.meetings-iframe-container)),
+  .overflow-auto:not(:has(iframe)):not(:has(.meetings-iframe-container)) {
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}
+
+/* Explicit undo if a transformed ancestor still wraps the meetings embed */
+.meetings-iframe-container,
+.meetings-iframe-container iframe {
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Book HubSpot panel — no nested scroll (page scrolls on .book-shell-root) */
+.book-hs-scroll {
+  overflow: visible;
+  transform: none;
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+
+/*
+  Landing CTA swipe — static bright green; hover reveals brand gradient.
+  Use on filled primary buttons; .cssbuttons-io-outline for bordered secondaries.
+*/
+.cssbuttons-io {
+  /* Hover reveal — keep the dark edge soft (not near-black) */
+  --btn-gradient: linear-gradient(
+    90deg,
+    #05ff85 0%,
+    #2ee089 45%,
+    #1aad68 100%
+  );
+  position: relative;
+  font-family: inherit;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+  border-radius: 9999px;
+  cursor: pointer;
+  border: none !important;
+  outline: none;
+  color: #0c1013;
+  overflow: hidden;
+  background: var(--btn-gradient);
+  isolation: isolate;
+}
+
+.cssbuttons-io:hover,
+.cssbuttons-io:focus,
+.cssbuttons-io:active {
+  border: none !important;
+  outline: none;
+  color: #0c1013;
+}
+
+.cssbuttons-io svg {
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.35em;
+  flex-shrink: 0;
+}
+
+.cssbuttons-io > span {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.cssbuttons-io::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 100%;
+  z-index: 0;
+  background: #05ff85;
+  transform: skew(30deg);
+  transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+}
+
+.cssbuttons-io:hover::before {
+  transform: translate3d(100%, 0, 0);
+}
+
+.cssbuttons-io:active {
+  transform: scale(0.95);
+}
+
+/* Same as primary — kept for Contact us FAB className compatibility */
+.cssbuttons-io-bright {
+  color: #0c1013;
+}
+
+.cssbuttons-io-bright:hover {
+  color: #0c1013;
+}
+
+/* Outline secondary — border color via utilities; gradient wipe on hover */
+.cssbuttons-io-outline {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9999px;
+  cursor: pointer;
+  background: transparent;
+  border-width: 1.5px;
+  border-style: solid;
+  font-weight: 500 !important;
+  transition: color 0.35s, border-color 0.35s;
+}
+
+.cssbuttons-io-outline > span {
+  position: relative;
+  z-index: 10;
+  transition: color 0.35s;
+}
+
+.cssbuttons-io-outline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #f3f3f3 45%,
+    #e8e8e8 100%
+  );
+  transform: skew(30deg) translate3d(-110%, 0, 0);
+  transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+}
+
+.cssbuttons-io-outline:hover::before {
+  transform: skew(30deg) translate3d(0, 0, 0);
+}
+
+.cssbuttons-io-outline:hover {
+  color: #0c1013;
+}
+
+.cssbuttons-io-outline:active {
+  transform: scale(0.95);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-glory), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-ambient), ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes banner-slide {
+  from {
+    right: -25vw;
+  }
+  to {
+    right: 125vw;
+  }
+}
+
+.banner-section .rainbow {
+  height: 100vh;
+  width: 0;
+  top: 0;
+  position: absolute;
+  transform: rotate(10deg);
+  transform-origin: top right;
+  animation-name: banner-slide;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.banner-section .rainbow:nth-child(6n+1) {
+  box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(232 121 249), 0 0 50px 25px rgb(96 165 250), 50px 0 50px 25px rgb(94 234 212), 130px 0 80px 40px white;
+}
+.banner-section .rainbow:nth-child(6n+2) {
+  box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(232 121 249), 0 0 50px 25px rgb(94 234 212), 50px 0 50px 25px rgb(96 165 250), 130px 0 80px 40px white;
+}
+.banner-section .rainbow:nth-child(6n+3) {
+  box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(94 234 212), 0 0 50px 25px rgb(232 121 249), 50px 0 50px 25px rgb(96 165 250), 130px 0 80px 40px white;
+}
+.banner-section .rainbow:nth-child(6n+4) {
+  box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(94 234 212), 0 0 50px 25px rgb(96 165 250), 50px 0 50px 25px rgb(232 121 249), 130px 0 80px 40px white;
+}
+.banner-section .rainbow:nth-child(6n+5) {
+  box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(96 165 250), 0 0 50px 25px rgb(94 234 212), 50px 0 50px 25px rgb(232 121 249), 130px 0 80px 40px white;
+}
+.banner-section .rainbow:nth-child(6n+6) {
+  box-shadow: -130px 0 80px 40px white, -50px 0 50px 25px rgb(96 165 250), 0 0 50px 25px rgb(232 121 249), 50px 0 50px 25px rgb(94 234 212), 130px 0 80px 40px white;
+}
+
+.banner-section .rainbow:nth-child(1) { animation-duration: 44.1s; animation-delay: -1.8s; }
+.banner-section .rainbow:nth-child(2) { animation-duration: 43.2s; animation-delay: -3.6s; }
+.banner-section .rainbow:nth-child(3) { animation-duration: 42.3s; animation-delay: -5.4s; }
+.banner-section .rainbow:nth-child(4) { animation-duration: 41.4s; animation-delay: -7.2s; }
+.banner-section .rainbow:nth-child(5) { animation-duration: 40.5s; animation-delay: -9s; }
+.banner-section .rainbow:nth-child(6) { animation-duration: 39.6s; animation-delay: -10.8s; }
+.banner-section .rainbow:nth-child(7) { animation-duration: 38.7s; animation-delay: -12.6s; }
+.banner-section .rainbow:nth-child(8) { animation-duration: 37.8s; animation-delay: -14.4s; }
+.banner-section .rainbow:nth-child(9) { animation-duration: 36.9s; animation-delay: -16.2s; }
+.banner-section .rainbow:nth-child(10) { animation-duration: 36s; animation-delay: -18s; }
+.banner-section .rainbow:nth-child(11) { animation-duration: 35.1s; animation-delay: -19.8s; }
+.banner-section .rainbow:nth-child(12) { animation-duration: 34.2s; animation-delay: -21.6s; }
+.banner-section .rainbow:nth-child(13) { animation-duration: 33.3s; animation-delay: -23.4s; }
+.banner-section .rainbow:nth-child(14) { animation-duration: 32.4s; animation-delay: -25.2s; }
+.banner-section .rainbow:nth-child(15) { animation-duration: 31.5s; animation-delay: -27s; }
+.banner-section .rainbow:nth-child(16) { animation-duration: 30.6s; animation-delay: -28.8s; }
+.banner-section .rainbow:nth-child(17) { animation-duration: 29.7s; animation-delay: -30.6s; }
+.banner-section .rainbow:nth-child(18) { animation-duration: 28.8s; animation-delay: -32.4s; }
+.banner-section .rainbow:nth-child(19) { animation-duration: 27.9s; animation-delay: -34.2s; }
+.banner-section .rainbow:nth-child(20) { animation-duration: 27s; animation-delay: -36s; }
+.banner-section .rainbow:nth-child(21) { animation-duration: 26.1s; animation-delay: -37.8s; }
+.banner-section .rainbow:nth-child(22) { animation-duration: 25.2s; animation-delay: -39.6s; }
+.banner-section .rainbow:nth-child(23) { animation-duration: 24.3s; animation-delay: -41.4s; }
+.banner-section .rainbow:nth-child(24) { animation-duration: 23.4s; animation-delay: -43.2s; }
+.banner-section .rainbow:nth-child(25) { animation-duration: 22.5s; animation-delay: -45s; }
+
+.banner-section .h {
+  box-shadow: 0 0 50vh 40vh white;
+  width: 100%;
+  height: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.banner-section .v {
+  box-shadow: 0 0 35vw 25vw white;
+  width: 0;
+  height: 100%;
+  bottom: 0;
+  left: 0;
+}
+
+/* Cursor-follow glow – smooth transform; visible by default */
+.banner-glow {
+  opacity: 1;
+  transition: opacity 0.2s ease-out;
+}
+@media (pointer: coarse) {
+  .banner-glow {
+    opacity: 0.5;
+  }
+}
+
+.slides.is-sliding {
+  background: #171717;
+  transition: background 0.3s cubic-bezier(0.99, 1, 0.92, 1);
+}
+
+.slides.is-sliding .slide__figure {
+  transform: scale(0.8);
+  transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.slide__title .title-line__span {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 140%, 0);
+  transition: transform 0.4s ease, opacity 0.8s ease;
+  color: inherit;
+}
+
+.slide__title .title-line:nth-child(1) .title-line__span {
+  transition-delay: 0.15s;
+}
+
+.slide__title .title-line:nth-child(2) .title-line__span {
+  transition-delay: 0.3s;
+}
+
+.slide.is-active .slide__title .title-line__span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.1s ease;
+}
+
+.slide.is-active .slide__title .title-line:nth-of-type(2n) .title-line__span {
+  transition-delay: 0.2s;
+}

@@ -1,0 +1,165 @@
+/* Isolates the custom-software landing page from the portfolio theme. */
+html.csd-active {
+  font-size: 16px;
+  color-scheme: light;
+}
+
+html.csd-active body {
+  background: #F5F7F6;
+  color: #0C1013;
+  overflow: hidden;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+html.csd-active h1,
+html.csd-active h2,
+html.csd-active h3,
+html.csd-active h4,
+html.csd-active h5,
+html.csd-active h6,
+html.csd-active .font-heading {
+  font-family: var(--font-archivo), sans-serif;
+}
+
+html.csd-active .font-feature {
+  font-family: var(--font-source-serif), "Iowan Old Style", "Palatino Linotype",
+    Palatino, Georgia, serif;
+}
+
+/* Portfolio scroll containers use a transform, which traps position:fixed inside the page. */
+html.csd-active [data-csd-scroll] {
+  transform: none;
+  scroll-behavior: auto;
+}
+
+.csd-root {
+  color-scheme: light;
+  min-height: 100dvh;
+  background-color: #F5F7F6;
+  background-image:
+    radial-gradient(860px 520px at 50% 16%, rgba(255, 255, 255, 0.92), transparent 72%),
+    radial-gradient(2200px 1280px at 78% -42%, rgba(5, 255, 133, 0.055), transparent 54%),
+    radial-gradient(1700px 1100px at -28% 118%, rgba(5, 255, 133, 0.03), transparent 58%),
+    linear-gradient(180deg, #F8F8F7 0%, #F5F7F6 100%);
+  background-repeat: no-repeat;
+  color: #0C1013;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.csd-root h1,
+.csd-root h2,
+.csd-root h3,
+.csd-root h4,
+.csd-root h5,
+.csd-root h6 {
+  font-family: var(--font-archivo), sans-serif;
+}
+
+.csd-root .font-feature {
+  font-family: var(--font-source-serif), "Iowan Old Style", "Palatino Linotype",
+    Palatino, Georgia, serif;
+}
+
+@keyframes csd-faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.csd-active .csd-faq-panel {
+  animation: csd-faq-in 320ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.csd-active .csd-faq-panel {
+    animation: none;
+  }
+}
+
+.csd-nav-link,
+.csd-nav-link:hover,
+.csd-nav-link:focus,
+.csd-nav-link:active,
+.csd-nav-link:visited {
+  color: #0C1013;
+  text-decoration: none;
+}
+
+.csd-nav-link-label {
+  font-weight: 500;
+  color: #0C1013;
+}
+
+@media (hover: hover) {
+  .csd-nav-link:hover .csd-nav-link-label {
+    font-weight: 600;
+  }
+}
+
+@property --csd-ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.csd-call-ring {
+  border-radius: 9999px;
+  background: conic-gradient(
+    from var(--csd-ring-angle),
+    #05FF85 0deg,
+    #0C1013 100deg,
+    #555555 180deg,
+    #b8ffe0 270deg,
+    #05FF85 360deg
+  );
+  animation: csd-call-ring 2.8s linear infinite;
+}
+
+.csd-call-ring > button {
+  border-radius: 9999px;
+}
+
+@keyframes csd-call-ring {
+  to {
+    --csd-ring-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csd-call-ring {
+    animation: none;
+  }
+
+  .hire-pillar-icon {
+    animation: none;
+  }
+}
+
+@keyframes hire-pillar-pulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.hire-pillar-icon {
+  animation: hire-pillar-pulse 2.6s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hire-pillar-icon-delay-1 {
+  animation-delay: 0.35s;
+}
+
+.hire-pillar-icon-delay-2 {
+  animation-delay: 0.7s;
+}

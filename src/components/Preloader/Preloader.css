@@ -1,0 +1,275 @@
+html.alux-loader-lock,
+body.alux-loader-lock {
+  overflow: hidden !important;
+  height: 100% !important;
+}
+
+/* opacity (not visibility:hidden) so images/videos still load under the overlay */
+html.alux-preloader-active:not(.alux-preloader-seen) #app-shell {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.alux-preloader-seen #alux-preloader {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#alux-preloader {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #050505;
+  z-index: 999999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#alux-preloader:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 70px 70px;
+  opacity: 0.35;
+}
+
+#alux-preloader:after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.12), transparent 42%);
+  opacity: 0;
+  transform: scale(0.65);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+#alux-preloader.alux-complete:after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.alux-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: #050505;
+  z-index: 2;
+  transition: transform 0.62s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.alux-panel-left {
+  left: 0;
+}
+
+.alux-panel-right {
+  right: 0;
+}
+
+.alux-preloader-content {
+  position: relative;
+  z-index: 5;
+  width: min(90vw, 1200px);
+  height: min(70vh, 720px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.alux-loader-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.alux-loader-small {
+  font-size: clamp(12px, 1vw, 16px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.alux-logo-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(0);
+}
+
+.alux-logo-svg {
+  width: min(96vw, 1180px);
+  height: auto;
+  overflow: visible;
+}
+
+.alux-logo-text {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 132px;
+  font-weight: 900;
+  letter-spacing: -5px;
+  text-transform: none;
+  fill: transparent;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.98;
+  filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  transition:
+    fill 0.6s ease,
+    stroke-width 0.6s ease,
+    filter 0.6s ease,
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  transform-origin: center;
+}
+
+.alux-logo-dev {
+  fill: transparent;
+  stroke: #04e885;
+}
+
+#alux-preloader.alux-complete .alux-logo-text {
+  fill: rgba(255, 255, 255, 0.96);
+  stroke-width: 1.3;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 28px rgba(255, 255, 255, 0.45));
+  transform: scale(1.015);
+}
+
+#alux-preloader.alux-complete .alux-logo-dev {
+  fill: #04e885;
+  stroke: #04e885;
+  stroke-width: 1.3;
+  filter:
+    drop-shadow(0 0 10px rgba(4, 232, 133, 0.85))
+    drop-shadow(0 0 28px rgba(4, 232, 133, 0.45));
+}
+
+.alux-loader-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 25px;
+  align-items: end;
+}
+
+.alux-loader-line {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.alux-loader-progress {
+  width: 10%;
+  height: 100%;
+  background: #ffffff;
+  transition: width 0.18s linear;
+}
+
+.alux-loader-percent {
+  font-size: clamp(60px, 11vw, 150px);
+  line-height: 0.8;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  min-width: 240px;
+  text-align: right;
+}
+
+.alux-loader-meta {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: clamp(10px, 0.8vw, 13px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+#alux-preloader.alux-loaded .alux-panel-left {
+  transform: translateY(-100%);
+}
+
+#alux-preloader.alux-loaded .alux-panel-right {
+  transform: translateY(100%);
+}
+
+#alux-preloader.alux-loaded .alux-preloader-content {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#alux-preloader.alux-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+@media (max-width: 768px) {
+  .alux-preloader-content {
+    width: 88vw;
+    height: 68vh;
+  }
+
+  .alux-loader-top {
+    flex-direction: column;
+  }
+
+  .alux-loader-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .alux-loader-percent {
+    min-width: auto;
+    text-align: left;
+    font-size: clamp(58px, 24vw, 110px);
+  }
+
+  .alux-logo-svg {
+    width: 96vw;
+  }
+
+  .alux-logo-text {
+    font-size: 96px;
+    letter-spacing: -4px;
+    stroke-width: 2.5;
+  }
+
+  .alux-loader-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  #alux-preloader:before {
+    background-size: 42px 42px;
+  }
+
+  .alux-preloader-content {
+    height: 72vh;
+  }
+
+  .alux-logo-text {
+    font-size: 82px;
+    letter-spacing: -3px;
+  }
+}

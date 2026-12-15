@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8EEF4"/>
+      <stop offset="0.45" stop-color="#D5DEE8"/>
+      <stop offset="1" stop-color="#B8C4D1"/>
+    </linearGradient>
+    <linearGradient id="fog" x1="720" y1="200" x2="1920" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#F5F7FA" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#EEF2F6" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="shadeL" x1="0" y1="540" x2="1100" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0C1013" stop-opacity="1"/>
+      <stop offset="0.42" stop-color="#0C1013" stop-opacity="0.92"/>
+      <stop offset="0.72" stop-color="#0C1013" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0C1013" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shadeB" x1="960" y1="700" x2="960" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0C1013" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0C1013" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="bldgA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F6F8"/>
+      <stop offset="1" stop-color="#C5CED8"/>
+    </linearGradient>
+    <linearGradient id="bldgB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9EEF3"/>
+      <stop offset="1" stop-color="#A8B4C1"/>
+    </linearGradient>
+    <linearGradient id="bldgC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DDE4EB"/>
+      <stop offset="1" stop-color="#8E9AAB"/>
+    </linearGradient>
+    <linearGradient id="pyramid" x1="1488" y1="120" x2="1488" y2="980" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.35" stop-color="#E8EDF2"/>
+      <stop offset="1" stop-color="#9AA7B6"/>
+    </linearGradient>
+    <linearGradient id="pyramidShade" x1="1488" y1="200" x2="1620" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7A8796" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#4A5563" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <ellipse cx="1560" cy="320" rx="520" ry="280" fill="#FFFFFF" opacity="0.35"/>
+  <rect width="1920" height="1080" fill="url(#fog)"/>
+
+  <!-- Far ridge / hills -->
+  <path d="M920 820 C1040 760 1180 740 1320 760 C1460 780 1580 820 1720 800 C1820 786 1880 770 1920 760 V1080 H920 Z" fill="#9EABB8" opacity="0.45"/>
+
+  <!-- Mid skyline mass -->
+  <g opacity="0.95">
+    <rect x="980" y="620" width="48" height="360" fill="url(#bldgC)"/>
+    <rect x="1036" y="540" width="70" height="440" fill="url(#bldgB)"/>
+    <rect x="1114" y="580" width="56" height="400" fill="url(#bldgC)"/>
+    <rect x="1180" y="500" width="82" height="480" fill="url(#bldgA)"/>
+    <rect x="1270" y="560" width="64" height="420" fill="url(#bldgB)"/>
+    <rect x="1342" y="480" width="74" height="500" fill="url(#bldgA)"/>
+    <rect x="1650" y="560" width="68" height="420" fill="url(#bldgB)"/>
+    <rect x="1726" y="610" width="52" height="370" fill="url(#bldgC)"/>
+    <rect x="1788" y="540" width="78" height="440" fill="url(#bldgA)"/>
+    <rect x="1874" y="600" width="46" height="380" fill="url(#bldgC)"/>
+  </g>
+
+  <!-- Secondary towers -->
+  <path d="M1220 420 H1288 V980 H1220 Z" fill="url(#bldgA)"/>
+  <path d="M1232 400 H1276 L1288 420 H1220 Z" fill="#F7F9FB"/>
+  <rect x="1410" y="430" width="58" height="550" fill="url(#bldgB)"/>
+  <rect x="1418" y="410" width="42" height="20" fill="#EEF2F6"/>
+  <rect x="1588" y="470" width="54" height="510" fill="url(#bldgC)"/>
+
+  <!-- Transamerica Pyramid -->
+  <path d="M1488 118 L1588 980 H1388 Z" fill="url(#pyramid)"/>
+  <path d="M1488 118 L1588 980 H1488 Z" fill="url(#pyramidShade)"/>
+  <path d="M1488 118 L1488 980" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Wings -->
+  <path d="M1428 520 L1488 420 L1488 560 Z" fill="#D5DDE6" opacity="0.85"/>
+  <path d="M1548 520 L1488 420 L1488 560 Z" fill="#A7B3C1" opacity="0.75"/>
+  <!-- Spire -->
+  <path d="M1488 70 L1492 118 H1484 Z" fill="#F8FAFC"/>
+  <rect x="1486.5" y="48" width="3" height="28" rx="1" fill="#E8EEF4"/>
+
+  <!-- Foreground low buildings -->
+  <g>
+    <rect x="1080" y="760" width="110" height="220" fill="#8B97A6"/>
+    <rect x="1200" y="800" width="90" height="180" fill="#7A8796"/>
+    <rect x="1300" y="740" width="130" height="240" fill="#697687"/>
+    <rect x="1620" y="780" width="100" height="200" fill="#7E8B9A"/>
+    <rect x="1730" y="820" width="140" height="160" fill="#6B7888"/>
+    <path d="M1400 860 H1620 V1080 H1400 Z" fill="#5C6978"/>
+  </g>
+
+  <!-- Window grid hints (lightweight) -->
+  <g stroke="#0C1013" stroke-opacity="0.06" stroke-width="1">
+    <path d="M1190 520 V960 M1205 520 V960 M1220 520 V960 M1235 520 V960 M1250 520 V960"/>
+    <path d="M1180 560 H1260 M1180 590 H1260 M1180 620 H1260 M1180 650 H1260 M1180 680 H1260"/>
+    <path d="M1350 500 V940 M1365 500 V940 M1380 500 V940 M1395 500 V940"/>
+    <path d="M1660 580 V960 M1675 580 V960 M1690 580 V960"/>
+    <path d="M1800 560 V960 M1815 560 V960 M1830 560 V960 M1845 560 V960"/>
+  </g>
+
+  <!-- Soft atmospheric haze over right city -->
+  <rect x="1050" y="0" width="870" height="1080" fill="#FFFFFF" opacity="0.08"/>
+
+  <!-- Hero readable overlays baked into asset -->
+  <rect width="1920" height="1080" fill="url(#shadeL)"/>
+  <rect width="1920" height="1080" fill="url(#shadeB)"/>
+</svg>

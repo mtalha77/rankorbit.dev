@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { LandingShell } from "@/components/custom-software/landing-shell";
+import "../custom-software-development/landing.css";
+
+export const metadata: Metadata = {
+  title: "RankOrbit — Industries",
+  description:
+    "Custom software for healthcare, platforms, coaches, marketplaces and hospitality. Planned, designed and built by one senior team.",
+};
+
+export default function IndustriesLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <LandingShell bookPath="/industries/book" className="antialiased">
+      {children}
+    </LandingShell>
+  );
+}
