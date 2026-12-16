@@ -6,6 +6,9 @@ import { Footer } from "@/components/Footer/Footer";
 import { toPublicDetail } from "@/lib/blog/map-public";
 import { getBlogBySlug, listPublishedBlogs } from "@/lib/blog/repository";
 import { isMongoConfigured } from "@/lib/mongodb";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { canonical } from "@/lib/seo/metadata";
+import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
 
 type BlogArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -39,6 +42,7 @@ export async function generateMetadata({
     return {
       title: blog.seoTitle || `${blog.title} | Rank Orbit Blog`,
       description: blog.seoDescription || blog.excerpt,
+      alternates: canonical(`/blog/${blog.slug}`),
       openGraph: {
         title: blog.seoTitle || blog.title,
         description: blog.seoDescription || blog.excerpt,
@@ -56,21 +60,38 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
   if (!isMongoConfigured()) notFound();
 
+  let blog: Awaited<ReturnType<typeof getBlogBySlug>> = null;
   try {
-    const blog = await getBlogBySlug(slug, { publishedOnly: true });
-    if (!blog) notFound();
-
-    const post = toPublicDetail(blog);
-
-    return (
-      <>
-        <BlogDetail post={post} />
-        <FinalCTA />
-        <Footer />
-      </>
-    );
+    blog = await getBlogBySlug(slug, { publishedOnly: true });
   } catch (error) {
     console.error("[blog/slug] Failed to load post:", error);
-    notFound();
   }
+  if (!blog) notFound();
+
+  const post = toPublicDetail(blog);
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          articleSchema({
+            path: `/blog/${blog.slug}`,
+            headline: blog.title,
+            description: blog.seoDescription || blog.excerpt,
+            image: blog.coverImage || undefined,
+            datePublished: blog.createdAt,
+            dateModified: blog.updatedAt,
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: blog.title, path: `/blog/${blog.slug}` },
+          ]),
+        ]}
+      />
+      <BlogDetail post={post} />
+      <FinalCTA />
+      <Footer />
+    </>
+  );
 }

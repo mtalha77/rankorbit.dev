@@ -1,0 +1,40 @@
+name: SEO checks
+
+# Runs when Vercel finishes a preview deployment for a branch or pull request.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  seo:
+    if: github.event.deployment_status.state == 'success' && !contains(github.event.deployment.environment, 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PREVIEW_URL: ${{ github.event.deployment_status.target_url }}
+      VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: SEO gate (sitemap, titles, canonicals, H1, schema, links)
+        run: node scripts/seo/check.mjs --base "$PREVIEW_URL" --expect-host https://rankorbit.dev
+
+      - name: Install visual-diff tools
+        run: |
+          npm i --no-save --package-lock=false playwright pixelmatch pngjs
+          npx playwright install --with-deps chromium
+
+      - name: Visual guard (no design change)
+        run: node scripts/seo/visual-diff.mjs --before https://rankorbit.dev --after "$PREVIEW_URL"
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff
+          path: visual-diff/
