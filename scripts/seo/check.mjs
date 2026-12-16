@@ -10,6 +10,10 @@
  * missing description, not exactly one H1, missing or wrong canonical,
  * noindex on a sitemap page, invalid JSON-LD, self-serving review markup,
  * broken internal link.
+ * URL rules (errors): uppercase letters, underscores, spaces or encoded
+ * characters, query strings or fragments, double or edge hyphens, file
+ * extensions. URL warnings: a segment longer than 60 characters, more than
+ * 3 folder levels.
  * Warnings: title/description length, images without alt text.
  *
  * Optional env: VERCEL_BYPASS (Vercel deployment-protection bypass secret).
@@ -56,6 +60,25 @@ if (urls.length === 0) err(`${BASE}/sitemap.xml`, "sitemap has no URLs");
 const robots = await get(`${BASE}/robots.txt`);
 if (robots.status !== 200 || !/Sitemap:\s*\S+/i.test(robots.text)) err(`${BASE}/robots.txt`, "missing or has no Sitemap line");
 
+function checkUrlShape(url) {
+  let u;
+  try {
+    u = new URL(url);
+  } catch {
+    return err(url, "invalid URL");
+  }
+  const path = u.pathname;
+  if (u.search || u.hash) err(url, "query string or fragment in an indexable URL");
+  if (/[A-Z]/.test(path)) err(url, "uppercase letters in URL (use lowercase)");
+  if (path.includes("_")) err(url, "underscore in URL (use hyphens)");
+  if (/%[0-9A-F]{2}|\s/i.test(path)) err(url, "spaces or encoded characters in URL");
+  if (/--|\/-|-\/|-$/.test(path)) err(url, "double or leading/trailing hyphen in URL");
+  if (/\.(html?|php|aspx?)$/i.test(path)) err(url, "file extension in URL");
+  const segments = path.split("/").filter(Boolean);
+  if (segments.length > 3) warn(url, `${segments.length} folder levels (keep it 3 or fewer)`);
+  for (const seg of segments) if (seg.length > 60) warn(url, `long URL segment (${seg.length} chars): ${seg}`);
+}
+
 const titles = new Map();
 const descriptions = new Map();
 const internalLinks = new Set();
@@ -63,6 +86,7 @@ const internalLinks = new Set();
 for (const prodUrl of urls) {
   if (!prodUrl.startsWith(EXPECT_HOST)) err(prodUrl, `sitemap URL is not on ${EXPECT_HOST}`);
   if (prodUrl !== EXPECT_HOST && prodUrl.endsWith("/")) err(prodUrl, "trailing slash in sitemap URL");
+  checkUrlShape(prodUrl);
   const url = toLocal(prodUrl);
   const page = await get(url);
   if (page.status !== 200) {

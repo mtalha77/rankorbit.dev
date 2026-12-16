@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { BlogDetail } from "@/components/BlogPage/BlogDetail";
 import { FinalCTA } from "@/components/FinalCTA/FinalCTA";
 import { Footer } from "@/components/Footer/Footer";
 import { toPublicDetail } from "@/lib/blog/map-public";
-import { getBlogBySlug, listPublishedBlogs } from "@/lib/blog/repository";
+import {
+  getBlogBySlug,
+  getCurrentSlugForPreviousSlug,
+  listPublishedBlogs,
+} from "@/lib/blog/repository";
 import { isMongoConfigured } from "@/lib/mongodb";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { canonical } from "@/lib/seo/metadata";
@@ -66,7 +70,12 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   } catch (error) {
     console.error("[blog/slug] Failed to load post:", error);
   }
-  if (!blog) notFound();
+  if (!blog) {
+    // Old URL of a renamed post: send people and Google to the new one.
+    const movedTo = await getCurrentSlugForPreviousSlug(slug).catch(() => null);
+    if (movedTo) permanentRedirect(`/blog/${movedTo}`);
+    notFound();
+  }
 
   const post = toPublicDetail(blog);
 
