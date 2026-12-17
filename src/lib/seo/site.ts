@@ -26,7 +26,30 @@ export const BRAND = {
     url: "https://rankorbit.com",
     /** The "Rank Orbit" LinkedIn page posts for the marketing agency, so it belongs to the parent. */
     sameAs: ["https://www.linkedin.com/company/rank-orbit/"],
+    legalName: "Rank Orbit LLC",
+    /**
+     * Held by the parent entity, Rank Orbit LLC; scope covers digital marketing
+     * and software development services. Verified on IAF CertSearch 17 Dec 2026.
+     */
+    credential: {
+      name: "ISO/IEC 27001:2022 Information Security Management System",
+      certificateNumber: "305026052098IS",
+      certificationBody: "QRO Certification LLP",
+      verifyUrl: "https://www.iafcertsearch.org/certification/2x5ig5dgCnEUYx7yY6KCHiRF",
+    },
   },
+  /** Founding year of Rank Orbit Dev, confirmed by Talha 17 Dec 2026. */
+  foundingYear: "2023",
+  /** Public team size, confirmed by Talha 17 Dec 2026. */
+  minEmployees: 80,
+  /** Co-founder and blog author, confirmed by Talha 17 Dec 2026. */
+  founders: [
+    {
+      name: "M Talha",
+      jobTitle: "Co-founder",
+      sameAs: ["https://www.linkedin.com/in/mtalha77/"],
+    },
+  ],
   logo: ORGANIZATION.logo,
   email: ORGANIZATION.email,
   telephone: ORGANIZATION.telephone,
@@ -36,6 +59,7 @@ export const BRAND = {
    * listed here so search engines do not merge the two companies.
    */
   sameAs: [
+    "https://www.linkedin.com/company/rankorbitdev/",
     "https://www.facebook.com/rankorbitdev/",
     "https://www.instagram.com/rankorbit.dev/",
     "https://x.com/rankorbitdev",
