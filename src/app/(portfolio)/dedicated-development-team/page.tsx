@@ -4,9 +4,9 @@ import { DedicatedDevelopmentTeamView } from "@/components/DedicatedTeam/Dedicat
 
 export const metadata: Metadata = {
   alternates: canonical("/dedicated-development-team"),
-  title: "Dedicated Development Team | RankOrbit",
+  title: "Dedicated Development Team for Startups | Rank Orbit Dev",
   description:
-    "Hire a dedicated development team to build, ship, and scale your product with RankOrbit — senior engineers, clear ownership, flexible capacity.",
+    "Hire a dedicated development team of senior engineers who join your standups, own features end to end and ship every sprint, with flexible capacity.",
 };
 
 export default function DedicatedDevelopmentTeamPage() {

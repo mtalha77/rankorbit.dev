@@ -4,9 +4,9 @@ import { blogLink, relatedServicesFor } from "./shared";
 export const nextJsDevelopmentContent: ServiceSubPageContent = {
   slug: "next-js-development",
   meta: {
-    title: "Next JS Development Services | Dedicated Next.js Team | RankOrbit",
+    title: "Next.js Development Services | Rank Orbit Dev",
     description:
-      "Dedicated Next.js development team for fast, SEO-ready web applications. Server components, edge rendering, and production delivery from senior RankOrbit engineers.",
+      "Next.js development services for fast, SEO-ready web apps. Server components, edge rendering and production delivery by senior engineers.",
   },
   hero: {
     badge: "Dedicated Development Team",

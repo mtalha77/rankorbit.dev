@@ -4,9 +4,9 @@ import { blogLink } from "./shared";
 export const reactNativeDevelopmentContent: ServiceSubPageContent = {
   slug: "react-native-development",
   meta: {
-    title: "React Native App Development Services | RankOrbit",
+    title: "React Native App Development Services | Rank Orbit Dev",
     description:
-      "One team, one codebase, two polished apps. We build, release, and maintain React Native products that feel native and reach both app stores on the same schedule.",
+      "React Native app development services: one team, one codebase, two polished apps. We build, release and maintain iOS and Android apps together.",
   },
   hero: {
     badge: "Dedicated Development Team",

@@ -42,9 +42,9 @@ const faqs: FaqItem[] = [
 
 export const MVP_PAGE = {
   meta: {
-    title: "MVP Development Services for Startups | RankOrbit",
+    title: "MVP Development Company for Startups | Rank Orbit Dev",
     description:
-      "RankOrbit is an MVP development company that works with founders across time zones. Senior engineers build a lean, working product and launch it within weeks.",
+      "MVP development company for founders. Senior engineers scope, build and launch a working product within weeks, including telehealth and marketplace MVPs.",
   },
   hero: {
     badge: "Services",

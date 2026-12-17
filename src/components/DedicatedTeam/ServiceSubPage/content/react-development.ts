@@ -4,9 +4,9 @@ import { blogLink } from "./shared";
 export const reactDevelopmentContent: ServiceSubPageContent = {
   slug: "react-development",
   meta: {
-    title: "React JS Development Service | RankOrbit",
+    title: "React Development Services | Rank Orbit Dev",
     description:
-      "Our dedicated React JS development team designs and builds React web apps that customers like using and your engineers can keep extending, from the first prototype to a long-running platform.",
+      "React development services for startups and SaaS teams. We build React web apps customers like using and your engineers can keep extending.",
   },
   hero: {
     badge: "Dedicated Development Team",

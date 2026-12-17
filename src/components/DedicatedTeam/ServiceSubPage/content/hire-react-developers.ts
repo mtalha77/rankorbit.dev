@@ -4,9 +4,9 @@ import { blogLink, relatedServicesFor } from "./shared";
 export const hireReactDevelopersContent: ServiceSubPageContent = {
   slug: "hire-react-developers",
   meta: {
-    title: "Hire Dedicated React Developers | RankOrbit",
+    title: "Hire React Developers | Rank Orbit Dev",
     description:
-      "Hire remote React developers who join your standups, own components end-to-end, and ship working software every sprint, with no recruiting delay.",
+      "Hire dedicated React developers who join your standups, own components end to end and ship working software every sprint, with no recruiting delay.",
   },
   hero: {
     badge: "Dedicated Development Team",
