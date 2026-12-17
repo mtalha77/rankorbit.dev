@@ -92,3 +92,14 @@ export function absoluteUrl(path = "/"): string {
   const clean = path === "/" ? "" : `/${path.replace(/^\/+/, "").replace(/\/+$/, "")}`;
   return `${SITE_URL}${clean}`;
 }
+
+/**
+ * Default link-preview image (1200x630) used when a page has no image of its
+ * own: shown when rankorbit.dev links are shared on LinkedIn, X, Slack etc.
+ */
+export const SHARE_IMAGE = {
+  url: "/rankorbit-dev-share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Rank Orbit Dev: from product idea to MVP to scalable product",
+} as const;

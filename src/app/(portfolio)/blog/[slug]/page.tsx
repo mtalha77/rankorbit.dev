@@ -12,6 +12,7 @@ import {
 import { isMongoConfigured } from "@/lib/mongodb";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { canonical } from "@/lib/seo/metadata";
+import { BRAND, SHARE_IMAGE } from "@/lib/seo/site";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
 
 type BlogArticlePageProps = {
@@ -44,14 +45,22 @@ export async function generateMetadata({
       return { title: "Article | Rank Orbit Dev" };
     }
     return {
-      title: blog.seoTitle || `${blog.title} | Rank Orbit Blog`,
+      title: blog.seoTitle || `${blog.title} | Rank Orbit Dev`,
       description: blog.seoDescription || blog.excerpt,
       alternates: canonical(`/blog/${blog.slug}`),
       openGraph: {
         title: blog.seoTitle || blog.title,
         description: blog.seoDescription || blog.excerpt,
-        images: blog.coverImage ? [{ url: blog.coverImage }] : undefined,
+        images: [blog.coverImage ? { url: blog.coverImage } : SHARE_IMAGE],
         type: "article",
+        siteName: BRAND.name,
+        locale: "en_US",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: blog.seoTitle || blog.title,
+        description: blog.seoDescription || blog.excerpt,
+        images: [blog.coverImage || SHARE_IMAGE.url],
       },
     };
   } catch {

@@ -9,7 +9,7 @@ import {
   PRELOADER_CRITICAL_CSS,
 } from "@/components/Preloader/preloader-boot";
 import { Providers } from "./providers";
-import { BRAND, SITE_URL } from "@/lib/seo/site";
+import { BRAND, SHARE_IMAGE, SITE_URL } from "@/lib/seo/site";
 import "@/components/Preloader/Preloader.css";
 import "@/styles/index.css";
 
@@ -35,6 +35,11 @@ export const metadata: Metadata = {
     siteName: BRAND.name,
     locale: "en_US",
     type: "website",
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [SHARE_IMAGE.url],
   },
 };
 
