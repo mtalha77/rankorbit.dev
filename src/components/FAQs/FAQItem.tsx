@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { FaqItem } from "@/components/FAQs/faq-data";
 import { customSoftwareColors } from "@/lib/design";
 
@@ -87,29 +87,34 @@ export function FAQItem({ item, open, onToggle }: FAQItemProps) {
         </span>
       </button>
 
-      <AnimatePresence initial={false}>
-        {open ? (
-          <motion.div
-            id={panelId}
-            role="region"
-            aria-labelledby={buttonId}
-            initial={{ height: 0, opacity: 0, scale: 0.96, y: -6 }}
-            animate={{ height: "auto", opacity: 1, scale: 1, y: 0 }}
-            exit={{ height: 0, opacity: 0, scale: 0.97, y: -4 }}
-            transition={{
-              height: { duration: 0.4, ease: POP_EASE },
-              opacity: { duration: 0.3, ease: POP_EASE },
-              scale: { type: "spring", stiffness: 320, damping: 22 },
-              y: { type: "spring", stiffness: 320, damping: 22 },
-            }}
-            className="origin-top overflow-hidden"
-          >
-            <p className="mt-4 max-w-[52rem] whitespace-pre-line pb-0.5 font-sans text-[0.9375rem] font-normal leading-[1.65] tracking-[-0.01em] text-[#5C5A57] dark:text-zinc-400 sm:mt-5 sm:text-base sm:leading-[1.7] md:text-[1.0625rem]">
-              <AnswerBody answer={item.answer} />
-            </p>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {/*
+        The answer stays in the page at all times (collapsed when closed) so
+        search engines can read every answer. Same motion as before.
+      */}
+      <motion.div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        aria-hidden={!open}
+        inert={!open}
+        initial={false}
+        animate={open ? "open" : "closed"}
+        variants={{
+          open: { height: "auto", opacity: 1, scale: 1, y: 0 },
+          closed: { height: 0, opacity: 0, scale: 0.97, y: -4 },
+        }}
+        transition={{
+          height: { duration: 0.4, ease: POP_EASE },
+          opacity: { duration: 0.3, ease: POP_EASE },
+          scale: { type: "spring", stiffness: 320, damping: 22 },
+          y: { type: "spring", stiffness: 320, damping: 22 },
+        }}
+        className="origin-top overflow-hidden"
+      >
+        <p className="mt-4 max-w-[52rem] whitespace-pre-line pb-0.5 font-sans text-[0.9375rem] font-normal leading-[1.65] tracking-[-0.01em] text-[#5C5A57] dark:text-zinc-400 sm:mt-5 sm:text-base sm:leading-[1.7] md:text-[1.0625rem]">
+          <AnswerBody answer={item.answer} />
+        </p>
+      </motion.div>
     </motion.article>
   );
 }
