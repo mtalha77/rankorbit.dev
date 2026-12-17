@@ -24,11 +24,24 @@ export const BRAND = {
   parent: {
     name: "Rank Orbit",
     url: "https://rankorbit.com",
+    /** The "Rank Orbit" LinkedIn page posts for the marketing agency, so it belongs to the parent. */
+    sameAs: ["https://www.linkedin.com/company/rank-orbit/"],
   },
   logo: ORGANIZATION.logo,
   email: ORGANIZATION.email,
   telephone: ORGANIZATION.telephone,
-  sameAs: [...ORGANIZATION.sameAs],
+  /**
+   * Rank Orbit Dev's own profiles, checked 17 Dec 2026. Canonical profile URLs
+   * (Facebook vanity URL, YouTube handle). The parent's LinkedIn page is not
+   * listed here so search engines do not merge the two companies.
+   */
+  sameAs: [
+    "https://www.facebook.com/rankorbitdev/",
+    "https://www.instagram.com/rankorbit.dev/",
+    "https://x.com/rankorbitdev",
+    "https://www.pinterest.com/rankorbitdev/",
+    "https://www.youtube.com/@rankorbitdev",
+  ],
   /** Topics the business is an authority on. Used by schema `knowsAbout`. */
   knowsAbout: [
     "Healthcare SaaS development",

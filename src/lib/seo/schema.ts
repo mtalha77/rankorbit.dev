@@ -31,6 +31,7 @@ export function organizationSchema(): Json {
       "@type": "Organization",
       name: BRAND.parent.name,
       url: BRAND.parent.url,
+      sameAs: [...BRAND.parent.sameAs],
     },
   };
 }
