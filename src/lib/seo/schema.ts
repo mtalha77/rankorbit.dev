@@ -27,11 +27,27 @@ export function organizationSchema(): Json {
     sameAs: [...BRAND.sameAs],
     knowsAbout: [...BRAND.knowsAbout],
     areaServed: { "@type": "Country", name: "United States" },
+    numberOfEmployees: { "@type": "QuantitativeValue", minValue: BRAND.minEmployees },
+    founder: BRAND.founders.map((f) => ({
+      "@type": "Person",
+      name: f.name,
+      jobTitle: f.jobTitle,
+      sameAs: [...f.sameAs],
+    })),
     parentOrganization: {
       "@type": "Organization",
       name: BRAND.parent.name,
+      legalName: BRAND.parent.legalName,
       url: BRAND.parent.url,
       sameAs: [...BRAND.parent.sameAs],
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "certification",
+        name: BRAND.parent.credential.name,
+        identifier: BRAND.parent.credential.certificateNumber,
+        url: BRAND.parent.credential.verifyUrl,
+        recognizedBy: { "@type": "Organization", name: BRAND.parent.credential.certificationBody },
+      },
     },
   };
 }
