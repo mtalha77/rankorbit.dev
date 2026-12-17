@@ -13,6 +13,7 @@ import { isMongoConfigured } from "@/lib/mongodb";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { canonical } from "@/lib/seo/metadata";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
+import { AUTHOR } from "@/lib/seo/site";
 
 type BlogArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -90,6 +91,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             image: blog.coverImage || undefined,
             datePublished: blog.createdAt,
             dateModified: blog.updatedAt,
+            author: { name: AUTHOR.name, url: AUTHOR.url, image: AUTHOR.image },
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
