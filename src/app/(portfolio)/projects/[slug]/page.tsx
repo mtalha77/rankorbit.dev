@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer/Footer";
 import { ProjectHeroWithPdf } from "@/components/ProjectHeroWithPdf/ProjectHeroWithPdf";
 import { getPrevNextSlugs, getProjectBySlug, PROJECTS, projectPdfPath } from "@/lib/projects";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { canonical } from "@/lib/seo/metadata";
+import { breadcrumbSchema } from "@/lib/seo/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: project.metaTitle,
     description: project.metaDescription,
+    alternates: canonical(`/projects/${project.slug}`),
   };
 }
 
@@ -47,6 +51,15 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/projects" },
+            { name: project.title, path: `/projects/${project.slug}` },
+          ]),
+        ]}
+      />
       {/* Desktop: hero fixed in pane; only left column scrolls. Mobile: col-reverse, whole area scrolls in SmoothScroll. */}
       <div className="flex min-h-0 flex-col-reverse pt-[4.5rem] sm:pt-[4.75rem] lg:min-h-[calc(100svh-5rem)] lg:flex-row lg:pt-20">
         <aside className="z-10 flex w-full shrink-0 flex-col border-t border-zinc-200 bg-zinc-100 px-3 py-5 dark:border-zinc-800/50 dark:bg-[#0a0a0a] sm:px-6 sm:py-7 lg:min-h-0 lg:w-[380px] lg:shrink-0 lg:overflow-y-auto lg:overscroll-contain lg:border-t-0 lg:border-r lg:border-zinc-200 lg:px-8 dark:lg:border-zinc-800/50 xl:w-[420px]">

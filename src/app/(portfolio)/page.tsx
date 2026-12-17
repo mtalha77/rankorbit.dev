@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo/metadata";
 import { HomeJsonLd } from "@/components/HomeJsonLd/HomeJsonLd";
 import { FinalCTA } from "@/components/FinalCTA/FinalCTA";
 import { Footer } from "@/components/Footer/Footer";
@@ -19,6 +20,7 @@ import { HERO_VIDEO_SRC } from "@/lib/media";
 import { preload } from "react-dom";
 
 export const metadata: Metadata = {
+  alternates: canonical("/"),
   title: "Trusted Digital Solution Experts for Business Growth Today",
   description:
     "Get reliable digital solutions, web development, branding, and growth-focused services designed to help businesses scale faster. Contact Us Today",

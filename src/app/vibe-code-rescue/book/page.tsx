@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { NOINDEX, canonical } from "@/lib/seo/metadata";
 import { BookPageFrame } from "@/components/custom-software/book-page-frame";
 import { ScopeBookClient } from "@/components/custom-software/scope-book-client";
 import { SCHEDULER_URL } from "@/lib/scheduler";
 
 export const metadata: Metadata = {
+  alternates: canonical("/vibe-code-rescue/book"),
+  robots: NOINDEX,
   title: "Book your rescue call — RankOrbit",
   description:
     "Show us the repo, demo, or failure mode. We’ll map a rescue plan with our Tech Lead.",

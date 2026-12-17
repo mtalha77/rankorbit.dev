@@ -7,7 +7,9 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "optimize:hero-video": "node scripts/optimize-hero-video.cjs"
+    "optimize:hero-video": "node scripts/optimize-hero-video.cjs",
+    "seo:check": "node scripts/seo/check.mjs",
+    "seo:visual": "node scripts/seo/visual-diff.mjs"
   },
   "dependencies": {
     "@tiptap/extension-image": "^3.35.2",

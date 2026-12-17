@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { canonical } from "@/lib/seo/metadata";
 import Image from "next/image";
 import { CaseStudies } from "@/components/custom-software/case-studies";
 import { Faqs } from "@/components/custom-software/faqs";
@@ -10,6 +12,10 @@ import { VibeRescueHowItWorks } from "@/components/custom-software/vibe-rescue-h
 import { VibeRescueProblem } from "@/components/custom-software/vibe-rescue-problem";
 import { VibeRescueServices } from "@/components/custom-software/vibe-rescue-services";
 import { WhyRankOrbit } from "@/components/custom-software/why-rankorbit";
+
+export const metadata: Metadata = {
+  alternates: canonical("/vibe-code-rescue"),
+};
 
 export default function VibeCodeRescuePage() {
   return (

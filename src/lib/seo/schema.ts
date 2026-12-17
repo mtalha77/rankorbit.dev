@@ -1,0 +1,120 @@
+/**
+ * schema.org builders. Every page references the same Organization and
+ * WebSite nodes by @id, so Google and AI systems see one consistent entity.
+ *
+ * Rules
+ * - Mark up only what is visible on the page or verifiably true.
+ * - No self-published AggregateRating or Review markup (not eligible for
+ *   rich results and a manual-action risk).
+ * - FAQPage only where every answer is rendered in the HTML.
+ */
+import { BRAND, SCHEMA_IDS, SITE_URL, absoluteUrl } from "@/lib/seo/site";
+
+type Json = Record<string, unknown>;
+
+export function organizationSchema(): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": SCHEMA_IDS.organization,
+    name: BRAND.name,
+    alternateName: [...BRAND.alternateNames],
+    url: SITE_URL,
+    logo: BRAND.logo,
+    description: BRAND.description,
+    email: BRAND.email,
+    telephone: BRAND.telephone,
+    sameAs: [...BRAND.sameAs],
+    knowsAbout: [...BRAND.knowsAbout],
+    areaServed: { "@type": "Country", name: "United States" },
+    parentOrganization: {
+      "@type": "Organization",
+      name: BRAND.parent.name,
+      url: BRAND.parent.url,
+      sameAs: [...BRAND.parent.sameAs],
+    },
+  };
+}
+
+export function websiteSchema(): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": SCHEMA_IDS.website,
+    url: SITE_URL,
+    name: BRAND.name,
+    inLanguage: "en-US",
+    publisher: { "@id": SCHEMA_IDS.organization },
+  };
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function serviceSchema(input: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType?: string;
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: input.name,
+    description: input.description,
+    serviceType: input.serviceType ?? input.name,
+    url: absoluteUrl(input.path),
+    provider: { "@id": SCHEMA_IDS.organization },
+    areaServed: { "@type": "Country", name: "United States" },
+  };
+}
+
+export function articleSchema(input: {
+  path: string;
+  headline: string;
+  description: string;
+  image?: string;
+  datePublished: string;
+  dateModified: string;
+  /** Named author. Until posts carry an author, the organization is credited. */
+  authorName?: string;
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: input.headline,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    mainEntityOfPage: absoluteUrl(input.path),
+    ...(input.image ? { image: [absoluteUrl(input.image)] } : {}),
+    datePublished: input.datePublished,
+    dateModified: input.dateModified,
+    author: input.authorName
+      ? { "@type": "Person", name: input.authorName }
+      : { "@id": SCHEMA_IDS.organization },
+    publisher: { "@id": SCHEMA_IDS.organization },
+    inLanguage: "en-US",
+  };
+}
+
+export function faqSchema(items: { question: string; answer: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}

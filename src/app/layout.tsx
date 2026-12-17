@@ -9,6 +9,7 @@ import {
   PRELOADER_CRITICAL_CSS,
 } from "@/components/Preloader/preloader-boot";
 import { Providers } from "./providers";
+import { BRAND, SITE_URL } from "@/lib/seo/site";
 import "@/components/Preloader/Preloader.css";
 import "@/styles/index.css";
 
@@ -24,10 +25,16 @@ const ambient = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "RankOrbit Portfolio",
   description: "Build faster. Convert more. Look premium.",
   verification: {
     google: "DpHBZF_P0EwfL4l5TmN3q2D9DZxF_W4vUURS8j0UV4o",
+  },
+  openGraph: {
+    siteName: BRAND.name,
+    locale: "en_US",
+    type: "website",
   },
 };
 

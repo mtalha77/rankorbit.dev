@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/seo/metadata";
 import { Footer } from "@/components/Footer/Footer";
 import { LegalPage } from "@/components/LegalPage/LegalPage";
 import { TERMS_AND_CONDITIONS } from "@/components/LegalPage/terms-content";
 
 export const metadata: Metadata = {
+  alternates: canonical("/terms"),
   title: "Terms & Conditions | Rank Orbit",
   description:
     "Terms governing use of the Rank Orbit website and how client engagements are framed.",

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { canonical } from "@/lib/seo/metadata";
 import Image from "next/image";
 import { HireConnectForm } from "@/components/custom-software/hire-connect-form";
 import { SiteHeader } from "@/components/custom-software/site-header";
@@ -10,6 +12,10 @@ import { SiteFooter } from "@/components/custom-software/site-footer";
 import { LandingScroll } from "@/components/custom-software/landing-scroll";
 import { ScrollReveal } from "@/components/custom-software/scroll-reveal";
 import { WhyRankOrbit } from "@/components/custom-software/why-rankorbit";
+
+export const metadata: Metadata = {
+  alternates: canonical("/hire-developers"),
+};
 
 export default function HireDevelopersPage() {
   return (
