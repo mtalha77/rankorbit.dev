@@ -80,6 +80,19 @@ export const BRAND = {
   ],
 } as const;
 
+/**
+ * The only blog author (Talha, 17 Dec 2026). Shown as the visible byline and
+ * used as the BlogPosting author so the markup matches the page.
+ */
+export const AUTHOR = {
+  name: "M Talha",
+  initials: "MT",
+  url: "https://www.linkedin.com/in/mtalha77/",
+  /** Optional headshot in /public; initials are shown until one is added. */
+  image: undefined as string | undefined,
+  bio: "M Talha oversees product delivery at Rank Orbit Dev, working with US founders on healthcare SaaS, AI products and marketplaces. Every post is checked by the engineer who built the project it describes.",
+} as const;
+
 /** Stable schema.org node ids, so every page references the same entities. */
 export const SCHEMA_IDS = {
   organization: `${SITE_URL}/#organization`,

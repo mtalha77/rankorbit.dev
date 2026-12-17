@@ -3,12 +3,36 @@ import Link from "next/link";
 import { BLOG_PAGE } from "@/components/BlogPage/content";
 import type { PublicBlogDetail } from "@/lib/blog/map-public";
 import { sectionPaddingX } from "@/lib/design";
+import { AUTHOR } from "@/lib/seo/site";
 
 type BlogDetailProps = {
   post: PublicBlogDetail;
 };
 
-/** Per-slug article detail — text left, cover right, then rich body. */
+function AuthorAvatar({ size }: { size: "sm" | "md" }) {
+  const box = size === "sm" ? "size-10 text-sm" : "size-14 text-base";
+  if (AUTHOR.image) {
+    return (
+      <Image
+        src={AUTHOR.image}
+        alt={AUTHOR.name}
+        width={size === "sm" ? 40 : 56}
+        height={size === "sm" ? 40 : 56}
+        className={`${box} shrink-0 rounded-full object-cover`}
+      />
+    );
+  }
+  return (
+    <span
+      aria-hidden
+      className={`${box} flex shrink-0 items-center justify-center rounded-full bg-[#05FF85] font-sans font-bold text-[#0a0a0a]`}
+    >
+      {AUTHOR.initials}
+    </span>
+  );
+}
+
+/** Per-slug article detail: text left, cover right, then rich body. */
 export function BlogDetail({ post }: BlogDetailProps) {
   const { detail } = BLOG_PAGE;
 
@@ -33,13 +57,33 @@ export function BlogDetail({ post }: BlogDetailProps) {
               <p className="mt-5 max-w-xl font-sans text-base leading-[1.65] tracking-[-0.01em] text-white/75 sm:text-lg">
                 {post.summary}
               </p>
+              <div className="mt-6 flex items-center gap-3">
+                <AuthorAvatar size="sm" />
+                <div className="font-sans text-sm leading-tight">
+                  <p className="text-white">
+                    By{" "}
+                    <a
+                      href={AUTHOR.url}
+                      rel="author noopener noreferrer"
+                      target="_blank"
+                      className="font-semibold text-white transition hover:text-[#05FF85]"
+                    >
+                      {AUTHOR.name}
+                    </a>
+                  </p>
+                  <p className="mt-1 text-white/60">
+                    Rank Orbit Dev
+                    {post.updatedAt && post.updatedAt !== post.date ? ` · Updated ${post.updatedAt}` : ""}
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="relative min-w-0">
               <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl sm:aspect-[16/10] lg:aspect-[5/4]">
                 <Image
                   src={post.imageSrc}
-                  alt=""
+                  alt={post.title}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 46vw"
@@ -59,6 +103,28 @@ export function BlogDetail({ post }: BlogDetailProps) {
             className="blog-prose font-sans text-base leading-[1.75] tracking-[-0.01em] text-[#555555] dark:text-zinc-300 sm:text-lg [&_a]:text-[#049B56] [&_a]:underline [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:font-sans [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-[0.02em] [&_h2]:text-[#0C1013] dark:[&_h2]:text-white sm:[&_h2]:text-2xl [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-[#0C1013] dark:[&_h3]:text-white [&_li]:my-1 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:my-4 [&_strong]:text-[#0C1013] dark:[&_strong]:text-white [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6"
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
+
+          <aside
+            aria-label="About the author"
+            className="mt-12 flex gap-4 rounded-2xl border border-zinc-200/90 bg-white p-5 sm:gap-5 sm:p-6 dark:border-white/10 dark:bg-white/5"
+          >
+            <AuthorAvatar size="md" />
+            <div className="min-w-0 font-sans">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#555] uppercase dark:text-zinc-400">
+                Written by
+              </p>
+              <p className="mt-1 text-lg font-bold text-[#0C1013] dark:text-white">{AUTHOR.name}</p>
+              <p className="mt-2 text-[15px] leading-[1.6] text-[#555] dark:text-zinc-300">{AUTHOR.bio}</p>
+              <a
+                href={AUTHOR.url}
+                rel="author noopener noreferrer"
+                target="_blank"
+                className="mt-3 inline-flex text-[15px] font-medium text-[#049B56] underline underline-offset-4 transition hover:text-[#0C1013] dark:text-[#05FF85] dark:hover:text-white"
+              >
+                Connect on LinkedIn
+              </a>
+            </div>
+          </aside>
 
           {post.tags.length > 0 ? (
             <div className="mt-10 flex flex-wrap gap-2">

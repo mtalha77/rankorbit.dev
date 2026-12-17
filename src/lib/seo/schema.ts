@@ -103,8 +103,8 @@ export function articleSchema(input: {
   image?: string;
   datePublished: string;
   dateModified: string;
-  /** Named author. Until posts carry an author, the organization is credited. */
-  authorName?: string;
+  /** Named author shown on the page. Falls back to the organization. */
+  author?: { name: string; url?: string; image?: string };
 }): Json {
   return {
     "@context": "https://schema.org",
@@ -116,8 +116,14 @@ export function articleSchema(input: {
     ...(input.image ? { image: [absoluteUrl(input.image)] } : {}),
     datePublished: input.datePublished,
     dateModified: input.dateModified,
-    author: input.authorName
-      ? { "@type": "Person", name: input.authorName }
+    author: input.author
+      ? {
+          "@type": "Person",
+          name: input.author.name,
+          ...(input.author.url ? { url: input.author.url, sameAs: [input.author.url] } : {}),
+          ...(input.author.image ? { image: absoluteUrl(input.author.image) } : {}),
+          worksFor: { "@id": SCHEMA_IDS.organization },
+        }
       : { "@id": SCHEMA_IDS.organization },
     publisher: { "@id": SCHEMA_IDS.organization },
     inLanguage: "en-US",
