@@ -29,6 +29,9 @@ export type FooterNavItem = {
 export const FOOTER_NAV_LINKS: FooterNavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/dedicated-development-team" },
+  { label: "Custom software", href: "/custom-software-development" },
+  { label: "Hire developers", href: "/hire-developers" },
+  { label: "Industries", href: "/industries" },
   { label: "Projects", href: "/projects" },
   { label: "Blog", href: "/blog" },
   { label: "About us", href: "/about" },
