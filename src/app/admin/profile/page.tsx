@@ -1,5 +1,6 @@
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ChangePasswordForm } from "@/components/admin/ChangePasswordForm";
+import { InviteAdminForm } from "@/components/admin/InviteAdminForm";
 import { requireAdminSession } from "@/lib/auth/session";
 
 export default async function AdminProfilePage() {
@@ -23,6 +24,16 @@ export default async function AdminProfilePage() {
             Change password
           </h2>
           <ChangePasswordForm />
+        </div>
+
+        <div className="border-t border-white/10 pt-6">
+          <h2 className="mb-1 text-base font-semibold text-white">
+            Add an admin
+          </h2>
+          <p className="mb-4 text-sm text-white/50">
+            Creates a one-time link. The new admin opens it and sets their own password.
+          </p>
+          <InviteAdminForm />
         </div>
       </div>
     </AdminShell>

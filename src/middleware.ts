@@ -21,6 +21,8 @@ async function hasValidAdminSession(request: NextRequest): Promise<boolean> {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLogin = pathname === "/admin/login";
+  // Invite links: the invitee has no session yet; the token is checked on the page.
+  if (pathname === "/admin/setup") return NextResponse.next();
   const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
   if (!isAdmin) {
