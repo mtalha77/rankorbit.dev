@@ -165,7 +165,6 @@ export function Faqs({ variant = "default" }: { variant?: "default" | "rescue" }
   const tabs = variant === "rescue" ? rescueTabs : defaultTabs;
   const [tab, setTab] = useState(0);
   const [open, setOpen] = useState(0);
-  const active = tabs[tab];
   const intro =
     variant === "rescue"
       ? "Straight answers on rescues, AI-built apps, ownership, and what working with RankOrbit looks like."
@@ -218,15 +217,18 @@ export function Faqs({ variant = "default" }: { variant?: "default" | "rescue" }
         </ScrollReveal>
 
         <ScrollReveal delay={0.16}>
+        {/* Every tab is in the page so search engines can read all answers; only the selected tab shows. */}
+        {tabs.map((panel, panelIndex) => (
         <div
-          key={active.id}
+          key={panel.id}
           role="tabpanel"
-          id={`faq-panel-${active.id}`}
-          aria-labelledby={`faq-tab-${active.id}`}
+          id={`faq-panel-${panel.id}`}
+          aria-labelledby={`faq-tab-${panel.id}`}
+          hidden={panelIndex !== tab}
           className="csd-faq-panel mt-4 overflow-hidden rounded-[24px] bg-white shadow-[0_18px_40px_-28px_rgba(12,16,19,0.35)]"
         >
-          {active.items.map((item, index) => {
-            const expanded = open === index;
+          {panel.items.map((item, index) => {
+            const expanded = panelIndex === tab && open === index;
             return (
               <div key={item.q} className="border-b border-[#0C1013]/8 last:border-b-0">
                 <button
@@ -264,6 +266,8 @@ export function Faqs({ variant = "default" }: { variant?: "default" | "rescue" }
                   </span>
                 </button>
                 <div
+                  aria-hidden={!expanded}
+                  inert={!expanded}
                   className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
                     expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}
@@ -278,6 +282,7 @@ export function Faqs({ variant = "default" }: { variant?: "default" | "rescue" }
             );
           })}
         </div>
+        ))}
         </ScrollReveal>
       </div>
     </section>
