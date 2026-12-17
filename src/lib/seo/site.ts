@@ -59,6 +59,7 @@ export const BRAND = {
    * listed here so search engines do not merge the two companies.
    */
   sameAs: [
+    "https://www.linkedin.com/company/rankorbitdev/",
     "https://www.facebook.com/rankorbitdev/",
     "https://www.instagram.com/rankorbit.dev/",
     "https://x.com/rankorbitdev",
