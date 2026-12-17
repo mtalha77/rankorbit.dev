@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BRAND, SHARE_IMAGE } from "./site";
 
 /** Robots setting for pages that must stay out of search results. */
 export const NOINDEX: NonNullable<Metadata["robots"]> = {
@@ -47,13 +48,15 @@ export function pageMetadata({
       description,
       url: path,
       type,
-      ...(image ? { images: [{ url: image }] } : {}),
+      siteName: BRAND.name,
+      locale: "en_US",
+      images: [image ? { url: image } : SHARE_IMAGE],
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      ...(image ? { images: [image] } : {}),
+      images: [image ?? SHARE_IMAGE.url],
     },
   };
 }
