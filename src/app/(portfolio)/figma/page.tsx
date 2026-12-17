@@ -5,9 +5,9 @@ import { FigmaPageContent } from "@/components/Figma/FigmaPageContent";
 
 export const metadata: Metadata = {
   alternates: canonical("/figma"),
-  title: "Figma Design Files & UI Showcase",
+  title: "Figma Design Work and UI Showcase | Rank Orbit Dev",
   description:
-    "Browse live Figma files from Rank Orbit product, brand, and app design work. Open any file in a new tab. Contact Us Today",
+    "Browse live Figma files from Rank Orbit Dev product, app and interface design work. Open any file in a new tab to see the full design.",
 };
 
 export default function FigmaPage() {

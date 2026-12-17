@@ -6,9 +6,9 @@ import { PRIVACY_POLICY } from "@/components/LegalPage/privacy-content";
 
 export const metadata: Metadata = {
   alternates: canonical("/privacy"),
-  title: "Privacy Policy | Rank Orbit",
+  title: "Privacy Policy | Rank Orbit Dev",
   description:
-    "How Rank Orbit collects, uses, and protects personal information when you visit our site or contact us.",
+    "How Rank Orbit Dev collects, uses and protects personal information when you visit our site or contact us.",
 };
 
 export default function PrivacyRoutePage() {

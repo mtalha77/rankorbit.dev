@@ -7,7 +7,7 @@ import { SCHEDULER_URL } from "@/lib/scheduler";
 export const metadata: Metadata = {
   alternates: canonical("/custom-software-development/book"),
   robots: NOINDEX,
-  title: "Book your call — RankOrbit",
+  title: "Book your call | Rank Orbit Dev",
   description:
     "Bring us the idea, business problem or process you want to improve.",
 };

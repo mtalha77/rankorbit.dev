@@ -36,12 +36,12 @@ export async function generateMetadata({
 }: BlogArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
   if (!isMongoConfigured()) {
-    return { title: "Article | Rank Orbit" };
+    return { title: "Article | Rank Orbit Dev" };
   }
   try {
     const blog = await getBlogBySlug(slug, { publishedOnly: true });
     if (!blog) {
-      return { title: "Article | Rank Orbit" };
+      return { title: "Article | Rank Orbit Dev" };
     }
     return {
       title: blog.seoTitle || `${blog.title} | Rank Orbit Blog`,
@@ -55,7 +55,7 @@ export async function generateMetadata({
       },
     };
   } catch {
-    return { title: "Article | Rank Orbit" };
+    return { title: "Article | Rank Orbit Dev" };
   }
 }
 

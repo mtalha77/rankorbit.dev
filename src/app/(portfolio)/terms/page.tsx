@@ -6,9 +6,9 @@ import { TERMS_AND_CONDITIONS } from "@/components/LegalPage/terms-content";
 
 export const metadata: Metadata = {
   alternates: canonical("/terms"),
-  title: "Terms & Conditions | Rank Orbit",
+  title: "Terms & Conditions | Rank Orbit Dev",
   description:
-    "Terms governing use of the Rank Orbit website and how client engagements are framed.",
+    "Terms governing use of the Rank Orbit Dev website and how client software engagements are framed.",
 };
 
 export default function TermsRoutePage() {

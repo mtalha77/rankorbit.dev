@@ -26,7 +26,7 @@ const ambient = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "RankOrbit Portfolio",
+  title: "Rank Orbit Dev",
   description: "Build faster. Convert more. Look premium.",
   verification: {
     google: "DpHBZF_P0EwfL4l5TmN3q2D9DZxF_W4vUURS8j0UV4o",

@@ -5,9 +5,9 @@ import { Hero } from "@/components/Hero/Hero";
 import { ProjectsSection } from "@/components/ProjectsSection/ProjectsSection";
 export const metadata: Metadata = {
   alternates: canonical("/projects"),
-  title: "Professional Digital Projects Portfolio & Case Studies",
+  title: "Software Projects and Case Studies | Rank Orbit Dev",
   description:
-    "Explore successful digital projects, innovative solutions, and proven results across multiple industries delivered with quality and expertise. Contact Us Today",
+    "Case studies of telehealth platforms, marketplaces, SaaS products and business software that Rank Orbit Dev designed, built and launched.",
 };
 
 export default function ProjectsPage() {

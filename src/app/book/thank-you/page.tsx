@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BookThankYouClient } from "@/components/booking/book-thank-you-client";
 
 export const metadata: Metadata = {
-  title: "Booking confirmed — RankOrbit",
+  title: "Booking confirmed | Rank Orbit Dev",
   description:
     "Your call with RankOrbit is confirmed. Check your email for the invite.",
   robots: {
