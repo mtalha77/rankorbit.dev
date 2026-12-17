@@ -27,6 +27,7 @@ export function organizationSchema(): Json {
     sameAs: [...BRAND.sameAs],
     knowsAbout: [...BRAND.knowsAbout],
     areaServed: { "@type": "Country", name: "United States" },
+    foundingDate: BRAND.foundingYear,
     numberOfEmployees: { "@type": "QuantitativeValue", minValue: BRAND.minEmployees },
     founder: BRAND.founders.map((f) => ({
       "@type": "Person",

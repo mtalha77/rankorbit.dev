@@ -38,6 +38,8 @@ export const BRAND = {
       verifyUrl: "https://www.iafcertsearch.org/certification/2x5ig5dgCnEUYx7yY6KCHiRF",
     },
   },
+  /** Founding year of Rank Orbit Dev, confirmed by Talha 17 Dec 2026. */
+  foundingYear: "2023",
   /** Public team size, confirmed by Talha 17 Dec 2026. */
   minEmployees: 80,
   /** Co-founder and blog author, confirmed by Talha 17 Dec 2026. */
