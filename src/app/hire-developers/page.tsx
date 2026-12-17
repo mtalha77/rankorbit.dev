@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { breadcrumbSchema, organizationSchema, serviceSchema } from "@/lib/seo/schema";
 import Image from "next/image";
 import { HireConnectForm } from "@/components/custom-software/hire-connect-form";
 import { SiteHeader } from "@/components/custom-software/site-header";
@@ -15,11 +17,29 @@ import { WhyRankOrbit } from "@/components/custom-software/why-rankorbit";
 
 export const metadata: Metadata = {
   alternates: canonical("/hire-developers"),
+  title: "Hire Software Developers for Your Team | Rank Orbit Dev",
+  description:
+    "Hire senior software developers who join your team, work in your time zone and start within 2 weeks on web, mobile, AI and SaaS products.",
 };
+
+const schemas = [
+  organizationSchema(),
+  serviceSchema({
+    name: "Hire software developers",
+    serviceType: "Software developer staffing",
+    description: "Hire senior software developers who join your team, work in your time zone and start within 2 weeks on web, mobile, AI and SaaS products.",
+    path: "/hire-developers",
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Hire developers", path: "/hire-developers" },
+  ]),
+];
 
 export default function HireDevelopersPage() {
   return (
     <LandingScroll>
+      <JsonLd data={schemas} />
 
       <div className="relative min-h-dvh overflow-hidden bg-[#0C1013] lg:h-dvh">
         <Image
