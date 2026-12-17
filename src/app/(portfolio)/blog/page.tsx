@@ -11,9 +11,9 @@ export const maxDuration = 15;
 
 export const metadata: Metadata = {
   alternates: canonical("/blog"),
-  title: "Blog | Rank Orbit",
+  title: "Software Product Blog for Founders | Rank Orbit Dev",
   description:
-    "Notes from the Rank Orbit studio on building products, hiring engineers, and shipping software that lasts.",
+    "Notes from the Rank Orbit Dev studio on building healthcare, AI and marketplace products, hiring engineers and shipping software that lasts.",
 };
 
 export default async function BlogRoutePage() {

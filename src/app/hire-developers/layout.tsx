@@ -5,7 +5,7 @@ import { LandingShell } from "@/components/custom-software/landing-shell";
 import "./landing.css";
 
 export const metadata: Metadata = {
-  title: "RankOrbit — Hire developers",
+  title: "Hire developers | Rank Orbit Dev",
   description:
     "Go from idea to live software in weeks. Custom apps, SaaS platforms and enterprise software.",
 };

@@ -50,13 +50,13 @@ the two: this site never offers SEO, ads or marketing services.
 - Fully answer the reader's question; the page should leave them satisfied,
   not send them back to search.
 - Titles and H1 summarize the page honestly; no exaggeration or clickbait.
-- Named author (Talha Arif or M Talha) with role; facts checked by an engineer.
+- Named author: M Talha (the only author) with role; facts checked by an engineer.
 - AI may draft, but every post is fact-checked and given first-hand detail by
   a person before publishing. No mass-produced or templated pages.
 - Update or merge weak pages rather than publishing near-duplicates.
 - One search question per page, answered in the first 60 words.
 - Keywords used naturally; no stuffing, no exact-match heading repetition.
-- Blog posts are published under Talha Arif or M Talha, verified by Talha.
+- Blog posts are published under M Talha only, verified by Talha.
 - Never highlight "offshore", outsourcing or cost-arbitrage language.
 - Healthcare: say "built for HIPAA requirements" only where true; never "HIPAA certified".
 

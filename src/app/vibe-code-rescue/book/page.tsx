@@ -7,7 +7,7 @@ import { SCHEDULER_URL } from "@/lib/scheduler";
 export const metadata: Metadata = {
   alternates: canonical("/vibe-code-rescue/book"),
   robots: NOINDEX,
-  title: "Book your rescue call — RankOrbit",
+  title: "Book your rescue call | Rank Orbit Dev",
   description:
     "Show us the repo, demo, or failure mode. We’ll map a rescue plan with our Tech Lead.",
 };

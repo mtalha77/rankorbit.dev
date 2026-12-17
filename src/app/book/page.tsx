@@ -4,7 +4,7 @@ import { StandaloneBookClient } from "@/components/booking/standalone-book-clien
 import { HUBSPOT_BOOKING_FORM_URL } from "@/lib/scheduler";
 
 export const metadata: Metadata = {
-  title: "Book a call — RankOrbit",
+  title: "Book a call | Rank Orbit Dev",
   description:
     "Share a few details and pick a time to talk about your project with RankOrbit.",
   alternates: canonical("/book"),
