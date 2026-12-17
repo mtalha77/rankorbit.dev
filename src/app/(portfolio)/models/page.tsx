@@ -10,9 +10,9 @@ import { ModelsContactBanner } from "@/components/ModelsContactBanner/ModelsCont
 
 export const metadata: Metadata = {
   alternates: canonical("/models"),
-  title: "Engagement Models | How to Work With Rank Orbit Dev",
+  title: "Software Development Pricing Models | Rank Orbit Dev",
   description:
-    "Four ways to work with Rank Orbit Dev, from a fixed scope project to a dedicated product team. Compare commitment, billing and team structure, then pick the one that fits.",
+    "Four ways to work with Rank Orbit Dev, from a fixed scope project to a dedicated product team. Compare commitment, billing and team structure.",
 };
 
 export default function ModelsPage() {

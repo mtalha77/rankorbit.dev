@@ -21,9 +21,9 @@ import { preload } from "react-dom";
 
 export const metadata: Metadata = {
   alternates: canonical("/"),
-  title: "Trusted Digital Solution Experts for Business Growth Today",
+  title: "Custom Software for Startups & Healthcare | Rank Orbit Dev",
   description:
-    "Get reliable digital solutions, web development, branding, and growth-focused services designed to help businesses scale faster. Contact Us Today",
+    "Rank Orbit Dev builds custom software, healthcare SaaS, AI products and marketplaces for US startups, with senior engineers from scope to launch.",
 };
 
 export default function Home() {

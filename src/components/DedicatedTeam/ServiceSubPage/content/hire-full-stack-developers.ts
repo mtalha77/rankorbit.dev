@@ -4,9 +4,9 @@ import { blogLink, relatedServicesFor } from "./shared";
 export const hireFullStackDevelopersContent: ServiceSubPageContent = {
   slug: "hire-full-stack-developers",
   meta: {
-    title: "Hire Full Stack Developers | Dedicated Engineers | RankOrbit",
+    title: "Hire Full Stack Developers | Rank Orbit Dev",
     description:
-      "Hire full stack developers who own features from database to browser. RankOrbit places senior engineers who ship complete, tested product increments every sprint.",
+      "Hire full stack developers who own features from database to browser. Senior Rank Orbit Dev engineers ship complete, tested increments every sprint.",
   },
   hero: {
     badge: "Dedicated Development Team",
@@ -250,7 +250,7 @@ export const hireFullStackDevelopersContent: ServiceSubPageContent = {
       {
         title: "Staff augmentation",
         description:
-          "Add an offshore full-stack development team for a set period, then extend or scale down as needs shift.",
+          "Add a dedicated full-stack development team for a set period, then extend or scale down as needs shift.",
       },
     ],
   },
@@ -386,7 +386,7 @@ export const hireFullStackDevelopersContent: ServiceSubPageContent = {
       {
         id: "fullstack-hire-timezone",
         question:
-          "Will an offshore full-stack development team overlap with my working hours?",
+          "Will a dedicated full-stack team overlap with my working hours?",
         answer:
           "Yes. We agree on overlap hours before the engagement starts, so standups, reviews, and urgent fixes happen in a shared window. Engineers use your chat, boards, and repositories. Outside that window, work continues asynchronously, so progress is waiting when your day begins.",
       },

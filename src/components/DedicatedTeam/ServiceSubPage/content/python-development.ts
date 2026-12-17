@@ -4,9 +4,9 @@ import { blogLink } from "./shared";
 export const pythonDevelopmentContent: ServiceSubPageContent = {
   slug: "python-development",
   meta: {
-    title: "Python Development Services | RankOrbit",
+    title: "Python Development Services | Rank Orbit Dev",
     description:
-      "Our dedicated Python development services team turns Python into products you can depend on: sturdy web backends, automated data pipelines, and services that put machine learning to work in production.",
+      "Python development services for web backends, data pipelines and machine learning in production, built by senior engineers you can depend on.",
   },
   hero: {
     badge: "Dedicated Development Team",

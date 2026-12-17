@@ -93,7 +93,7 @@ export const DEDICATED_BENEFITS = {
     {
       title: "Lower total cost",
       description:
-        "An offshore dedicated development team delivers senior-level output without local salary bands, benefits, or idle bench time.",
+        "A dedicated development team delivers senior-level output without recruiting fees, benefits overhead, or idle bench time.",
     },
     {
       title: "Real product ownership",
@@ -445,9 +445,9 @@ export const DEDICATED_WHY_US = {
         "One team stays on your roadmap; product knowledge grows each sprint.",
     },
     {
-      title: "Timezone overlap for offshore teams",
+      title: "Working hours that overlap yours",
       description:
-        "Our offshore dedicated development team overlaps your working hours, so answers come the same day.",
+        "Our dedicated development team overlaps your working hours, so answers come the same day.",
     },
     {
       title: "Documented hand-offs",
@@ -485,9 +485,9 @@ export const DEDICATED_FAQS: readonly FaqItem[] = [
   },
   {
     id: "offshore-fit",
-    question: "Is an offshore dedicated development team right for us?",
+    question: "Is a dedicated development team right for us?",
     answer:
-      "It is if you want senior engineers at a lower cost than local hiring and can work with agreed overlap hours. It is a poor fit if you need engineers on-site or real-time collaboration across the full working day. We set overlap hours at kickoff.",
+      "It is if you have an ongoing roadmap and want senior engineers who stay on your product. It is a poor fit if you need engineers on-site or real-time collaboration across the full working day. We set overlap hours at kickoff.",
   },
   {
     id: "vs-mvp",

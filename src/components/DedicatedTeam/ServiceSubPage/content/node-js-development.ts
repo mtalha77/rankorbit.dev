@@ -4,9 +4,9 @@ import { blogLink } from "./shared";
 export const nodeJsDevelopmentContent: ServiceSubPageContent = {
   slug: "node-js-development",
   meta: {
-    title: "Node JS Development Services | RankOrbit",
+    title: "Node.js Development Services | Rank Orbit Dev",
     description:
-      "Our senior backend engineers build secure, observable Node.js services that grow with your traffic, connect cleanly to other systems, and stay easy to change as your product evolves.",
+      "Node.js development services for secure, observable backends and APIs that grow with your traffic, integrate cleanly and stay easy to change.",
   },
   hero: {
     badge: "Dedicated Development Team",
