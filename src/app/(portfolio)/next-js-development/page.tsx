@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { breadcrumbSchema, organizationSchema, serviceSchema } from "@/lib/seo/schema";
 import {
   getServiceSubPageContent,
   ServiceSubPage,
@@ -13,6 +15,25 @@ export const metadata: Metadata = {
   description: content.meta.description,
 };
 
+const schemas = [
+  organizationSchema(),
+  serviceSchema({
+    name: "Next.js development services",
+    serviceType: "Web application development",
+    description: content.meta.description,
+    path: "/next-js-development",
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Next.js development", path: "/next-js-development" },
+  ]),
+];
+
 export default function NextJsDevelopmentPage() {
-  return <ServiceSubPage content={content} />;
+  return (
+    <>
+      <JsonLd data={schemas} />
+      <ServiceSubPage content={content} />
+    </>
+  );
 }
