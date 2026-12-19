@@ -35,7 +35,7 @@ export function SiteFooter() {
             {ORGANIZATION.email}
           </a>
         </p>
-        <nav aria-label="rankorbit.dev" className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px]">
+        <nav aria-label="rankorbit.dev" className="mt-8 flex max-w-[90vw] flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] sm:w-[40rem]">
           {SITE_LINKS.map((link) => (
             <Link key={link.href} href={link.href} className="text-white/70 transition hover:text-[#05FF85]">
               {link.label}
