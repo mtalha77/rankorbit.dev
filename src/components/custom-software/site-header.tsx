@@ -64,14 +64,6 @@ export function SiteHeader() {
     }
     openScopeForm();
   }
-  const homeHref = pathname.startsWith("/hire-developers")
-    ? "/hire-developers"
-    : pathname.startsWith("/industries")
-      ? "/industries"
-      : pathname.startsWith("/vibe-code-rescue")
-        ? "/vibe-code-rescue"
-        : "/custom-software-development";
-
   const links = useMemo(() => {
     if (pathname.startsWith("/industries")) {
       return allLinks.map((link) => {
@@ -117,7 +109,7 @@ export function SiteHeader() {
   return createPortal(
     <header className="fixed inset-x-0 top-3 z-30 px-4 sm:px-6">
       <div className="relative mx-auto flex h-[52px] max-w-7xl items-center justify-between rounded-full bg-white pr-1.5 pl-3 shadow-[0_8px_30px_rgba(12,16,19,0.08)] sm:h-14 sm:pr-2 sm:pl-5">
-        <Link href={homeHref} aria-label="Back to landing" className="shrink-0">
+        <Link href="/" aria-label="Rank Orbit Dev home" className="shrink-0">
           <Logo className="h-[18px] w-auto sm:h-6" />
         </Link>
 

@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { NOINDEX } from "@/lib/seo/metadata";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, PROJECTS, projectPdfPath } from "@/lib/projects";
 
@@ -6,6 +8,19 @@ type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
+}
+
+/**
+ * PDF viewer for a case study. The case study's own page is /projects/[slug],
+ * so this viewer stays out of search results to avoid a second copy.
+ */
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  return {
+    title: project ? `${project.title} Case Study (PDF) | Rank Orbit Dev` : "Case Study | Rank Orbit Dev",
+    robots: NOINDEX,
+  };
 }
 
 export default async function ProjectPdfPage({ params }: Props) {
