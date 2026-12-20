@@ -80,7 +80,7 @@ export function BlogDetail({ post }: BlogDetailProps) {
             </div>
 
             <div className="relative min-w-0">
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl sm:aspect-[16/10] lg:aspect-[5/4]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
                 <Image
                   src={post.imageSrc}
                   alt={post.title}
