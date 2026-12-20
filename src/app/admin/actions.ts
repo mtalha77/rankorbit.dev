@@ -11,6 +11,8 @@ import {
 } from "@/lib/auth/session";
 import { authenticateAdmin } from "@/lib/auth/credentials";
 import { updateAdminPassword } from "@/lib/auth/admin-repository";
+import { acceptAdminInvite, createAdminInvite } from "@/lib/auth/admin-invites";
+import { SITE_URL } from "@/lib/seo/site";
 import {
   createBlog,
   deleteBlog,
@@ -23,6 +25,8 @@ export type ActionResult = {
   ok: boolean;
   message?: string;
   id?: string;
+  /** One-time setup link returned by inviteAdminAction. */
+  link?: string;
 };
 
 function parseTags(raw: FormDataEntryValue | null): string[] {
@@ -248,4 +252,55 @@ export async function toggleBlogStatusAction(
         error instanceof Error ? error.message : "Could not update status.",
     };
   }
+}
+
+export async function inviteAdminAction(
+  _prev: ActionResult | null,
+  formData: FormData,
+): Promise<ActionResult> {
+  const session = await requireAdminSession();
+  const email = String(formData.get("email") ?? "");
+  try {
+    const result = await createAdminInvite(email, session.email);
+    if (!result.ok) return { ok: false, message: result.message };
+    return {
+      ok: true,
+      message: "Invite created. Send this link to the new admin; it works once and expires in 24 hours.",
+      link: `${SITE_URL}/admin/setup?token=${result.token}`,
+    };
+  } catch (error) {
+    console.error("[admin/invite] failed:", error);
+    return { ok: false, message: "Could not create the invite." };
+  }
+}
+
+export async function acceptInviteAction(
+  _prev: ActionResult | null,
+  formData: FormData,
+): Promise<ActionResult> {
+  const token = String(formData.get("token") ?? "");
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirmPassword") ?? "");
+
+  if (password.length < 12) {
+    return { ok: false, message: "Use at least 12 characters." };
+  }
+  if (password !== confirm) {
+    return { ok: false, message: "Passwords do not match." };
+  }
+
+  let email: string;
+  try {
+    const result = await acceptAdminInvite(token, password);
+    if (!result.ok) return { ok: false, message: result.message };
+    email = result.email;
+  } catch (error) {
+    console.error("[admin/setup] failed:", error);
+    return { ok: false, message: "Could not finish setup." };
+  }
+
+  const session = await createAdminSessionToken(email);
+  const jar = await cookies();
+  jar.set(ADMIN_SESSION_COOKIE, session, sessionCookieOptions());
+  redirect("/admin");
 }
