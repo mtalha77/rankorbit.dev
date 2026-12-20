@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { GoogleAnalytics } from "@/components/GoogleAnalytics/GoogleAnalytics";
 import { Preloader } from "@/components/Preloader/Preloader";
 import { isPreloaderEnabled } from "@/components/Preloader/preloader-enabled";
 import {
@@ -101,7 +100,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        <GoogleAnalytics />
         {enablePreloader ? <Preloader homeOnly /> : null}
         <div id="app-shell" suppressHydrationWarning>
           <Providers>{children}</Providers>
