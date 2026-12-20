@@ -45,10 +45,14 @@ export async function upsertAdminUser(
     { upsert: true },
   );
 
-  await db.collection("admins").createIndex(
-    { email: 1 },
-    { unique: true, name: "admins_email_unique" },
-  );
+  try {
+    // Matches the index the seed script creates (default name email_1).
+    await db.collection("admins").createIndex({ email: 1 }, { unique: true });
+  } catch (error) {
+    // 85/86: an equivalent index already exists under another name or options.
+    const code = (error as { code?: number }).code;
+    if (code !== 85 && code !== 86) throw error;
+  }
 
   const saved = await findAdminByEmail(normalizedEmail);
   if (!saved) {
