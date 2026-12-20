@@ -24,6 +24,8 @@ export function FigmaHeader({
   const lead = isPage ? FIGMA_PAGE_HEADING_LEAD : FIGMA_HEADING_LEAD;
   const accent = isPage ? FIGMA_PAGE_HEADING_ACCENT : FIGMA_HEADING_ACCENT;
   const description = isPage ? FIGMA_PAGE_DESCRIPTION : FIGMA_DESCRIPTION;
+  // The /figma page title is its main heading; on the homepage it stays a section heading.
+  const Heading = isPage ? "h1" : "h2";
 
   return (
     <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col items-center px-1 text-center">
@@ -36,7 +38,7 @@ export function FigmaHeader({
         {FIGMA_BADGE}
       </p>
 
-      <h2
+      <Heading
         id={headingId}
         className="mt-5 font-sans text-[1.75rem] font-bold leading-[1.15] tracking-[0.02em] text-[#22211F] dark:text-white sm:mt-6 sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.25rem]"
       >
@@ -50,7 +52,7 @@ export function FigmaHeader({
         >
           {accent}
         </span>
-      </h2>
+      </Heading>
 
       <p className="mt-4 max-w-2xl font-sans text-[1.0625rem] font-normal leading-[1.65] tracking-[-0.01em] text-[#757472] dark:text-zinc-400 sm:mt-5 sm:text-xl">
         {description}

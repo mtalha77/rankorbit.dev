@@ -65,6 +65,25 @@ export function websiteSchema(): Json {
   };
 }
 
+/** A typed web page (AboutPage, ContactPage, CollectionPage, WebPage) tied to the site and the organization. */
+export function webPageSchema(input: {
+  type: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  name: string;
+  description: string;
+  path: string;
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": input.type,
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    inLanguage: "en-US",
+    isPartOf: { "@id": SCHEMA_IDS.website },
+    about: { "@id": SCHEMA_IDS.organization },
+  };
+}
+
 export function breadcrumbSchema(items: { name: string; path: string }[]): Json {
   return {
     "@context": "https://schema.org",

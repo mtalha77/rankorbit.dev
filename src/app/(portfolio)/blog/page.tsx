@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/seo/schema";
 import { BlogPage } from "@/components/BlogPage/BlogPage";
 import { Footer } from "@/components/Footer/Footer";
 import { toPublicCard } from "@/lib/blog/map-public";
@@ -15,6 +17,19 @@ export const metadata: Metadata = {
   description:
     "Notes from the Rank Orbit Dev studio on building healthcare, AI and marketplace products, hiring engineers and shipping software that lasts.",
 };
+
+const schemas = [
+  webPageSchema({
+    type: "CollectionPage",
+    name: "Rank Orbit Dev Blog",
+    description: String(metadata.description),
+    path: "/blog",
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+  ]),
+];
 
 export default async function BlogRoutePage() {
   let posts: ReturnType<typeof toPublicCard>[] = [];
@@ -34,6 +49,7 @@ export default async function BlogRoutePage() {
 
   return (
     <>
+      <JsonLd data={schemas} />
       <BlogPage posts={posts} />
       <Footer />
     </>
