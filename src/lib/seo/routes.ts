@@ -201,7 +201,7 @@ export const SEO_ROUTES: readonly SeoRoute[] = [
   { path: "/privacy", segment: "legal", index: true, inSitemap: true, priority: 0.2, changeFrequency: "yearly" },
   { path: "/terms", segment: "legal", index: true, inSitemap: true, priority: 0.2, changeFrequency: "yearly" },
 
-  // Landing pages built for paid ads. /industries and /hire-developers also rank organically (17 Dec 2026); /vibe-code-rescue stays out of the sitemap for now.
+  // Landing pages built for paid ads. /industries and /hire-developers also rank organically (17 Dec 2026); /vibe-code-rescue joined the sitemap 19 Dec 2026, ahead of its supporting blog post.
   // until each one is reviewed for overlap with the service pages above.
   {
     path: "/industries",
@@ -223,7 +223,7 @@ export const SEO_ROUTES: readonly SeoRoute[] = [
     primaryKeyword: "hire software developers",
     summary: "Hire senior software developers who join your team and work in your time zone.",
   },
-  { path: "/vibe-code-rescue", segment: "landing", index: true, inSitemap: false, priority: 0.5, changeFrequency: "monthly" },
+  { path: "/vibe-code-rescue", segment: "landing", index: true, inSitemap: true, priority: 0.7, changeFrequency: "monthly" },
 
   // Booking and thank-you steps: never indexed.
   { path: "/book", segment: "utility", index: false, inSitemap: false, priority: 0, changeFrequency: "yearly" },

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { breadcrumbSchema, organizationSchema, serviceSchema } from "@/lib/seo/schema";
 import Image from "next/image";
 import { CaseStudies } from "@/components/custom-software/case-studies";
 import { Faqs } from "@/components/custom-software/faqs";
@@ -17,9 +19,25 @@ export const metadata: Metadata = {
   alternates: canonical("/vibe-code-rescue"),
 };
 
+const schemas = [
+  organizationSchema(),
+  serviceSchema({
+    name: "Vibe Code Rescue",
+    description:
+      "Audit, stabilize and finish apps built with AI coding tools so founders can ship and own them.",
+    path: "/vibe-code-rescue",
+    serviceType: "Software rescue and code audit",
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Vibe Code Rescue", path: "/vibe-code-rescue" },
+  ]),
+];
+
 export default function VibeCodeRescuePage() {
   return (
     <LandingScroll>
+      <JsonLd data={schemas} />
       <VibeRescueHero />
 
       <section id="brands" className="relative z-10 px-4 py-5 sm:px-8 sm:py-6">
