@@ -212,7 +212,7 @@ export const FIGMA_IMAGES = {
 
 /** Local optimized homepage assets (WebP). */
 export const LOCAL_OPTIMIZED = {
-  videoPoster: "/video-section-placeholder.webp",
+  videoPoster: "/video-section-poster.webp",
   ctaPoster: "/insta.webp",
   avatar1: "/custom-software/avatars/avatar-1.webp",
   avatar2: "/custom-software/avatars/avatar-2.webp",
