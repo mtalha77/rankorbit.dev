@@ -31,7 +31,7 @@ export default async function AdminProfilePage() {
             Add an admin
           </h2>
           <p className="mb-4 text-sm text-white/50">
-            Creates a one-time link. The new admin opens it and sets their own password.
+            Creates a one-time link that expires in 24 hours. The person opens it and sets their own password; for an existing admin, it sets a new one.
           </p>
           <InviteAdminForm />
         </div>

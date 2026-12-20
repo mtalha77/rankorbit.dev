@@ -1,10 +1,11 @@
 import { createHash, randomBytes } from "node:crypto";
 import { getDb } from "@/lib/mongodb";
-import { findAdminByEmail, upsertAdminUser } from "@/lib/auth/admin-repository";
+import { upsertAdminUser } from "@/lib/auth/admin-repository";
 
 /**
  * One-time admin invites. A signed-in admin creates an invite for an email;
- * the invitee opens the link and sets their own password. Only a SHA-256 hash
+ * the invitee opens the link and sets their own password (for an existing admin,
+ * the link sets a new password). Only a SHA-256 hash
  * of the token is stored, the link works once and expires after 24 hours.
  */
 const INVITE_HOURS = 24;
@@ -28,10 +29,6 @@ export async function createAdminInvite(
   if (!isValidEmail(normalized)) {
     return { ok: false, message: "Enter a valid email address." };
   }
-  if (await findAdminByEmail(normalized)) {
-    return { ok: false, message: "That email is already an admin." };
-  }
-
   const token = randomBytes(32).toString("base64url");
   const now = new Date();
   const db = await getDb();
@@ -75,9 +72,16 @@ export async function acceptAdminInvite(
     return { ok: false, message: "This invite link is invalid, used or expired." };
   }
   const email = String(claimed.email);
-  if (await findAdminByEmail(email)) {
-    return { ok: false, message: "That email is already an admin. Sign in instead." };
+  try {
+    // Creates the admin, or sets a new password if the email is already an admin.
+    await upsertAdminUser(email, password);
+  } catch (error) {
+    // Give the link back so the invitee can try again.
+    await db.collection(COLLECTION).updateOne(
+      { _id: claimed._id },
+      { $set: { usedAt: null } },
+    );
+    throw error;
   }
-  await upsertAdminUser(email, password);
   return { ok: true, email };
 }
