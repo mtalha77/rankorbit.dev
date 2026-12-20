@@ -232,6 +232,11 @@ export const SEO_ROUTES: readonly SeoRoute[] = [
   { path: "/hire-developers/book", segment: "utility", index: false, inSitemap: false, priority: 0, changeFrequency: "yearly" },
   { path: "/industries/book", segment: "utility", index: false, inSitemap: false, priority: 0, changeFrequency: "yearly" },
   { path: "/vibe-code-rescue/book", segment: "utility", index: false, inSitemap: false, priority: 0, changeFrequency: "yearly" },
+
+  // Hire-developers request form steps and case-study PDF viewers: never indexed.
+  { path: "/hire-developers/stack", segment: "utility", index: false, inSitemap: false, priority: 0, changeFrequency: "yearly" },
+  { path: "/hire-developers/team", segment: "utility", index: false, inSitemap: false, priority: 0, changeFrequency: "yearly" },
+  { path: "/hire-developers/contact", segment: "utility", index: false, inSitemap: false, priority: 0, changeFrequency: "yearly" },
 ];
 
 /** Paths that must never be crawled. */
