@@ -154,7 +154,7 @@ export function DeviceShowcase({ desktop, phones = [] }: { desktop?: CaseStudyIm
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative mx-auto w-full max-w-[760px] px-[4%] py-6 sm:py-8"
+      className="relative mx-auto w-full max-w-[880px] px-[4%] py-6 sm:py-8"
       style={{ perspective: "2000px" }}
     >
       <style>{css}</style>
