@@ -414,19 +414,19 @@ export const hireReactDevelopersContent: ServiceSubPageContent = {
     description: "Practical reading before you commit to a team extension.",
     items: [
       blogLink(
-        "How to evaluate a React developer before you hire",
-        "/dedicated-development-team",
-        "Hiring",
+        "Case study: Teledental, a virtual dental clinic in React",
+        "/projects/teledental",
+        "Case study",
       ),
       blogLink(
-        "React or full stack: which engineer does your product need?",
-        "/hire-full-stack-developers",
-        "Guide",
+        "Case study: Maverick Motors online dealership",
+        "/projects/maverickmotors",
+        "Case study",
       ),
       blogLink(
-        "Onboarding a remote engineer in ten working days",
-        "/contact",
-        "Process",
+        "Project, MVP or dedicated team: compare engagement models",
+        "/models",
+        "Planning",
       ),
     ],
   },

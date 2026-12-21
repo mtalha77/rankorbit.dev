@@ -437,19 +437,19 @@ export const reactNativeDevelopmentContent: ServiceSubPageContent = {
     description: "Useful reading before you commission an app.",
     items: [
       blogLink(
-        "React Native versus native: a practical comparison",
-        "/dedicated-development-team",
-        "Guide",
+        "Case study: TASK, an AI marketplace on iOS and Android",
+        "/projects/task",
+        "Case study",
       ),
       blogLink(
-        "What to look for when hiring a mobile app team",
-        "/hire-react-developers",
-        "Hiring",
+        "Case study: Quatta, a 4.9-star fintech app",
+        "/projects/quatta",
+        "Case study",
       ),
       blogLink(
-        "Sharing code between a React web app and mobile app",
-        "/react-development",
-        "Process",
+        "Scope your mobile app",
+        "/scope",
+        "Planning",
       ),
     ],
   },

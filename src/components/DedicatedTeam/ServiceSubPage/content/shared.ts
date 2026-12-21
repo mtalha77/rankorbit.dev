@@ -92,8 +92,8 @@ export function relatedServicesFor(
 /** Resource / blog cards always land on the portfolio blog index. */
 export function blogLink(
   label: string,
-  _href: string,
+  href: string,
   meta: string,
 ): ServiceBlogLink {
-  return { label, href: "/blog", meta };
+  return { label, href, meta };
 }
