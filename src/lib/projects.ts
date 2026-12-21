@@ -406,6 +406,7 @@ export function getRelatedProjects(slug: string, limit = 3) {
  */
 export const SERVICE_PAGE_WORK: Record<string, string[]> = {
   "/custom-software-development": ["brello-health", "teledental", "araya", "caro-health", "alter-house", "task"],
+  "/industries/healthcare-software-development": ["teledental", "brello-health", "snatched", "caro-health", "araya"],
   "/industries": ["brello-health", "snatched", "teledental", "caro-health", "araya", "quatta"],
   "/mvp-development": ["araya", "task", "quatta", "alter-house"],
   "/dedicated-development-team": ["brello-health", "snatched", "araya"],

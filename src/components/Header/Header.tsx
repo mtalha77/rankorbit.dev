@@ -46,7 +46,7 @@ export function Header(_props: HeaderProps = {}) {
   const isPhotoStudioHero =
     pathname === "/blog" || pathname.startsWith("/blog/");
   const isServiceSubPage = SERVICE_SUBPAGE_SLUGS.some(
-    (slug) => pathname === `/${slug}`,
+    (slug) => pathname === `/${slug}` || pathname.endsWith(`/${slug}`),
   );
   /**
    * Dark full-bleed / photo heroes — keep light-mark chrome until scrolled.
