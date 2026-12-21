@@ -23,7 +23,7 @@ export const PROJECTS = [
     mediaFolder: "",
     slug: "brello-health",
     title: "Brello Health",
-    metaTitle: "Brello Health Telehealth Platform Case Study | Rank Orbit Dev",
+    metaTitle: "Brello Health Telehealth Platform | Rank Orbit Dev",
     metaDescription:
       "How Rank Orbit Dev’s dedicated team runs Brello Health’s telehealth platform end to end, with under-3-minute response on live issues.",
     subtitle: "Full-platform engineering partner",
