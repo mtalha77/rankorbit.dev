@@ -23,12 +23,12 @@ export const PROJECTS = [
     mediaFolder: "",
     slug: "brello-health",
     title: "Brello Health",
-    metaTitle: "Brello Health Telehealth Replatform | Rank Orbit Dev",
+    metaTitle: "Brello Health Telehealth Platform Case Study | Rank Orbit Dev",
     metaDescription:
-      "How Rank Orbit Dev is moving Brello Health’s telehealth store from WordPress to Payload CMS and a new AWS checkout without pausing a sale.",
-    subtitle: "Telehealth commerce replatform",
+      "How Rank Orbit Dev’s dedicated team runs Brello Health’s telehealth platform end to end, with under-3-minute response on live issues.",
+    subtitle: "Full-platform engineering partner",
     description:
-      "A dedicated full-stack team moving a national telehealth store to Payload CMS and a new Nexus checkout on AWS, page by page, while it keeps selling every day.",
+      "A dedicated full-stack team working with Brello’s CEO and CTO across backend, frontend, Stripe and marketing pages, with under-3-minute response on live issues.",
     year: "2026",
     role: "Full-Stack Team",
     client: "Brello Health",
