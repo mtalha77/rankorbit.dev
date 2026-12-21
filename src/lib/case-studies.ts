@@ -13,16 +13,23 @@ export type CaseStudySection = {
 
 export type CaseStudyLink = { label: string; href: string };
 
-export type CaseStudyImage = { src: string; alt: string; label: string; caption?: string };
+export type CaseStudyImage = {
+  src: string;
+  alt: string;
+  label: string;
+  caption?: string;
+  /** A tall full-page capture: the device screen scrolls through it. */
+  scroll?: boolean;
+};
 
 export type CaseStudy = {
   /** One-sentence summary shown first. */
   lead: string;
   /** Headline results, shown as large figures. Real numbers only. */
   stats: { value: string; label: string }[];
-  /** Desktop views shown in a laptop frame; the reader switches between them. Empty with phones set shows phones only. */
+  /** Desktop view shown on the 3D laptop in the page hero (first entry). Empty with phones set shows phones only. */
   showcase: CaseStudyImage[];
-  /** Mobile views shown in phone frames; the first one overlaps the laptop. */
+  /** Mobile views on 3D phones: the first beside the laptop, the second behind it. Phones only: shown as a fan. */
   phones?: CaseStudyImage[];
   glance: { label: string; value: string; href?: string }[];
   sections: CaseStudySection[];
@@ -38,10 +45,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "<3 min", label: "Response time on live issues" },
     ],
     showcase: [
-      { src: "/projects/case-studies/brello-desktop.webp", label: "Product page", alt: "Brello Health product page with plan selection and checkout" },
+      { src: "/projects/case-studies/brello-scroll.webp", label: "Product page", alt: "Brello Health product page with plan selection and checkout", scroll: true },
     ],
     phones: [
-      { src: "/projects/case-studies/brello-mobile.webp", label: "Mobile product page", alt: "Brello Health product page on a phone with the sticky start button" },
+      { src: "/projects/case-studies/brello-mscroll.webp", label: "Mobile product page", alt: "Brello Health product page on a phone", scroll: true },
     ],
     lead:
       "Brello Health sells GLP-1 weight-loss and wellness programs online, with new orders and renewals every day. Our dedicated full-stack team works side by side with Brello's CEO, CTO and in-house tech teams on the whole platform: the backend and frontend, the Stripe revenue side, the marketing pages, and a move from WordPress to Payload CMS and a new Nexus checkout on AWS, all while the business keeps selling.",
@@ -99,7 +106,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "Staging", label: "First, before production" },
     ],
     showcase: [
-      { src: "/projects/case-studies/snatched-desktop.webp", label: "Homepage", alt: "Snatched telehealth homepage" },
+      { src: "/projects/case-studies/snatched-scroll.webp", label: "Homepage", alt: "Snatched telehealth homepage and treatment catalog", scroll: true },
     ],
     phones: [
       { src: "/projects/case-studies/snatched-mobile.webp", label: "Mobile homepage", alt: "Snatched homepage on a phone" },
@@ -155,10 +162,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "24/7", label: "Virtual dental care" },
     ],
     showcase: [
-      { src: "/projects/case-studies/teledental-desktop.webp", label: "Homepage", alt: "Teledental homepage for live video dentist consultations" },
+      { src: "/projects/case-studies/teledental-scroll.webp", label: "Homepage", alt: "Teledental homepage for live video dentist consultations", scroll: true },
     ],
     phones: [
-      { src: "/projects/case-studies/teledental-mobile.webp", label: "Mobile homepage", alt: "Teledental homepage on a phone" },
+      { src: "/projects/case-studies/teledental-mscroll.webp", label: "Mobile homepage", alt: "Teledental homepage on a phone", scroll: true },
     ],
     lead:
       "Teledental connects patients with certified teledentists for virtual consults and emergency dental care, from home, 24/7. We took its live React site and built the product behind it, milestone by milestone: onboarding, dashboards, video visits, payments and an on-demand model that matches a patient with an available dentist.",
@@ -317,7 +324,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "Live", label: "With paying subscribers" },
     ],
     showcase: [
-      { src: "/projects/case-studies/altr-desktop.webp", label: "Homepage", alt: "ALTR HOUSE homepage with a projected sewing pattern" },
+      { src: "/projects/case-studies/altr-scroll.webp", label: "Homepage", alt: "ALTR HOUSE homepage, live pattern generator and plans", scroll: true },
     ],
     phones: [
       { src: "/projects/case-studies/altr-mobile.webp", label: "Mobile homepage", alt: "ALTR HOUSE homepage on a phone" },
@@ -373,10 +380,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "2", label: "App stores, live" },
     ],
     showcase: [
-      { src: "/projects/case-studies/task-desktop.webp", label: "Product site", alt: "TASK marketplace website" },
+      { src: "/projects/case-studies/task-scroll.webp", label: "Product site", alt: "TASK marketplace website", scroll: true },
     ],
     phones: [
-      { src: "/projects/case-studies/task-mobile.webp", label: "Mobile site", alt: "TASK website on a phone with the app preview" },
+      { src: "/projects/case-studies/task-mscroll.webp", label: "Mobile site", alt: "TASK website on a phone", scroll: true },
     ],
     lead:
       "TASK is a mobile marketplace on iOS and Android where brands post paid tasks and independent taskers complete them. We built the backend, the admin dashboard and the mobile app, with AI that turns keyword data into a campaign plan and a two-way sync with partner platform RankBell, all backed by 758 automated tests.",
@@ -490,10 +497,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "3", label: "Screen sizes polished" },
     ],
     showcase: [
-      { src: "/projects/case-studies/maverick-desktop.webp", label: "Homepage", alt: "Maverick Motors homepage with vehicle search" },
+      { src: "/projects/case-studies/maverick-scroll.webp", label: "Homepage", alt: "Maverick Motors homepage with vehicle search and cash offer", scroll: true },
     ],
     phones: [
-      { src: "/projects/case-studies/maverick-mobile.webp", label: "Mobile homepage", alt: "Maverick Motors homepage on a phone" },
+      { src: "/projects/case-studies/maverick-mscroll.webp", label: "Mobile homepage", alt: "Maverick Motors homepage on a phone", scroll: true },
     ],
     lead:
       "Maverick Motors sells cars fully online from the Dallas-Fort Worth area, so its website is its showroom. We audited and polished every screen of its React and Tailwind site, and the client came back with a second contract to rebuild four key pages from a new design.",

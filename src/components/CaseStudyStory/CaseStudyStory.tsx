@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { CaseStudy, CaseStudySection } from "@/lib/case-studies";
-import { CaseStudyShowcase } from "./CaseStudyShowcase";
 
 const eyebrow =
   "font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#049B56] dark:text-[#05FF85]";
@@ -53,19 +52,9 @@ function Section({ section, index }: { section: CaseStudySection; index: number 
 
 export function CaseStudyStory({
   study,
-  title,
-  fallbackImage,
 }: {
   study: CaseStudy;
-  title: string;
-  fallbackImage: string;
 }) {
-  const phones = study.phones ?? [];
-  const showcase =
-    study.showcase.length > 0 || phones.length > 0
-      ? study.showcase
-      : [{ src: fallbackImage, label: title, alt: `${title} product screens` }];
-
   return (
     <article
       aria-labelledby="case-study-heading"
@@ -94,12 +83,6 @@ export function CaseStudyStory({
             </div>
           ))}
         </dl>
-
-        {/* Product */}
-        <div className="mt-12">
-          <CaseStudyShowcase desktop={showcase} phones={phones} />
-        </div>
-
 
         {/* At a glance */}
         <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-white/10 dark:bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
