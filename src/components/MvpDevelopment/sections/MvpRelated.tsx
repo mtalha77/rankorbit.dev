@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { VelocityTilt } from "@/components/motion/VelocityTilt";
 import { useEffect, useRef, useState } from "react";
 import { DedicatedSectionHeading } from "@/components/DedicatedTeam/DedicatedSectionHeading";
 import {
@@ -93,38 +94,40 @@ export function MvpRelated() {
                       : "translate-y-10 opacity-0"
                   }`}
                 >
-                  <Link
-                    href={item.href}
-                    className={`relative flex h-full min-h-[14rem] flex-col overflow-hidden rounded-[1.35rem] p-6 shadow-[0_12px_32px_-22px_rgba(12,16,19,0.25)] sm:min-h-[15.5rem] sm:p-7 ${
-                      isColorful
-                        ? "border border-transparent bg-[#05FF85]"
-                        : "border border-zinc-200/90 bg-white"
-                    }`}
-                  >
-                    <h3
-                      className={`relative z-10 font-sans text-xl font-bold leading-snug tracking-[0.03em] sm:text-2xl ${
-                        isColorful ? "text-[#0C1013]" : "text-[#22211F]"
+                  <VelocityTilt className="h-full">
+                    <Link
+                      href={item.href}
+                      className={`relative flex h-full min-h-[14rem] flex-col overflow-hidden rounded-[1.35rem] p-6 shadow-[0_12px_32px_-22px_rgba(12,16,19,0.25)] sm:min-h-[15.5rem] sm:p-7 ${
+                        isColorful
+                          ? "border border-transparent bg-[#05FF85]"
+                          : "border border-zinc-200/90 bg-white"
                       }`}
                     >
-                      {item.label}
-                    </h3>
-                    <p
-                      className={`relative z-10 mt-3 flex-1 font-sans text-base leading-[1.7] tracking-[-0.01em] sm:text-lg ${
-                        isColorful ? "text-[#0C1013]/75" : "text-[#757472]"
-                      }`}
-                    >
-                      {item.description}
-                    </p>
+                      <h3
+                        className={`relative z-10 font-sans text-xl font-bold leading-snug tracking-[0.03em] sm:text-2xl ${
+                          isColorful ? "text-[#0C1013]" : "text-[#22211F]"
+                        }`}
+                      >
+                        {item.label}
+                      </h3>
+                      <p
+                        className={`relative z-10 mt-3 flex-1 font-sans text-base leading-[1.7] tracking-[-0.01em] sm:text-lg ${
+                          isColorful ? "text-[#0C1013]/75" : "text-[#757472]"
+                        }`}
+                      >
+                        {item.description}
+                      </p>
 
-                    <span
-                      className={`relative z-10 mt-5 inline-flex items-center gap-1.5 font-sans text-base font-medium ${
-                        isColorful ? "text-[#0C1013]" : "text-[#049B56]"
-                      }`}
-                    >
-                      Explore
-                      <span aria-hidden>→</span>
-                    </span>
-                  </Link>
+                      <span
+                        className={`relative z-10 mt-5 inline-flex items-center gap-1.5 font-sans text-base font-medium ${
+                          isColorful ? "text-[#0C1013]" : "text-[#049B56]"
+                        }`}
+                      >
+                        Explore
+                        <span aria-hidden>→</span>
+                      </span>
+                    </Link>
+                  </VelocityTilt>
                 </li>
               );
             })}
@@ -166,41 +169,43 @@ export function MvpRelated() {
                       : "translate-y-10 opacity-0 blur-[4px]"
                   }`}
                 >
-                  <Link
-                    href={item.href}
-                    className={`relative flex h-full min-h-[15rem] flex-col overflow-hidden rounded-[1.35rem] p-6 shadow-[0_16px_40px_-24px_rgba(12,16,19,0.45)] sm:min-h-[16.5rem] sm:p-7 ${
-                      isColorful
-                        ? "border border-transparent bg-[#05FF85]"
-                        : "border border-zinc-200/80 bg-white"
-                    }`}
-                  >
-                    <span
-                      className={`relative z-10 inline-flex w-fit rounded-full border px-2.5 py-1 font-sans text-[0.65rem] font-semibold uppercase tracking-[0.16em] ${
+                  <VelocityTilt className="h-full">
+                    <Link
+                      href={item.href}
+                      className={`relative flex h-full min-h-[15rem] flex-col overflow-hidden rounded-[1.35rem] p-6 shadow-[0_16px_40px_-24px_rgba(12,16,19,0.45)] sm:min-h-[16.5rem] sm:p-7 ${
                         isColorful
-                          ? "border-[#0C1013]/25 bg-[#0C1013]/10 text-[#0C1013]"
-                          : "border-[#049B56]/30 bg-[#049B56]/10 text-[#049B56]"
+                          ? "border border-transparent bg-[#05FF85]"
+                          : "border border-zinc-200/80 bg-white"
                       }`}
                     >
-                      {item.meta}
-                    </span>
+                      <span
+                        className={`relative z-10 inline-flex w-fit rounded-full border px-2.5 py-1 font-sans text-[0.65rem] font-semibold uppercase tracking-[0.16em] ${
+                          isColorful
+                            ? "border-[#0C1013]/25 bg-[#0C1013]/10 text-[#0C1013]"
+                            : "border-[#049B56]/30 bg-[#049B56]/10 text-[#049B56]"
+                        }`}
+                      >
+                        {item.meta}
+                      </span>
 
-                    <h3
-                      className={`relative z-10 mt-5 font-sans text-xl font-bold leading-snug tracking-[0.03em] sm:text-[1.35rem] ${
-                        isColorful ? "text-[#0C1013]" : "text-[#22211F]"
-                      }`}
-                    >
-                      {item.label}
-                    </h3>
+                      <h3
+                        className={`relative z-10 mt-5 font-sans text-xl font-bold leading-snug tracking-[0.03em] sm:text-[1.35rem] ${
+                          isColorful ? "text-[#0C1013]" : "text-[#22211F]"
+                        }`}
+                      >
+                        {item.label}
+                      </h3>
 
-                    <span
-                      className={`relative z-10 mt-auto inline-flex items-center gap-2 pt-8 font-sans text-sm font-semibold tracking-[0.04em] ${
-                        isColorful ? "text-[#0C1013]" : "text-[#049B56]"
-                      }`}
-                    >
-                      Read article
-                      <span aria-hidden>→</span>
-                    </span>
-                  </Link>
+                      <span
+                        className={`relative z-10 mt-auto inline-flex items-center gap-2 pt-8 font-sans text-sm font-semibold tracking-[0.04em] ${
+                          isColorful ? "text-[#0C1013]" : "text-[#049B56]"
+                        }`}
+                      >
+                        Read article
+                        <span aria-hidden>→</span>
+                      </span>
+                    </Link>
+                  </VelocityTilt>
                 </li>
               );
             })}

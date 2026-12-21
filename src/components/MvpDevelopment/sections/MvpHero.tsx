@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { resolveHeroImage } from "@/components/DedicatedTeam/hero-images";
 import { MVP_HERO } from "@/components/MvpDevelopment/content";
 import { sectionPaddingX } from "@/lib/design";
@@ -46,12 +47,14 @@ export function MvpHero() {
           </p>
 
           <div className="mt-8 flex w-full flex-col items-center gap-3 sm:mt-10 sm:flex-row sm:items-center sm:justify-start sm:gap-4">
-            <Link
-              href={MVP_HERO.primaryCta.href}
-              className="cssbuttons-io inline-flex h-12 w-full max-w-[300px] items-center justify-center px-7 text-[16px] leading-none font-semibold tracking-[-0.01em] shadow-[0_8px_20px_rgba(5,0,21,0.3),inset_0_1px_1px_rgba(255,255,255,.16),inset_0_-2px_6px_rgba(0,0,0,.22)] sm:h-14 sm:w-auto sm:min-w-[180px] sm:px-9 sm:text-[18px]"
-            >
-              <span>{MVP_HERO.primaryCta.label}</span>
-            </Link>
+            <Magnetic className="w-full max-w-[300px] justify-center sm:w-auto">
+              <Link
+                href={MVP_HERO.primaryCta.href}
+                className="cssbuttons-io inline-flex h-12 w-full max-w-[300px] items-center justify-center px-7 text-[16px] leading-none font-semibold tracking-[-0.01em] shadow-[0_8px_20px_rgba(5,0,21,0.3),inset_0_1px_1px_rgba(255,255,255,.16),inset_0_-2px_6px_rgba(0,0,0,.22)] sm:h-14 sm:w-auto sm:min-w-[180px] sm:px-9 sm:text-[18px]"
+              >
+                <span>{MVP_HERO.primaryCta.label}</span>
+              </Link>
+            </Magnetic>
             <Link
               href={MVP_HERO.secondaryCta.href}
               className="inline-flex h-12 w-full max-w-[300px] items-center justify-center rounded-full border border-white/35 bg-white/10 px-7 text-[16px] font-medium tracking-[-0.01em] text-white backdrop-blur-sm transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-white/55 hover:bg-white/15 sm:h-14 sm:w-auto sm:min-w-[180px] sm:px-9 sm:text-[18px]"

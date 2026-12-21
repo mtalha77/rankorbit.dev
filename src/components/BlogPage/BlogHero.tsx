@@ -59,14 +59,19 @@ export function BlogHero({ query, onQueryChange, onSearch }: BlogHeroProps) {
           </p>
 
           <form
-            className="mt-8 mx-auto flex w-[82%] max-w-xl flex-col gap-3 sm:mt-9 sm:w-full sm:flex-row sm:items-stretch sm:gap-3"
+            className="mt-8 mx-auto flex w-[82%] max-w-xl flex-col gap-3 sm:mt-9 sm:w-full sm:flex-row sm:items-stretch sm:justify-center sm:gap-3"
             onSubmit={(e) => {
               e.preventDefault();
               onSearch();
             }}
             role="search"
           >
-            <label className="relative min-w-0 flex-1">
+            {/* Search expand: compact until focused or filled, then grows to full width. */}
+            <label
+              className={`relative min-w-0 flex-1 transition-[width] duration-500 ease-[cubic-bezier(0.2,0.9,0.25,1)] sm:flex-none sm:focus-within:w-[calc(100%-8.5rem)] ${
+                query ? "sm:w-[calc(100%-8.5rem)]" : "sm:w-[17rem]"
+              }`}
+            >
               <span className="sr-only">Search articles</span>
               <Search
                 className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-[#94928E] dark:text-zinc-500"

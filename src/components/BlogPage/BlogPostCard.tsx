@@ -11,7 +11,7 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
   return (
     <Link
       href={post.href}
-      className="group relative flex aspect-[16/10] w-full flex-col overflow-hidden rounded-2xl"
+      className="ro-skeleton group relative flex aspect-[16/10] w-full flex-col overflow-hidden rounded-2xl"
     >
       <Image
         src={post.imageSrc}

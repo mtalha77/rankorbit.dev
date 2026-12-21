@@ -469,3 +469,16 @@ h6 {
 .slide.is-active .slide__title .title-line:nth-of-type(2n) .title-line__span {
   transition-delay: 0.2s;
 }
+
+/* Skeleton shimmer used by SkeletonImage (skeleton handoff) */
+.ro-skeleton {
+  background: linear-gradient(100deg, rgba(161, 161, 170, 0.18) 20%, rgba(161, 161, 170, 0.34) 40%, rgba(161, 161, 170, 0.18) 60%);
+  background-size: 200% 100%;
+  animation: ro-shimmer 1.3s linear infinite;
+}
+@keyframes ro-shimmer {
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ro-skeleton { animation: none; }
+}

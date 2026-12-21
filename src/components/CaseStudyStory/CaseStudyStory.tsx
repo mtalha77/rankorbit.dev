@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Magnetic } from "@/components/motion/Magnetic";
 import type { CaseStudy, CaseStudySection } from "@/lib/case-studies";
 
 const eyebrow =
@@ -140,12 +141,14 @@ export function CaseStudyStory({
               Tell us what you are building and we will scope it with you.
             </p>
           </div>
-          <Link
-            href="/scope"
-            className="cssbuttons-io inline-flex h-12 shrink-0 items-center justify-center px-7 text-[15px] font-semibold sm:h-14 sm:text-[16px]"
-          >
-            <span>Scope your project</span>
-          </Link>
+          <Magnetic>
+            <Link
+              href="/scope"
+              className="cssbuttons-io inline-flex h-12 shrink-0 items-center justify-center px-7 text-[15px] font-semibold sm:h-14 sm:text-[16px]"
+            >
+              <span>Scope your project</span>
+            </Link>
+          </Magnetic>
         </div>
 
         {study.sources && study.sources.length > 0 ? (

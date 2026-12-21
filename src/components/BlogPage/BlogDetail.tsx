@@ -4,6 +4,8 @@ import { BLOG_PAGE } from "@/components/BlogPage/content";
 import type { PublicBlogDetail } from "@/lib/blog/map-public";
 import { sectionPaddingX } from "@/lib/design";
 import { AUTHOR } from "@/lib/seo/site";
+import { LiquidHeart } from "@/components/motion/LiquidHeart";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 type BlogDetailProps = {
   post: PublicBlogDetail;
@@ -104,6 +106,10 @@ export function BlogDetail({ post }: BlogDetailProps) {
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
 
+          <div className="mt-12 flex justify-center">
+            <LiquidHeart storageKey={`ro-blog-liked:${post.slug}`} label="Found this useful?" />
+          </div>
+
           <aside
             aria-label="About the author"
             className="mt-12 flex gap-4 rounded-2xl border border-zinc-200/90 bg-white p-5 sm:gap-5 sm:p-6 dark:border-white/10 dark:bg-white/5"
@@ -146,12 +152,14 @@ export function BlogDetail({ post }: BlogDetailProps) {
             >
               {detail.backLabel}
             </Link>
-            <Link
-              href={detail.ctaHref}
-              className="cssbuttons-io inline-flex h-12 items-center justify-center px-7 text-[15px] font-semibold sm:h-14 sm:text-[16px]"
-            >
-              <span>{detail.ctaLabel}</span>
-            </Link>
+            <Magnetic>
+              <Link
+                href={detail.ctaHref}
+                className="cssbuttons-io inline-flex h-12 items-center justify-center px-7 text-[15px] font-semibold sm:h-14 sm:text-[16px]"
+              >
+                <span>{detail.ctaLabel}</span>
+              </Link>
+            </Magnetic>
           </div>
         </div>
       </div>
