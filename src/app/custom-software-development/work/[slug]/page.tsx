@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NOINDEX } from "@/lib/seo/metadata";
 import { notFound } from "next/navigation";
-import { getProjectBySlug, PROJECTS, projectPdfPath } from "@/lib/projects";
+import { getProjectBySlug, PROJECTS, projectPdf } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
+  return PROJECTS.filter((project) => project.mediaFolder).map((project) => ({ slug: project.slug }));
 }
 
 /**
@@ -28,7 +28,8 @@ export default async function ProjectPdfPage({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  const pdfSrc = projectPdfPath(project.mediaFolder);
+  const pdfSrc = projectPdf(project);
+  if (!pdfSrc) notFound();
 
   return (
     <main className="flex h-dvh flex-col bg-[#0C1013] text-white">

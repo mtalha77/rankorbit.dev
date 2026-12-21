@@ -13,7 +13,160 @@ export function projectPdfPath(mediaFolder: string): string {
   return `/projects/${mediaFolder}/${mediaFolder}.pdf`;
 }
 
+/** The case study PDF for a project, or null when the project has no PDF (empty mediaFolder). */
+export function projectPdf(project: { mediaFolder: string }): string | null {
+  return project.mediaFolder ? projectPdfPath(project.mediaFolder) : null;
+}
+
 export const PROJECTS = [
+  {
+    mediaFolder: "",
+    slug: "brello-health",
+    title: "Brello Health",
+    metaTitle: "Brello Health Telehealth Replatform | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev is moving Brello Health’s telehealth store from WordPress to Payload CMS and a new AWS checkout without pausing a sale.",
+    subtitle: "Telehealth commerce replatform",
+    description:
+      "A dedicated full-stack team moving a national telehealth store to Payload CMS and a new Nexus checkout on AWS, page by page, while it keeps selling every day.",
+    year: "2026",
+    role: "Full-Stack Team",
+    client: "Brello Health",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/brello.webp",
+  },
+  {
+    mediaFolder: "",
+    slug: "snatched",
+    title: "Snatched",
+    metaTitle: "Snatched Telehealth Platform Case Study | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev engineers Snatched’s telehealth platform: role-based admin, audit logs and a HIPAA check on every release.",
+    subtitle: "Compliance-first telehealth platform",
+    description:
+      "Full-stack engineering and design for a LegitScript-certified telehealth brand: role-based admin, team invitations, audit logs and staging-first releases with a HIPAA check.",
+    year: "2026",
+    role: "Full-Stack Engineering",
+    client: "Snatched",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/snatched.webp",
+  },
+  {
+    mediaFolder: "12",
+    slug: "teledental",
+    title: "Teledental",
+    metaTitle: "Teledental Virtual Dental Clinic | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev turned Teledental’s React site into a live virtual dental clinic in five months: dashboards, video visits and payments.",
+    subtitle: "Telehealth & patient UX",
+    description:
+      "End-to-end UX for Teledental—accessible scheduling, calm clinical visuals, and compliance-minded patterns patients can trust.",
+    year: "2025",
+    role: "Design + Development",
+    client: "Teledental",
+    agency: "RankOrbit",
+    heroSrc: heroImg(
+      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209447/teledental_qvt5r3.png",
+    ),
+  },
+  {
+    mediaFolder: "",
+    slug: "caro-health",
+    title: "Caro Health",
+    metaTitle: "Caro Health Membership Platform | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built Caro Health’s membership platform in about three months: $0 virtual visits, referrals, payments and analytics in one product.",
+    subtitle: "Healthcare membership platform",
+    description:
+      "One web platform for a nationwide healthcare membership: instant sign-up, care access by plan, virtual visits, referrals and an analytics dashboard.",
+    year: "2026",
+    role: "Design + Development",
+    client: "Caro Health",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/caro-health.webp",
+  },
+  {
+    mediaFolder: "",
+    slug: "araya",
+    title: "Araya",
+    metaTitle: "Araya Multi-Tenant Healthcare Platform | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built Araya: a multi-tenant healthcare platform with insurance verification, checkout and automated patient follow-up texts.",
+    subtitle: "Multi-tenant healthcare operations",
+    description:
+      "A fully working MVP on a cloud-ready microservices stack: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
+    year: "2025",
+    role: "Full-Stack Development",
+    client: "SapientLogic",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/araya.webp",
+  },
+  {
+    mediaFolder: "7",
+    slug: "alter-house",
+    title: "ALTR HOUSE",
+    metaTitle: "ALTR HOUSE Custom Sewing Pattern SaaS | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built ALTR HOUSE, a platform that turns body measurements into made-to-measure sewing patterns, launched to paying subscribers.",
+    subtitle: "Made-to-measure pattern platform",
+    description:
+      "The full ALTR HOUSE platform: a pattern generation engine, user accounts, the Design Studio and checkout, launched to paying subscribers.",
+    year: "2026",
+    role: "Full Platform Build",
+    client: "ALTR HOUSE",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/altr-house.webp",
+  },
+  {
+    mediaFolder: "",
+    slug: "task",
+    title: "TASK",
+    metaTitle: "TASK AI Marketplace App Case Study | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built TASK, an iOS and Android marketplace where AI plans brand campaigns and taskers prove the work, with 758 tests.",
+    subtitle: "AI-assisted task marketplace",
+    description:
+      "Backend, admin dashboard and mobile app for a marketplace on iOS and Android, with AI campaign proposals and a two-way sync with partner platform RankBell.",
+    year: "2026",
+    role: "Full-Stack Development",
+    client: "TASK",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/task.webp",
+  },
+  {
+    mediaFolder: "",
+    slug: "quatta",
+    title: "Quatta",
+    metaTitle: "Quatta 4.9-Star Fintech App in Flutter | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built Quatta in Flutter: a Money Health Score, daily missions and an AI assistant, rated 4.9 out of 5 from 124 App Store ratings.",
+    subtitle: "Fintech mobile app",
+    description:
+      "A Flutter app that scores financial health and assigns daily missions, with an AI assistant, subscriptions and a coaching dashboard. Rated 4.9 on the App Store.",
+    year: "2026",
+    role: "Mobile + Web Development",
+    client: "Quatta",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/quatta.webp",
+  },
+  {
+    mediaFolder: "2",
+    slug: "maverickmotors",
+    title: "Maverick Motors",
+    metaTitle: "Maverick Motors Online Dealership UI | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev polished every screen of Maverick Motors’ online dealership in React and Tailwind, then rebuilt four key pages.",
+    subtitle: "Online dealership UI & redesign",
+    description:
+      "Frontend UI polish across mobile, tablet and desktop for an online-only car dealership in Texas, followed by a four-page redesign from new Figma files.",
+    year: "2025",
+    role: "Frontend UI + Redesign",
+    client: "Maverick Motors",
+    agency: "RankOrbit",
+    heroSrc: heroImg(
+      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209251/maverik_cqgyux.png",
+    ),
+  },
   {
     mediaFolder: "1",
     slug: "boxypack",
@@ -30,24 +183,6 @@ export const PROJECTS = [
     agency: "RankOrbit",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209218/boxypack_bpsr2l.png",
-    ),
-  },
-  {
-    mediaFolder: "2",
-    slug: "maverickmotors",
-    title: "Maverickmotors",
-    metaTitle: "Professional Automotive Platform Development Project",
-    metaDescription:
-      "Explore a modern automotive platform project built for performance, usability, and customer engagement with expert execution. Contact Us Today",
-    subtitle: "Automotive digital presence",
-    description:
-      "Campaign and web experience for Maverickmotors, emphasizing motion, craft, and a bold identity across touchpoints.",
-    year: "2024",
-    role: "Design + Development",
-    client: "Maverickmotors",
-    agency: "RankOrbit",
-    heroSrc: heroImg(
-      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209251/maverik_cqgyux.png",
     ),
   },
   {
@@ -123,24 +258,6 @@ export const PROJECTS = [
     ),
   },
   {
-    mediaFolder: "7",
-    slug: "alter-house",
-    title: "Alter House",
-    metaTitle: "Premium Real Estate Platform Development Showcase",
-    metaDescription:
-      "Discover a modern real estate platform built to improve property discovery, engagement, and customer experiences. Contact Us Today",
-    subtitle: "Hospitality & digital presence",
-    description:
-      "Brand and web experience for Alter House—warm storytelling, refined typography, and booking flows that feel effortless.",
-    year: "2025",
-    role: "Design + Development",
-    client: "Alter House",
-    agency: "RankOrbit",
-    heroSrc: heroImg(
-      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209360/alter_zj2nzu.png",
-    ),
-  },
-  {
     mediaFolder: "8",
     slug: "convera-hub",
     title: "Convera Hub",
@@ -212,29 +329,11 @@ export const PROJECTS = [
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209443/scramble_rjttez.png",
     ),
   },
-  {
-    mediaFolder: "12",
-    slug: "teledental",
-    title: "Teledental",
-    metaTitle: "Trusted Teledental Platform Development Project Study",
-    metaDescription:
-      "Explore a telehealth dental platform designed to improve patient access, communication, and service efficiency. Contact Us Today",
-    subtitle: "Telehealth & patient UX",
-    description:
-      "End-to-end UX for Teledental—accessible scheduling, calm clinical visuals, and compliance-minded patterns patients can trust.",
-    year: "2026",
-    role: "Design + Development",
-    client: "Teledental",
-    agency: "RankOrbit",
-    heroSrc: heroImg(
-      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209447/teledental_qvt5r3.png",
-    ),
-  },
 ] as const;
 
 export const PROJECT_HERO_SRCS: readonly string[] = PROJECTS.map((p) => p.heroSrc);
 
-export const PROJECT_PDF_SRCS: readonly string[] = PROJECTS.map((p) => projectPdfPath(p.mediaFolder));
+export const PROJECT_PDF_SRCS: readonly string[] = PROJECTS.flatMap((p) => (p.mediaFolder ? [projectPdfPath(p.mediaFolder)] : []));
 
 export type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 

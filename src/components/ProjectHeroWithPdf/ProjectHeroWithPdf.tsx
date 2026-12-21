@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 
 type ProjectHeroWithPdfProps = {
   heroSrc: string;
-  pdfSrc: string;
+  /** No PDF: the hero shows as a plain image. */
+  pdfSrc: string | null;
   projectTitle: string;
   /** Extra classes on the outer wrapper (e.g. alignment). */
   className?: string;
@@ -27,6 +28,29 @@ export function ProjectHeroWithPdf({ heroSrc, pdfSrc, projectTitle, className = 
       document.body.style.overflow = prevOverflow;
     };
   }, [open]);
+
+  if (!pdfSrc) {
+    return (
+      <div className={["relative mx-auto w-fit max-w-full", className].filter(Boolean).join(" ")}>
+        <div className="relative block max-w-full overflow-hidden rounded-2xl bg-zinc-100 ring-1 ring-zinc-300 dark:bg-zinc-950 dark:ring-white/10">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={heroSrc}
+            alt={`${projectTitle} product screens`}
+            width={1600}
+            height={900}
+            className="block h-auto max-h-[min(44vh,320px)] w-auto max-w-full object-contain sm:max-h-[min(48vh,380px)] lg:max-h-[min(calc(100dvh-12rem),440px)] xl:max-h-[min(calc(100dvh-12rem),480px)]"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+          <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-white/25 bg-black/45 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-widest text-white backdrop-blur-md sm:bottom-4 sm:left-4 sm:text-xs">
+            Case study below
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>

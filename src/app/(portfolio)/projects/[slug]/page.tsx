@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer/Footer";
 import { ProjectHeroWithPdf } from "@/components/ProjectHeroWithPdf/ProjectHeroWithPdf";
-import { getPrevNextSlugs, getProjectBySlug, PROJECTS, projectPdfPath } from "@/lib/projects";
+import { getPrevNextSlugs, getProjectBySlug, PROJECTS, projectPdf } from "@/lib/projects";
+import { getCaseStudy } from "@/lib/case-studies";
+import { CaseStudyStory } from "@/components/CaseStudyStory/CaseStudyStory";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { canonical } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
@@ -47,7 +49,8 @@ export default async function ProjectPage({ params }: Props) {
 
   const { prev, next } = getPrevNextSlugs(slug);
   const heroSrc = project.heroSrc;
-  const pdfSrc = projectPdfPath(project.mediaFolder);
+  const pdfSrc = projectPdf(project);
+  const study = getCaseStudy(project.slug);
 
   return (
     <>
@@ -90,6 +93,8 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </div>
       </div>
+
+      {study ? <CaseStudyStory study={study} title={project.title} fallbackImage={heroSrc} /> : null}
 
       {/* Mobile: in-flow so it doesn’t float over meta. lg+: fixed bottom pill. */}
       <nav
