@@ -20,7 +20,11 @@ export type Feature =
   | "admin"
   | "search"
   | "chat"
-  | "integrations";
+  | "integrations"
+  | "booking"
+  | "video"
+  | "notifications"
+  | "maps";
 export type Scale = "pilot" | "mvp" | "early" | "growth" | "scale";
 export type Timeline = "asap" | "normal" | "comfortable" | "flexible";
 

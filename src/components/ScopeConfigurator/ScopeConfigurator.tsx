@@ -17,6 +17,7 @@ const springSoft = { type: "spring" as const, stiffness: 160, damping: 26, mass:
 import {
   ArrowLeftRight,
   BarChart3,
+  Bell,
   Brain,
   Building2,
   Calendar,
@@ -43,6 +44,8 @@ import {
   Sparkles,
   TrendingUp,
   Upload,
+  Video,
+  MapPin,
   Workflow,
   Zap,
 } from "lucide-react";
@@ -60,6 +63,8 @@ import {
   type StackResult,
   type Timeline,
 } from "./logic";
+import { ProductPreview } from "@/components/custom-software/product-preview";
+import type { BuilderFeature, WidgetKind } from "@/lib/industry-builder";
 
 type Step = 1 | 2 | 3 | 4 | "R";
 
@@ -95,7 +100,31 @@ const FEAT_OPTS: Opt[] = [
   { v: "integrations", title: "Integrations", Icon: Plug },
   { v: "analytics", title: "Analytics", Icon: BarChart3 },
   { v: "admin", title: "Admin panel", Icon: Settings },
+  { v: "booking", title: "Booking", Icon: Calendar },
+  { v: "video", title: "Video calls", Icon: Video },
+  { v: "notifications", title: "Notifications", Icon: Bell },
+  { v: "maps", title: "Maps", Icon: MapPin },
 ];
+
+/** How each feature is drawn in the live product sketch. */
+const FEAT_WIDGET: Record<Feature, WidgetKind> = {
+  auth: "profile",
+  payments: "payments",
+  realtime: "chart",
+  ai_feat: "ai",
+  mobile_feat: "profile",
+  multitenant: "table",
+  files: "form",
+  search: "cards",
+  chat: "chat",
+  integrations: "table",
+  analytics: "chart",
+  admin: "table",
+  booking: "calendar",
+  video: "video",
+  notifications: "chat",
+  maps: "map",
+};
 
 const SCALE_OPTS: Opt[] = [
   { v: "pilot", title: "Pilot / Private beta", sub: "0–100 invited users", Icon: FlaskConical },
@@ -783,6 +812,37 @@ export function ScopeConfigurator() {
             nextDisabled={!state.tl}
             nextLabel="Generate stack"
           />
+        ) : null}
+
+        {state.type && step !== 1 ? (
+          <div className="mx-auto w-full max-w-[60rem] overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#0C1013] px-5 pt-6 pb-10 shadow-[0_24px_60px_-30px_rgba(12,16,19,0.6)] sm:px-10 sm:pt-8 sm:pb-12">
+            <p className="flex items-center gap-2 font-sans text-[12px] font-semibold tracking-[0.16em] text-[#05FF85] uppercase">
+              <span className="size-1.5 rounded-full bg-[#05FF85]" />
+              Live sketch
+            </p>
+            <div className="mt-1 mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 className="font-sans text-[1.25rem] font-bold tracking-[-0.01em] text-white sm:text-[1.5rem]">
+                {TYPE_LABELS[state.type]}
+              </h3>
+              <p className="font-sans text-[13px] text-white/55">
+                {state.feats.length
+                  ? `${state.feats.length} feature${state.feats.length === 1 ? "" : "s"} picked. Updates as you choose.`
+                  : "Pick features to see them appear."}
+              </p>
+            </div>
+            <ProductPreview
+              appName={TYPE_LABELS[state.type]}
+              features={[...state.feats].reverse().map(
+                (feat): BuilderFeature => ({
+                  id: feat,
+                  label: FEAT_OPTS.find((o) => o.v === feat)?.title ?? feat,
+                  hint: "",
+                  widget: FEAT_WIDGET[feat],
+                }),
+              )}
+              emptyText="Pick features to see your product take shape."
+            />
+          </div>
         ) : null}
 
         <AnimatePresence mode="wait">

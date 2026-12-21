@@ -12,6 +12,7 @@ export type Industry = (typeof INDUSTRIES)[number];
 
 export const INDUSTRY_SERVICES: Record<Industry, readonly string[]> = {
   "Healthcare & Telehealth": [
+    "Online clinic & subscription care",
     "Telehealth / video visits",
     "Patient portal & booking",
     "Clinic system (charts, billing, ops)",
