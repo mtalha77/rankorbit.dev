@@ -24,6 +24,8 @@ import {
   SCOPE_SERVICE_OPTIONS,
 } from "@/lib/scope-form-options";
 import { csdScopeFieldClass as fieldClass } from "@/lib/design/classes";
+import { builderFor, featureSummary, INDUSTRY_BUILDER } from "@/lib/industry-builder";
+import { ProductPreview } from "@/components/custom-software/product-preview";
 
 const emptyForm = {
   firstName: "",
@@ -116,6 +118,8 @@ export function ScopeFormProvider({
   const [industry, setIndustry] = useState("");
   const [service, setService] = useState("");
   const [budget, setBudget] = useState("");
+  /** Feature ids picked in the industries builder, newest first. */
+  const [features, setFeatures] = useState<string[]>([]);
   const [tried, setTried] = useState(false);
   const isIndustries = pathname.startsWith("/industries");
   const isRescue = pathname.startsWith("/vibe-code-rescue");
@@ -128,6 +132,20 @@ export function ScopeFormProvider({
     : isRescue
       ? RESCUE_PROBLEM_OPTIONS
       : SCOPE_SERVICE_OPTIONS;
+  const builder = isIndustries ? builderFor(industry) : null;
+  const pickedFeatures = builder
+    ? features.flatMap((id) => builder.features.filter((f) => f.id === id))
+    : [];
+  const pickProduct = (label: string) => {
+    setService(label);
+    const defaults = builder?.products.find((p) => p.label === label)?.defaults ?? [];
+    setFeatures([...defaults]);
+  };
+  const toggleFeature = (id: string) => {
+    setFeatures((current) =>
+      current.includes(id) ? current.filter((f) => f !== id) : [id, ...current],
+    );
+  };
   const serviceStepTitle = isRescue
     ? "What’s broken?"
     : "What do you want to build?";
@@ -191,6 +209,7 @@ export function ScopeFormProvider({
     setIndustry(normalizeIndustry(opts.industry || ""));
     setService(opts.service?.trim() || "");
     setBudget("");
+    setFeatures([]);
     setTried(false);
     setOpen(true);
   };
@@ -236,7 +255,9 @@ export function ScopeFormProvider({
       email: form.email.trim(),
       phone: form.phone.trim(),
       company: form.company.trim(),
-      project: form.project.trim(),
+      project: [form.project.trim(), isIndustries ? featureSummary(industry, features) : ""]
+        .filter(Boolean)
+        .join("\n\n"),
       source: leadSource,
       hubspotSyncedAt: undefined,
     });
@@ -264,7 +285,11 @@ export function ScopeFormProvider({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="scope-title"
-                className={`relative max-h-[92vh] w-full max-w-[680px] overflow-y-auto rounded-[28px] border border-white bg-white px-6 py-7 text-left shadow-[0_24px_60px_-24px_rgba(12,16,19,0.28)] transition duration-300 sm:px-8 sm:py-8 ${
+                className={`relative max-h-[92vh] w-full overflow-y-auto rounded-[28px] border border-white bg-white text-left shadow-[0_24px_60px_-24px_rgba(12,16,19,0.28)] transition duration-300 ${
+                  isIndustries
+                    ? "max-w-[680px] lg:grid lg:max-w-[1180px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]"
+                    : "max-w-[680px] px-6 py-7 sm:px-8 sm:py-8"
+                } ${
                   active
                     ? "translate-y-0 scale-100 opacity-100"
                     : "translate-y-4 scale-[0.96] opacity-0"
@@ -275,7 +300,9 @@ export function ScopeFormProvider({
                   type="button"
                   onClick={close}
                   aria-label="Close"
-                  className="absolute top-5 right-5 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full border border-[#555555]/20 text-[#555555] transition hover:rotate-90 hover:bg-[#F5F7F6]"
+                  className={`absolute top-5 right-5 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full border border-[#555555]/20 text-[#555555] transition hover:rotate-90 hover:bg-[#F5F7F6] ${
+                    isIndustries ? "lg:border-white/25 lg:text-white lg:hover:bg-white/10" : ""
+                  }`}
                 >
                   <svg viewBox="0 0 20 20" className="size-4" aria-hidden>
                     <path
@@ -288,7 +315,7 @@ export function ScopeFormProvider({
                 </button>
 
                 <div
-                  className={`transition duration-200 ${
+                  className={`transition duration-200 ${isIndustries ? "px-6 py-7 sm:px-8 sm:py-8" : ""} ${
                     stepOn ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
                   }`}
                 >
@@ -334,15 +361,142 @@ export function ScopeFormProvider({
                             type="button"
                             onClick={() => {
                               setIndustry(normalizeIndustry(label));
+                              setService("");
+                              setFeatures([]);
                               changeStep(2);
                             }}
                             style={{ transitionDelay: `${index * 30}ms` }}
-                            className="flex h-11 cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-[#555555]/20 bg-white px-4 text-left text-[14px] font-medium text-[#0C1013] transition duration-200 hover:-translate-y-0.5 hover:border-[#0C1013] hover:bg-[#F5F7F6] sm:h-12 sm:px-5 sm:text-[17px]"
+                            className="flex min-h-[60px] cursor-pointer items-center justify-between gap-3 rounded-[14px] border border-[#555555]/20 bg-white px-4 py-2.5 text-left text-[#0C1013] transition duration-200 hover:-translate-y-0.5 hover:border-[#0C1013] hover:bg-[#F5F7F6] sm:px-5"
                           >
-                            <span>{label}</span>
+                            <span>
+                              <span className="block text-[15px] font-semibold sm:text-[17px]">{label}</span>
+                              <span className="mt-0.5 block text-[13px] text-[#555555]">
+                                {INDUSTRY_BUILDER[label].blurb}
+                              </span>
+                            </span>
                             <ArrowRight />
                           </button>
                         ))}
+                      </div>
+                    </>
+                  ) : stepKind === "service" && builder ? (
+                    <>
+                      <p className="mt-6 text-[12px] font-semibold tracking-[0.14em] text-[#049B56] uppercase">
+                        {industry}
+                      </p>
+                      <h3 className="font-heading mt-1 text-[16px] font-bold tracking-[-0.01em] text-[#0C1013] sm:text-[19px]">
+                        1. What are you building?
+                      </h3>
+                      <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        {builder.products.map((product) => {
+                          const selected = service === product.label;
+                          return (
+                            <button
+                              key={product.label}
+                              type="button"
+                              aria-pressed={selected}
+                              onClick={() => pickProduct(product.label)}
+                              className={`flex cursor-pointer items-start gap-3 rounded-[14px] border px-4 py-3 text-left transition duration-200 ${
+                                selected
+                                  ? "border-[#0C1013] bg-[#E7FFF3] shadow-[0_0_0_3px_rgba(5,255,133,0.35)]"
+                                  : "border-[#555555]/20 bg-white hover:border-[#0C1013] hover:bg-[#F5F7F6]"
+                              }`}
+                            >
+                              <span
+                                className={`mt-0.5 flex size-[18px] shrink-0 items-center justify-center rounded-full border ${
+                                  selected ? "border-[#0C1013] bg-[#0C1013]" : "border-[#555555]/40 bg-white"
+                                }`}
+                              >
+                                {selected ? <span className="size-2 rounded-full bg-[#05FF85]" /> : null}
+                              </span>
+                              <span>
+                                <span className="block text-[14px] leading-snug font-semibold text-[#0C1013] sm:text-[15px]">
+                                  {product.label}
+                                </span>
+                                <span className="mt-1 block text-[12.5px] leading-snug text-[#555555]">
+                                  {product.hint}
+                                </span>
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {service ? (
+                        <>
+                          <h3 className="font-heading mt-6 text-[16px] font-bold tracking-[-0.01em] text-[#0C1013] sm:text-[19px]">
+                            2. Which features should it have?
+                          </h3>
+                          <p className="mt-1 text-[13px] text-[#555555]">
+                            We picked the usual ones. Tap to add or remove. Nothing here is final.
+                          </p>
+                          <div className="mt-3 lg:hidden">
+                            <div className="rounded-[18px] bg-[#0C1013] px-4 pt-4 pb-7">
+                              <ProductPreview
+                                appName={builder.appName}
+                                features={pickedFeatures}
+                                emptyText="Pick a feature to see it here."
+                              />
+                            </div>
+                          </div>
+                          <div className="mt-3 grid grid-cols-2 gap-2">
+                            {builder.features.map((feature) => {
+                              const on = features.includes(feature.id);
+                              return (
+                                <button
+                                  key={feature.id}
+                                  type="button"
+                                  aria-pressed={on}
+                                  onClick={() => toggleFeature(feature.id)}
+                                  className={`flex cursor-pointer items-center gap-2.5 rounded-[12px] border px-3 py-2 text-left transition duration-200 ${
+                                    on
+                                      ? "border-[#0C1013] bg-[#0C1013] text-white"
+                                      : "border-[#555555]/20 bg-white text-[#0C1013] hover:border-[#0C1013]"
+                                  }`}
+                                >
+                                  <span
+                                    className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] ${
+                                      on ? "bg-[#05FF85] text-[#0C1013]" : "border border-[#555555]/40"
+                                    }`}
+                                  >
+                                    {on ? (
+                                      <svg viewBox="0 0 12 12" className="size-3" aria-hidden>
+                                        <path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                                      </svg>
+                                    ) : null}
+                                  </span>
+                                  <span className="min-w-0">
+                                    <span className="block truncate text-[13px] font-semibold sm:text-[14px]">
+                                      {feature.label}
+                                    </span>
+                                    <span className={`hidden truncate text-[12px] sm:block ${on ? "text-white/65" : "text-[#555555]"}`}>
+                                      {feature.hint}
+                                    </span>
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </>
+                      ) : null}
+
+                      <div className="mt-6 flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={back}
+                          className="cursor-pointer rounded-[10px] border border-[#555555]/20 bg-white px-5 py-3 text-[15px] font-medium text-[#0C1013] transition hover:border-[#0C1013] hover:bg-[#F5F7F6]"
+                        >
+                          Back
+                        </button>
+                        <button
+                          type="button"
+                          disabled={!service}
+                          onClick={() => changeStep((step + 1) as Step)}
+                          className="flex h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-[#0C1013] text-[14px] font-medium text-white transition hover:bg-[#05FF85] hover:text-[#0C1013] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#0C1013] disabled:hover:text-white sm:h-[52px] sm:text-[16px]"
+                        >
+                          {service ? "Continue" : "Pick what you are building"}
+                          <ArrowRight />
+                        </button>
                       </div>
                     </>
                   ) : stepKind === "service" ? (
@@ -423,6 +577,17 @@ export function ScopeFormProvider({
                       {industry ? (
                         <p className="mb-4 text-[13px] text-[#555555]">
                           Industry: <span className="font-semibold text-[#0C1013]">{industry}</span>
+                          {isIndustries && service ? (
+                            <>
+                              {" · "}
+                              <span className="font-semibold text-[#0C1013]">{service}</span>
+                            </>
+                          ) : null}
+                          {pickedFeatures.length ? (
+                            <span className="mt-1 block">
+                              Features: {pickedFeatures.map((f) => f.label).join(", ")}
+                            </span>
+                          ) : null}
                         </p>
                       ) : null}
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -530,6 +695,40 @@ export function ScopeFormProvider({
                     </form>
                   )}
                 </div>
+                {isIndustries ? (
+                  <aside className="hidden flex-col justify-center rounded-r-[26px] bg-[#0C1013] px-8 py-10 lg:flex">
+                    <p className="flex items-center gap-2 text-[12px] font-semibold tracking-[0.16em] text-[#05FF85] uppercase">
+                      <span className="size-1.5 rounded-full bg-[#05FF85]" />
+                      Live preview
+                    </p>
+                    <h3 className="font-heading mt-2 pr-10 text-[24px] leading-tight font-bold tracking-[-0.02em] text-white">
+                      {service && service !== "Something else"
+                        ? service
+                        : industry && industry !== "Something Else"
+                          ? industry
+                          : "Your product"}
+                    </h3>
+                    <p className="mt-2 max-w-[30rem] text-[14px] leading-relaxed text-white/60">
+                      A sketch of what we will scope on the call. It updates as you pick.
+                    </p>
+                    <div className="mt-8 pb-6">
+                      <ProductPreview
+                        appName={builder?.appName ?? "Your product"}
+                        features={pickedFeatures}
+                        emptyText={
+                          builder
+                            ? "Pick what you are building to see it take shape."
+                            : "Pick an industry to see your product take shape."
+                        }
+                      />
+                    </div>
+                    <p className="mt-4 text-[13px] text-white/55">
+                      {pickedFeatures.length
+                        ? `${pickedFeatures.length} feature${pickedFeatures.length === 1 ? "" : "s"} in your sketch`
+                        : "No features picked yet"}
+                    </p>
+                  </aside>
+                ) : null}
               </div>
             </div>,
             document.querySelector(".csd-root") ?? document.body,
