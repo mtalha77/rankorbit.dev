@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer/Footer";
 import { ProjectHeroWithPdf } from "@/components/ProjectHeroWithPdf/ProjectHeroWithPdf";
-import { getPrevNextSlugs, getProjectBySlug, PROJECTS, projectPdf } from "@/lib/projects";
+import { getPrevNextSlugs, getProjectBySlug, PROJECTS, PROJECT_CATEGORIES, projectPdf, type ProjectCategory } from "@/lib/projects";
 import { getCaseStudy } from "@/lib/case-studies";
 import { CaseStudyStory } from "@/components/CaseStudyStory/CaseStudyStory";
 import { DeviceShowcase } from "@/components/CaseStudyStory/DeviceShowcase";
+import { RelatedProjects } from "@/components/RelatedProjects/RelatedProjects";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { canonical } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
@@ -78,6 +79,16 @@ export default async function ProjectPage({ params }: Props) {
                 </span>
               </div>
               <p className="font-sans text-sm leading-snug text-zinc-600 dark:text-zinc-400">{project.subtitle}</p>
+              <ul className="flex flex-wrap gap-1.5" aria-label="Categories">
+                {(project.categories as ProjectCategory[]).map((c) => (
+                  <li
+                    key={c}
+                    className="rounded-full border border-zinc-300 px-2.5 py-0.5 font-sans text-[10px] uppercase tracking-wide text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
+                  >
+                    {PROJECT_CATEGORIES[c].label}
+                  </li>
+                ))}
+              </ul>
             </div>
             <p className="max-w-prose font-sans text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{project.description}</p>
             <div className="space-y-0 border-t border-zinc-200 pt-5 dark:border-zinc-800/50 sm:pt-6 lg:mt-auto">
@@ -120,6 +131,8 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       {study ? <CaseStudyStory study={study} /> : null}
+
+      <RelatedProjects slug={project.slug} />
 
       {/* Mobile: in-flow so it doesn’t float over meta. lg+: fixed bottom pill. */}
       <nav

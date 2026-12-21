@@ -113,7 +113,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { src: "/projects/case-studies/snatched-protocols-mobile.webp", label: "Protocols", alt: "Snatched treatment list on a phone with prices" },
     ],
     lead:
-      "Snatched is a LegitScript-certified telehealth brand selling clinician-prescribed weight-loss and peptide treatments across the US. We are the full-stack engineering team behind its platform: the admin system its staff run the business from, the design, and a release process where every change passes a HIPAA check before it reaches patients.",
+      "Snatched is a LegitScript-certified telehealth brand selling clinician-prescribed weight-loss and peptide treatments across the US. We built its platform from scratch: the admin system its staff run the business from, the design, and a release process where every change passes a HIPAA check before it reaches patients.",
     glance: [
       { label: "Client", value: "Snatched, operated by Northfork Brands LLC", href: "https://joinsnatched.com" },
       { label: "Industry", value: "Telehealth: weight loss and peptides" },
@@ -168,7 +168,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { src: "/projects/case-studies/teledental-mscroll.webp", label: "Mobile homepage", alt: "Teledental homepage on a phone", scroll: true },
     ],
     lead:
-      "Teledental connects patients with certified teledentists for virtual consults and emergency dental care, from home, 24/7. We took its live React site and built the product behind it, milestone by milestone: onboarding, dashboards, video visits, payments and an on-demand model that matches a patient with an available dentist.",
+      "Teledental connects patients with certified teledentists for virtual consults and emergency dental care, from home, 24/7. We built the platform from scratch in React, milestone by milestone: onboarding, dashboards, video visits, payments and an on-demand model that matches a patient with an available dentist.",
     glance: [
       { label: "Client", value: "Teledental, US dental telehealth", href: "https://teledental.com" },
       { label: "Users", value: "Patients, dentists, admins" },
@@ -185,7 +185,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         heading: "What we built",
         steps: [
-          { title: "A fast, rebuilt front end", text: "built from the new Figma design and tuned for page speed and search." },
+          { title: "A fast front end", text: "built from the new Figma design and tuned for page speed and search." },
           { title: "Onboarding for both sides:", text: "patient and dentist sign-up and profile management." },
           { title: "Run-the-clinic dashboards:", text: "a dentist dashboard, CRM screens and admin messaging." },
           { title: "On-demand care:", text: "a flow that connects a patient with an available dentist, with video consultations and payments built in." },
@@ -194,15 +194,15 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         heading: "How we worked",
         bullets: [
-          { title: "No restart.", text: "We kept the existing codebase, so the client saw value from week one." },
-          { title: "Stabilise, then scale.", text: "A speed and SEO review came first, so every new feature landed on a solid base." },
+          { title: "Value from week one.", text: "Each milestone shipped working features the client could use straight away." },
+          { title: "Foundation first.", text: "Speed and search were built in from the start, so every new feature landed on a solid base." },
           { title: "Ten approved milestones.", text: "The client reviewed and signed off each step before the next began." },
         ],
       },
       {
         heading: "The result",
         paragraphs: [
-          "In five months, a marketing website became a live virtual dental clinic: patients book and pay for video visits, dentists run their day from their own dashboard, and admins see everything in one place.",
+          "In five months, Teledental went from design to a live virtual dental clinic: patients book and pay for video visits, dentists run their day from their own dashboard, and admins see everything in one place.",
         ],
       },
     ],

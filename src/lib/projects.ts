@@ -18,10 +18,26 @@ export function projectPdf(project: { mediaFolder: string }): string | null {
   return project.mediaFolder ? projectPdfPath(project.mediaFolder) : null;
 }
 
+
+/** Project categories, used to group case studies and link them from related pages. */
+export const PROJECT_CATEGORIES = {
+  healthcare: { label: "Healthcare & telehealth", pages: ["/industries", "/custom-software-development"] },
+  saas: { label: "SaaS platforms", pages: ["/custom-software-development", "/mvp-development"] },
+  marketplaces: { label: "Marketplaces", pages: ["/custom-software-development", "/mvp-development"] },
+  ecommerce: { label: "E-commerce & checkout", pages: ["/next-js-development", "/custom-software-development"] },
+  "mobile-apps": { label: "Mobile apps", pages: ["/react-native-development", "/mvp-development"] },
+  fintech: { label: "Fintech", pages: ["/industries", "/custom-software-development"] },
+  "ai-products": { label: "AI products", pages: ["/custom-software-development", "/mvp-development"] },
+  websites: { label: "Websites & redesigns", pages: ["/react-development", "/next-js-development"] },
+} as const;
+
+export type ProjectCategory = keyof typeof PROJECT_CATEGORIES;
+
 export const PROJECTS = [
   {
     mediaFolder: "",
     slug: "brello-health",
+    categories: ["healthcare", "ecommerce"] as ProjectCategory[],
     title: "Brello Health",
     metaTitle: "Brello Health Telehealth Platform | Rank Orbit Dev",
     metaDescription:
@@ -38,6 +54,7 @@ export const PROJECTS = [
   {
     mediaFolder: "",
     slug: "snatched",
+    categories: ["healthcare", "ecommerce"] as ProjectCategory[],
     title: "Snatched",
     metaTitle: "Snatched Telehealth Platform Case Study | Rank Orbit Dev",
     metaDescription:
@@ -54,10 +71,11 @@ export const PROJECTS = [
   {
     mediaFolder: "12",
     slug: "teledental",
+    categories: ["healthcare", "marketplaces"] as ProjectCategory[],
     title: "Teledental",
     metaTitle: "Teledental Virtual Dental Clinic | Rank Orbit Dev",
     metaDescription:
-      "How Rank Orbit Dev turned Teledental’s React site into a live virtual dental clinic in five months: dashboards, video visits and payments.",
+      "How Rank Orbit Dev built Teledental’s virtual dental clinic from scratch in five months: dashboards, video visits and payments.",
     subtitle: "Telehealth & patient UX",
     description:
       "End-to-end UX for Teledental—accessible scheduling, calm clinical visuals, and compliance-minded patterns patients can trust.",
@@ -72,6 +90,7 @@ export const PROJECTS = [
   {
     mediaFolder: "",
     slug: "caro-health",
+    categories: ["healthcare", "saas"] as ProjectCategory[],
     title: "Caro Health",
     metaTitle: "Caro Health Membership Platform | Rank Orbit Dev",
     metaDescription:
@@ -88,6 +107,7 @@ export const PROJECTS = [
   {
     mediaFolder: "",
     slug: "araya",
+    categories: ["healthcare", "saas"] as ProjectCategory[],
     title: "Araya",
     metaTitle: "Araya Multi-Tenant Healthcare Platform | Rank Orbit Dev",
     metaDescription:
@@ -104,6 +124,7 @@ export const PROJECTS = [
   {
     mediaFolder: "7",
     slug: "alter-house",
+    categories: ["saas", "ecommerce"] as ProjectCategory[],
     title: "ALTR HOUSE",
     metaTitle: "ALTR HOUSE Custom Sewing Pattern SaaS | Rank Orbit Dev",
     metaDescription:
@@ -120,6 +141,7 @@ export const PROJECTS = [
   {
     mediaFolder: "",
     slug: "task",
+    categories: ["marketplaces", "mobile-apps", "ai-products"] as ProjectCategory[],
     title: "TASK",
     metaTitle: "TASK AI Marketplace App Case Study | Rank Orbit Dev",
     metaDescription:
@@ -136,6 +158,7 @@ export const PROJECTS = [
   {
     mediaFolder: "",
     slug: "quatta",
+    categories: ["mobile-apps", "fintech", "ai-products"] as ProjectCategory[],
     title: "Quatta",
     metaTitle: "Quatta 4.9-Star Fintech App in Flutter | Rank Orbit Dev",
     metaDescription:
@@ -152,6 +175,7 @@ export const PROJECTS = [
   {
     mediaFolder: "2",
     slug: "maverickmotors",
+    categories: ["websites", "marketplaces"] as ProjectCategory[],
     title: "Maverick Motors",
     metaTitle: "Maverick Motors Online Dealership UI | Rank Orbit Dev",
     metaDescription:
@@ -170,6 +194,7 @@ export const PROJECTS = [
   {
     mediaFolder: "1",
     slug: "boxypack",
+    categories: ["ecommerce", "websites"] as ProjectCategory[],
     title: "BoxyPack",
     metaTitle: "Premium Custom Packaging Solutions Project Showcase",
     metaDescription:
@@ -188,6 +213,7 @@ export const PROJECTS = [
   {
     mediaFolder: "3",
     slug: "villagerithm",
+    categories: ["websites"] as ProjectCategory[],
     title: "VillageRithm",
     metaTitle: "Creative Community Platform Development Project Hub",
     metaDescription:
@@ -206,6 +232,7 @@ export const PROJECTS = [
   {
     mediaFolder: "4",
     slug: "webookguides",
+    categories: ["marketplaces", "websites"] as ProjectCategory[],
     title: "WeBookGuides",
     metaTitle: "Top-Rated Travel Booking Platform Development Project",
     metaDescription:
@@ -224,6 +251,7 @@ export const PROJECTS = [
   {
     mediaFolder: "5",
     slug: "rockstar-color-visualizer",
+    categories: ["websites"] as ProjectCategory[],
     title: "RockStarColorVisualizer",
     metaTitle: "Advanced Color Visualizer Software Development Project",
     metaDescription:
@@ -242,6 +270,7 @@ export const PROJECTS = [
   {
     mediaFolder: "6",
     slug: "islerocap",
+    categories: ["fintech", "websites"] as ProjectCategory[],
     title: "IsleroCap",
     metaTitle: "Professional Financial Technology Platform Case Study",
     metaDescription:
@@ -260,6 +289,7 @@ export const PROJECTS = [
   {
     mediaFolder: "8",
     slug: "convera-hub",
+    categories: ["saas"] as ProjectCategory[],
     title: "Convera Hub",
     metaTitle: "Reliable Business Management Platform Project Overview",
     metaDescription:
@@ -278,6 +308,7 @@ export const PROJECTS = [
   {
     mediaFolder: "9",
     slug: "executiveroofcoach",
+    categories: ["websites"] as ProjectCategory[],
     title: "ExecutiveRoofCoach",
     metaTitle: "Expert Roofing Business Coaching Platform Development",
     metaDescription:
@@ -296,6 +327,7 @@ export const PROJECTS = [
   {
     mediaFolder: "10",
     slug: "franck",
+    categories: ["websites"] as ProjectCategory[],
     title: "Franck",
     metaTitle: "Professional Brand Development Project Case Study Hub",
     metaDescription:
@@ -314,6 +346,7 @@ export const PROJECTS = [
   {
     mediaFolder: "11",
     slug: "scramble",
+    categories: ["websites"] as ProjectCategory[],
     title: "Scramble",
     metaTitle: "Top-Rated Interactive Digital Platform Project Review",
     metaDescription:
@@ -348,4 +381,21 @@ export function getPrevNextSlugs(currentSlug: string) {
     prev: index > 0 ? (PROJECTS[index - 1]?.slug ?? null) : null,
     next: index < PROJECTS.length - 1 ? (PROJECTS[index + 1]?.slug ?? null) : null,
   };
+}
+
+/** Projects in a category, in portfolio order (case studies first). */
+export function getProjectsByCategory(category: ProjectCategory) {
+  return PROJECTS.filter((p) => p.categories.includes(category));
+}
+
+/** Other projects that share a category with this one, most shared categories first. */
+export function getRelatedProjects(slug: string, limit = 3) {
+  const current = PROJECTS.find((p) => p.slug === slug);
+  if (!current) return [];
+  return PROJECTS.filter((p) => p.slug !== slug)
+    .map((p) => ({ p, shared: p.categories.filter((c) => current.categories.includes(c)).length }))
+    .filter((x) => x.shared > 0)
+    .sort((a, b) => b.shared - a.shared)
+    .slice(0, limit)
+    .map((x) => x.p);
 }

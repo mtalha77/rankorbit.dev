@@ -160,23 +160,24 @@ export function DeviceShowcase({ desktop, phones = [] }: { desktop?: CaseStudyIm
       <style>{css}</style>
       {glow}
       <div className="ro-stage relative">
+        {/* Laptop on the left; phones stand beside it so they never cover the laptop screen. */}
+        <div className={`relative z-10 ${back ? "w-[70%]" : front ? "w-[75%]" : "mx-auto w-[88%]"}`}>
+          <Laptop image={desktop} />
+        </div>
         {back ? (
           <Phone
             image={back}
             delay={1.4}
-            className="absolute bottom-[2%] -left-[4%] z-0 w-[17%]"
-            style={{ transform: "translateZ(-80px) rotateY(18deg)" }}
+            className="absolute right-[15%] bottom-[16%] z-0 w-[16%]"
+            style={{ transform: "translateZ(-40px) rotateY(-6deg)" }}
           />
         ) : null}
-        <div className="relative z-10 mx-auto w-[86%]" style={{ transform: "translateZ(0)" }}>
-          <Laptop image={desktop} />
-        </div>
         {front ? (
           <Phone
             image={front}
             delay={0.4}
-            className="absolute -right-[3%] -bottom-[6%] z-20 w-[22%]"
-            style={{ transform: "translateZ(90px) rotateY(-8deg)" }}
+            className={`absolute right-0 bottom-[-4%] z-20 ${back ? "w-[18%]" : "w-[21%]"}`}
+            style={{ transform: "translateZ(60px) rotateY(-8deg)" }}
           />
         ) : null}
       </div>
