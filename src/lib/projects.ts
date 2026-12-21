@@ -13,10 +13,188 @@ export function projectPdfPath(mediaFolder: string): string {
   return `/projects/${mediaFolder}/${mediaFolder}.pdf`;
 }
 
+/** The case study PDF for a project, or null when the project has no PDF (empty mediaFolder). */
+export function projectPdf(project: { mediaFolder: string }): string | null {
+  return project.mediaFolder ? projectPdfPath(project.mediaFolder) : null;
+}
+
+
+/** Project categories, used to group case studies and link them from related pages. */
+export const PROJECT_CATEGORIES = {
+  healthcare: { label: "Healthcare & telehealth", pages: ["/industries", "/custom-software-development"] },
+  saas: { label: "SaaS platforms", pages: ["/custom-software-development", "/mvp-development"] },
+  marketplaces: { label: "Marketplaces", pages: ["/custom-software-development", "/mvp-development"] },
+  ecommerce: { label: "E-commerce & checkout", pages: ["/next-js-development", "/custom-software-development"] },
+  "mobile-apps": { label: "Mobile apps", pages: ["/react-native-development", "/mvp-development"] },
+  fintech: { label: "Fintech", pages: ["/industries", "/custom-software-development"] },
+  "ai-products": { label: "AI products", pages: ["/custom-software-development", "/mvp-development"] },
+  websites: { label: "Websites & redesigns", pages: ["/react-development", "/next-js-development"] },
+} as const;
+
+export type ProjectCategory = keyof typeof PROJECT_CATEGORIES;
+
 export const PROJECTS = [
+  {
+    mediaFolder: "",
+    slug: "brello-health",
+    categories: ["healthcare", "ecommerce"] as ProjectCategory[],
+    title: "Brello Health",
+    metaTitle: "Brello Health Telehealth Platform | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev’s dedicated team runs Brello Health’s telehealth platform end to end, with under-3-minute response on live issues.",
+    subtitle: "Full-platform engineering partner",
+    description:
+      "A dedicated full-stack team working with Brello’s CEO and CTO across backend, frontend, Stripe and marketing pages, with under-3-minute response on live issues.",
+    year: "2026",
+    role: "Full-Stack Team",
+    client: "Brello Health",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/brello.webp",
+  },
+  {
+    mediaFolder: "",
+    slug: "snatched",
+    categories: ["healthcare", "ecommerce"] as ProjectCategory[],
+    title: "Snatched",
+    metaTitle: "Snatched Telehealth Platform Case Study | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev engineers Snatched’s telehealth platform: role-based admin, audit logs and a HIPAA check on every release.",
+    subtitle: "Compliance-first telehealth platform",
+    description:
+      "Full-stack engineering and design for a LegitScript-certified telehealth brand: role-based admin, team invitations, audit logs and staging-first releases with a HIPAA check.",
+    year: "2026",
+    role: "Full-Stack Engineering",
+    client: "Snatched",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/snatched.webp",
+  },
+  {
+    mediaFolder: "12",
+    slug: "teledental",
+    categories: ["healthcare", "marketplaces"] as ProjectCategory[],
+    title: "Teledental",
+    metaTitle: "Teledental Virtual Dental Clinic | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built Teledental’s virtual dental clinic from scratch in five months: dashboards, video visits and payments.",
+    subtitle: "Telehealth & patient UX",
+    description:
+      "End-to-end UX for Teledental—accessible scheduling, calm clinical visuals, and compliance-minded patterns patients can trust.",
+    year: "2025",
+    role: "Design + Development",
+    client: "Teledental",
+    agency: "RankOrbit",
+    heroSrc: heroImg(
+      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209447/teledental_qvt5r3.png",
+    ),
+  },
+  {
+    mediaFolder: "",
+    slug: "caro-health",
+    categories: ["healthcare", "saas"] as ProjectCategory[],
+    title: "Caro Health",
+    metaTitle: "Caro Health Membership Platform | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built Caro Health’s membership platform in about three months: $0 virtual visits, referrals, payments and analytics in one product.",
+    subtitle: "Healthcare membership platform",
+    description:
+      "One web platform for a nationwide healthcare membership: instant sign-up, care access by plan, virtual visits, referrals and an analytics dashboard.",
+    year: "2026",
+    role: "Design + Development",
+    client: "Caro Health",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/caro-health.webp",
+  },
+  {
+    mediaFolder: "",
+    slug: "araya",
+    categories: ["healthcare", "saas"] as ProjectCategory[],
+    title: "Araya",
+    metaTitle: "Araya Multi-Tenant Healthcare Platform | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built Araya: a multi-tenant healthcare platform with insurance verification, checkout and automated patient follow-up texts.",
+    subtitle: "Multi-tenant healthcare operations",
+    description:
+      "A fully working MVP on a cloud-ready microservices stack: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
+    year: "2025",
+    role: "Full-Stack Development",
+    client: "SapientLogic",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/araya.webp",
+  },
+  {
+    mediaFolder: "7",
+    slug: "alter-house",
+    categories: ["saas", "ecommerce"] as ProjectCategory[],
+    title: "ALTR HOUSE",
+    metaTitle: "ALTR HOUSE Custom Sewing Pattern SaaS | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built ALTR HOUSE, a platform that turns body measurements into made-to-measure sewing patterns, launched to paying subscribers.",
+    subtitle: "Made-to-measure pattern platform",
+    description:
+      "The full ALTR HOUSE platform: a pattern generation engine, user accounts, the Design Studio and checkout, launched to paying subscribers.",
+    year: "2026",
+    role: "Full Platform Build",
+    client: "ALTR HOUSE",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/altr-house.webp",
+  },
+  {
+    mediaFolder: "",
+    slug: "task",
+    categories: ["marketplaces", "mobile-apps", "ai-products"] as ProjectCategory[],
+    title: "TASK",
+    metaTitle: "TASK AI Marketplace App Case Study | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built TASK, an iOS and Android marketplace where AI plans brand campaigns and taskers prove the work, with 758 tests.",
+    subtitle: "AI-assisted task marketplace",
+    description:
+      "Backend, admin dashboard and mobile app for a marketplace on iOS and Android, with AI campaign proposals and a two-way sync with partner platform RankBell.",
+    year: "2026",
+    role: "Full-Stack Development",
+    client: "TASK",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/task.webp",
+  },
+  {
+    mediaFolder: "",
+    slug: "quatta",
+    categories: ["mobile-apps", "fintech", "ai-products"] as ProjectCategory[],
+    title: "Quatta",
+    metaTitle: "Quatta 4.9-Star Fintech App in Flutter | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev built Quatta in Flutter: a Money Health Score, daily missions and an AI assistant, rated 4.9 out of 5 from 124 App Store ratings.",
+    subtitle: "Fintech mobile app",
+    description:
+      "A Flutter app that scores financial health and assigns daily missions, with an AI assistant, subscriptions and a coaching dashboard. Rated 4.9 on the App Store.",
+    year: "2026",
+    role: "Mobile + Web Development",
+    client: "Quatta",
+    agency: "RankOrbit",
+    heroSrc: "/projects/covers/quatta.webp",
+  },
+  {
+    mediaFolder: "2",
+    slug: "maverickmotors",
+    categories: ["websites", "marketplaces"] as ProjectCategory[],
+    title: "Maverick Motors",
+    metaTitle: "Maverick Motors Online Dealership UI | Rank Orbit Dev",
+    metaDescription:
+      "How Rank Orbit Dev polished every screen of Maverick Motors’ online dealership in React and Tailwind, then rebuilt four key pages.",
+    subtitle: "Online dealership UI & redesign",
+    description:
+      "Frontend UI polish across mobile, tablet and desktop for an online-only car dealership in Texas, followed by a four-page redesign from new Figma files.",
+    year: "2025",
+    role: "Frontend UI + Redesign",
+    client: "Maverick Motors",
+    agency: "RankOrbit",
+    heroSrc: heroImg(
+      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209251/maverik_cqgyux.png",
+    ),
+  },
   {
     mediaFolder: "1",
     slug: "boxypack",
+    categories: ["ecommerce", "websites"] as ProjectCategory[],
     title: "BoxyPack",
     metaTitle: "Premium Custom Packaging Solutions Project Showcase",
     metaDescription:
@@ -33,26 +211,9 @@ export const PROJECTS = [
     ),
   },
   {
-    mediaFolder: "2",
-    slug: "maverickmotors",
-    title: "Maverickmotors",
-    metaTitle: "Professional Automotive Platform Development Project",
-    metaDescription:
-      "Explore a modern automotive platform project built for performance, usability, and customer engagement with expert execution. Contact Us Today",
-    subtitle: "Automotive digital presence",
-    description:
-      "Campaign and web experience for Maverickmotors, emphasizing motion, craft, and a bold identity across touchpoints.",
-    year: "2024",
-    role: "Design + Development",
-    client: "Maverickmotors",
-    agency: "RankOrbit",
-    heroSrc: heroImg(
-      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209251/maverik_cqgyux.png",
-    ),
-  },
-  {
     mediaFolder: "3",
     slug: "villagerithm",
+    categories: ["websites"] as ProjectCategory[],
     title: "VillageRithm",
     metaTitle: "Creative Community Platform Development Project Hub",
     metaDescription:
@@ -71,6 +232,7 @@ export const PROJECTS = [
   {
     mediaFolder: "4",
     slug: "webookguides",
+    categories: ["marketplaces", "websites"] as ProjectCategory[],
     title: "WeBookGuides",
     metaTitle: "Top-Rated Travel Booking Platform Development Project",
     metaDescription:
@@ -89,6 +251,7 @@ export const PROJECTS = [
   {
     mediaFolder: "5",
     slug: "rockstar-color-visualizer",
+    categories: ["websites"] as ProjectCategory[],
     title: "RockStarColorVisualizer",
     metaTitle: "Advanced Color Visualizer Software Development Project",
     metaDescription:
@@ -107,6 +270,7 @@ export const PROJECTS = [
   {
     mediaFolder: "6",
     slug: "islerocap",
+    categories: ["fintech", "websites"] as ProjectCategory[],
     title: "IsleroCap",
     metaTitle: "Professional Financial Technology Platform Case Study",
     metaDescription:
@@ -123,26 +287,9 @@ export const PROJECTS = [
     ),
   },
   {
-    mediaFolder: "7",
-    slug: "alter-house",
-    title: "Alter House",
-    metaTitle: "Premium Real Estate Platform Development Showcase",
-    metaDescription:
-      "Discover a modern real estate platform built to improve property discovery, engagement, and customer experiences. Contact Us Today",
-    subtitle: "Hospitality & digital presence",
-    description:
-      "Brand and web experience for Alter House—warm storytelling, refined typography, and booking flows that feel effortless.",
-    year: "2025",
-    role: "Design + Development",
-    client: "Alter House",
-    agency: "RankOrbit",
-    heroSrc: heroImg(
-      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209360/alter_zj2nzu.png",
-    ),
-  },
-  {
     mediaFolder: "8",
     slug: "convera-hub",
+    categories: ["saas"] as ProjectCategory[],
     title: "Convera Hub",
     metaTitle: "Reliable Business Management Platform Project Overview",
     metaDescription:
@@ -161,6 +308,7 @@ export const PROJECTS = [
   {
     mediaFolder: "9",
     slug: "executiveroofcoach",
+    categories: ["websites"] as ProjectCategory[],
     title: "ExecutiveRoofCoach",
     metaTitle: "Expert Roofing Business Coaching Platform Development",
     metaDescription:
@@ -179,6 +327,7 @@ export const PROJECTS = [
   {
     mediaFolder: "10",
     slug: "franck",
+    categories: ["websites"] as ProjectCategory[],
     title: "Franck",
     metaTitle: "Professional Brand Development Project Case Study Hub",
     metaDescription:
@@ -197,6 +346,7 @@ export const PROJECTS = [
   {
     mediaFolder: "11",
     slug: "scramble",
+    categories: ["websites"] as ProjectCategory[],
     title: "Scramble",
     metaTitle: "Top-Rated Interactive Digital Platform Project Review",
     metaDescription:
@@ -212,29 +362,11 @@ export const PROJECTS = [
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209443/scramble_rjttez.png",
     ),
   },
-  {
-    mediaFolder: "12",
-    slug: "teledental",
-    title: "Teledental",
-    metaTitle: "Trusted Teledental Platform Development Project Study",
-    metaDescription:
-      "Explore a telehealth dental platform designed to improve patient access, communication, and service efficiency. Contact Us Today",
-    subtitle: "Telehealth & patient UX",
-    description:
-      "End-to-end UX for Teledental—accessible scheduling, calm clinical visuals, and compliance-minded patterns patients can trust.",
-    year: "2026",
-    role: "Design + Development",
-    client: "Teledental",
-    agency: "RankOrbit",
-    heroSrc: heroImg(
-      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209447/teledental_qvt5r3.png",
-    ),
-  },
 ] as const;
 
 export const PROJECT_HERO_SRCS: readonly string[] = PROJECTS.map((p) => p.heroSrc);
 
-export const PROJECT_PDF_SRCS: readonly string[] = PROJECTS.map((p) => projectPdfPath(p.mediaFolder));
+export const PROJECT_PDF_SRCS: readonly string[] = PROJECTS.flatMap((p) => (p.mediaFolder ? [projectPdfPath(p.mediaFolder)] : []));
 
 export type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 
@@ -249,4 +381,21 @@ export function getPrevNextSlugs(currentSlug: string) {
     prev: index > 0 ? (PROJECTS[index - 1]?.slug ?? null) : null,
     next: index < PROJECTS.length - 1 ? (PROJECTS[index + 1]?.slug ?? null) : null,
   };
+}
+
+/** Projects in a category, in portfolio order (case studies first). */
+export function getProjectsByCategory(category: ProjectCategory) {
+  return PROJECTS.filter((p) => p.categories.includes(category));
+}
+
+/** Other projects that share a category with this one, most shared categories first. */
+export function getRelatedProjects(slug: string, limit = 3) {
+  const current = PROJECTS.find((p) => p.slug === slug);
+  if (!current) return [];
+  return PROJECTS.filter((p) => p.slug !== slug)
+    .map((p) => ({ p, shared: p.categories.filter((c) => current.categories.includes(c)).length }))
+    .filter((x) => x.shared > 0)
+    .sort((a, b) => b.shared - a.shared)
+    .slice(0, limit)
+    .map((x) => x.p);
 }
