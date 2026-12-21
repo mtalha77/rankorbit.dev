@@ -37,7 +37,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     stats: [
       { value: "10", label: "Products moved to brand URLs" },
       { value: "0", label: "Broken links after the move" },
-      { value: "3", label: "Commerce systems kept in sync" },
+      { value: "<3 min", label: "Response time on live issues" },
     ],
     showcase: [
       { src: "/projects/case-studies/brello-product-page.webp", label: "Product page", alt: "Brello Health tirzepatide product page with the buy-box layout" },
@@ -47,11 +47,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { src: "/projects/case-studies/brello-gallery.webp", label: "Product gallery", alt: "Brello product gallery with five slides", caption: "CMS-managed product gallery, editable by Brello's team without a deploy." },
     ],
     lead:
-      "Brello Health sells GLP-1 weight-loss and wellness programs online, with new orders and renewals every day. Our full-stack team is moving its whole commerce stack from WordPress and WooCommerce to Payload CMS and a new Nexus checkout on AWS, piece by piece, while the business keeps selling.",
+      "Brello Health sells GLP-1 weight-loss and wellness programs online, with new orders and renewals every day. Our dedicated full-stack team works side by side with Brello's CEO, CTO and in-house tech teams on the whole platform: the backend and frontend, the Stripe revenue side, the marketing pages, and a move from WordPress to Payload CMS and a new Nexus checkout on AWS, all while the business keeps selling.",
     glance: [
       { label: "Client", value: "Brello Health, part of Allia Health Group", href: "https://brellohealth.com" },
       { label: "Industry", value: "Telehealth: weight loss and longevity" },
-      { label: "Our role", value: "Dedicated full-stack team, alongside Brello's engineers" },
+      { label: "Our role", value: "Dedicated full-stack team, working with Brello's CEO, CTO and tech teams" },
       { label: "Stack", value: "Payload CMS, Nexus checkout, AWS, Vercel edge, Stripe" },
     ],
     sections: [
@@ -71,11 +71,15 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
           { title: "One catalog across three systems.", text: "Product versions kept identical in WordPress, Nexus and Payload, including state-specific versions." },
           { title: "A de-risked checkout switch.", text: "An A/B split between the old and new checkout before full cutover." },
           { title: "Tracking that never drops.", text: "GA4, consent management, Triple Whale, Everflow affiliates and Friendbuy referrals, plus a cleaner order handoff to the prescribing partner." },
+          { title: "The revenue side.", text: "Stripe payments and subscriptions, where every renewal and checkout has to be right the first time." },
+          { title: "Marketing pages.", text: "Campaign and landing pages built and shipped for Brello's growth team." },
         ],
       },
       {
         heading: "How we work",
         bullets: [
+          { title: "On call for live issues.", text: "With high-volume revenue flowing every day, availability matters. Our team responds to real-time issues in under 3 minutes, including emergencies." },
+          { title: "One team with theirs.", text: "We work directly with Brello's CEO and CTO, alongside their in-house tech teams, on every request across backend, frontend and payments." },
           { title: "Page by page, not big bang.", text: "Edge routing sends each page to the old or new system, so there is no risky launch day." },
           { title: "Real sessions reviewed daily.", text: "We watch Microsoft Clarity recordings every day to catch checkout friction before it costs a sale." },
           { title: "Inside the client's process.", text: "Tickets in their Linear, pull requests reviewed with their engineers, separate development, staging and production branches, and Loom walkthroughs for sign-off." },
@@ -84,7 +88,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         heading: "The result",
         paragraphs: [
-          "Brello is replacing its commerce platform while it keeps selling and renewing every day. New products and offers now go live straight from the CMS, every old link still works, and the new checkout is proven against the old one before it takes over.",
+          "Brello has an engineering partner it can count on at any hour, across its whole platform. It is replacing its commerce stack while it keeps selling and renewing every day: new products and offers go live straight from the CMS, every old link still works, live issues get a response in under 3 minutes, and the new checkout is proven against the old one before it takes over.",
         ],
       },
     ],
