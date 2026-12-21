@@ -10,7 +10,7 @@ import { DeviceShowcase } from "@/components/CaseStudyStory/DeviceShowcase";
 import { RelatedProjects } from "@/components/RelatedProjects/RelatedProjects";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { canonical } from "@/lib/seo/metadata";
-import { breadcrumbSchema } from "@/lib/seo/schema";
+import { breadcrumbSchema, caseStudySchema } from "@/lib/seo/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -58,6 +58,15 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <JsonLd
         data={[
+          caseStudySchema({
+            path: `/projects/${project.slug}`,
+            headline: project.metaTitle.replace(/ \| Rank Orbit Dev$/, ""),
+            description: project.metaDescription,
+            image: study?.showcase[0]?.src ?? study?.phones?.[0]?.src ?? heroSrc,
+            client: project.client,
+            clientUrl: study?.glance.find((g) => g.href && !g.href.includes("clutch"))?.href,
+            keywords: (project.categories as ProjectCategory[]).map((c) => PROJECT_CATEGORIES[c].label),
+          }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Projects", path: "/projects" },

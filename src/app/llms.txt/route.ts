@@ -1,5 +1,7 @@
 import { SEO_ROUTES } from "@/lib/seo/routes";
 import { BRAND, absoluteUrl } from "@/lib/seo/site";
+import { PROJECTS } from "@/lib/projects";
+import { getCaseStudy } from "@/lib/case-studies";
 
 /**
  * /llms.txt: a plain-text map of the site for AI crawlers. Optional and not a
@@ -22,6 +24,12 @@ export function GET() {
   for (const route of SEO_ROUTES) {
     if (!route.index || !route.inSitemap || !route.summary) continue;
     lines.push(`- [${route.path}](${absoluteUrl(route.path)}): ${route.summary}`);
+  }
+
+  lines.push("", "## Case studies", "");
+  for (const p of PROJECTS) {
+    if (!getCaseStudy(p.slug)) continue;
+    lines.push(`- [${p.title}](${absoluteUrl(`/projects/${p.slug}`)}): ${p.description}`);
   }
 
   lines.push("", `Contact: ${BRAND.email}`, "");

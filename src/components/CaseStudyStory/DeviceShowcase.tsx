@@ -15,6 +15,8 @@ const css = `
 .ro-screen { background-size: 100% auto; background-repeat: no-repeat; background-position: 50% 0%; }
 .ro-screen[data-scroll="true"] { animation: ro-scroll var(--ro-dur, 22s) ease-in-out infinite alternate; animation-delay: var(--ro-delay, 0s); }
 .ro-float { animation: ro-float 7s ease-in-out infinite; animation-delay: var(--ro-delay, 0s); }
+.ro-card .ro-screen[data-scroll="true"], .ro-card .ro-float { animation-play-state: paused; }
+.ro-card:hover .ro-screen[data-scroll="true"], .ro-card:hover .ro-float, .group:hover .ro-card .ro-screen[data-scroll="true"], .group:hover .ro-card .ro-float { animation-play-state: running; }
 .ro-stage { transform: rotateX(calc(6deg + var(--ro-rx, 0deg))) rotateY(calc(-14deg + var(--ro-ry, 0deg))); transition: transform 0.6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
 .ro-stage-flat { transform: rotateX(calc(4deg + var(--ro-rx, 0deg))) rotateY(var(--ro-ry, 0deg)); transition: transform 0.6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
 @media (prefers-reduced-motion: reduce) {
@@ -90,7 +92,17 @@ function Phone({ image, delay = 0, className = "", style }: { image: CaseStudyIm
   );
 }
 
-export function DeviceShowcase({ desktop, phones = [] }: { desktop?: CaseStudyImage; phones?: CaseStudyImage[] }) {
+export function DeviceShowcase({
+  desktop,
+  phones = [],
+  variant = "hero",
+}: {
+  desktop?: CaseStudyImage;
+  phones?: CaseStudyImage[];
+  /** "card": sized to its container, and the screens scroll only on hover. */
+  variant?: "hero" | "card";
+}) {
+  const card = variant === "card";
   const ref = useRef<HTMLDivElement>(null);
 
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -121,8 +133,8 @@ export function DeviceShowcase({ desktop, phones = [] }: { desktop?: CaseStudyIm
         ref={ref}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="relative mx-auto w-full py-6"
-        style={{ perspective: "1600px", maxWidth: "min(640px, calc((100svh - 13rem) * 1.25))" }}
+        className={`relative mx-auto w-full ${card ? "ro-card py-2" : "py-6"}`}
+        style={{ perspective: "1600px", maxWidth: card ? "460px" : "min(640px, calc((100svh - 13rem) * 1.25))" }}
       >
         <style>{css}</style>
         {glow}
@@ -154,8 +166,8 @@ export function DeviceShowcase({ desktop, phones = [] }: { desktop?: CaseStudyIm
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative mx-auto w-full px-[4%] py-6 sm:py-8"
-      style={{ perspective: "2000px", maxWidth: "min(880px, calc((100svh - 13rem) * 1.4))" }}
+      className={`relative mx-auto w-full px-[4%] ${card ? "ro-card py-4" : "py-6 sm:py-8"}`}
+      style={{ perspective: "2000px", maxWidth: card ? undefined : "min(880px, calc((100svh - 13rem) * 1.4))" }}
     >
       <style>{css}</style>
       {glow}
