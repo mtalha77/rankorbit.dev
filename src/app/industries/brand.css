@@ -117,3 +117,6 @@ html.csd-brand .csd-root .csd-nav-link:hover,
 html.csd-brand .csd-root .csd-nav-link[aria-current] {
   color: #05ff85;
 }
+html.csd-brand .csd-root .csd-nav-link-label {
+  color: inherit;
+}
