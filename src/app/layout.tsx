@@ -8,6 +8,7 @@ import {
   PRELOADER_CRITICAL_CSS,
 } from "@/components/Preloader/preloader-boot";
 import { Providers } from "./providers";
+import { GlobalMotion } from "@/components/motion/GlobalMotion";
 import { BRAND, SHARE_IMAGE, SITE_URL } from "@/lib/seo/site";
 import "@/components/Preloader/Preloader.css";
 import "@/styles/index.css";
@@ -104,6 +105,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {enablePreloader ? <Preloader homeOnly /> : null}
         <div id="app-shell" suppressHydrationWarning>
           <Providers>{children}</Providers>
+          <GlobalMotion />
         </div>
       </body>
     </html>

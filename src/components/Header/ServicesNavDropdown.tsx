@@ -182,10 +182,11 @@ export function ServicesNavDropdown() {
         role="navigation"
         aria-label="Services"
         className={[
-          "absolute top-full left-0 z-50 pt-2.5 transition-[opacity,visibility,transform] duration-200 ease-out",
+          // Origin-aware: the panel grows out of its trigger (top-left), not from its own centre.
+          "absolute top-full left-0 z-50 origin-top-left pt-2.5 transition-[opacity,visibility,transform] duration-300 ease-[cubic-bezier(0.2,0.9,0.25,1.15)]",
           open
-            ? "visible translate-y-0 opacity-100"
-            : "invisible pointer-events-none -translate-y-1 opacity-0",
+            ? "visible translate-y-0 scale-100 opacity-100"
+            : "invisible pointer-events-none -translate-y-1 scale-[0.92] opacity-0",
         ].join(" ")}
       >
         <div className="relative">
@@ -270,10 +271,10 @@ export function ServicesNavDropdown() {
             onMouseEnter={openSub}
             onMouseLeave={scheduleSubClose}
             className={[
-              "absolute top-0 left-[calc(100%+0.35rem)] w-max min-w-[14rem] max-w-[17rem] rounded-xl border border-white/10 bg-[#101418]/98 py-1.5 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-[opacity,visibility,transform] duration-200 ease-out",
+              "absolute top-0 left-[calc(100%+0.35rem)] w-max min-w-[14rem] max-w-[17rem] rounded-xl border border-white/10 bg-[#101418]/98 py-1.5 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl origin-top-left transition-[opacity,visibility,transform] duration-300 ease-[cubic-bezier(0.2,0.9,0.25,1.15)]",
               subOpen && open
-                ? "visible translate-x-0 opacity-100"
-                : "invisible pointer-events-none -translate-x-1 opacity-0",
+                ? "visible translate-x-0 scale-100 opacity-100"
+                : "invisible pointer-events-none -translate-x-1 scale-[0.92] opacity-0",
             ].join(" ")}
           >
             <ul className="flex flex-col">

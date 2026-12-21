@@ -539,24 +539,24 @@ export const DEDICATED_RELATED_SERVICES = {
 
 export const DEDICATED_RESOURCES = {
   badge: "Resources",
-  title: "Related Resources / Blogs",
+  title: "Related Resources",
   description:
     "Practical reading while you decide how to staff your next chapter.",
   items: [
     {
-      label: "How dedicated teams differ from agencies",
-      href: "/blog",
-      meta: "Guide",
+      label: "Case study: a full-platform team for Brello Health",
+      href: "/projects/brello-health",
+      meta: "Case study",
     },
     {
-      label: "When to hire React vs full-stack capacity",
-      href: "/blog",
-      meta: "Hiring",
+      label: "Case study: Snatched, a compliance-first telehealth platform",
+      href: "/projects/snatched",
+      meta: "Case study",
     },
     {
-      label: "From MVP to a standing product squad",
-      href: "/blog",
-      meta: "Process",
+      label: "Project, MVP or dedicated team: compare engagement models",
+      href: "/models",
+      meta: "Planning",
     },
   ],
 } as const;

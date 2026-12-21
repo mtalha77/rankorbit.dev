@@ -498,23 +498,23 @@ export const MVP_PAGE = {
   },
   relatedBlogs: {
     badge: "Resources",
-    title: "Related Resources / Blogs",
+    title: "Related Resources",
     description:
       "Explore more of our work and thinking on building products that last.",
     items: [
       {
         label: "Project case studies",
-        href: "/blog",
+        href: "/projects",
         meta: "Portfolio · Real products we have shipped",
       },
       {
         label: "Custom software development",
-        href: "/blog",
+        href: "/custom-software-development",
         meta: "Service guide · Beyond the MVP",
       },
       {
         label: "Vibe code rescue",
-        href: "/blog",
+        href: "/vibe-code-rescue",
         meta: "Guide · Turning prototypes into production",
       },
     ],

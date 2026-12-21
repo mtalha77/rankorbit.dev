@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { CaseStudyImage } from "@/lib/case-studies";
 
 /*
@@ -36,20 +36,31 @@ function Screen({
   duration: number;
   delay?: number;
 }) {
+  // Skeleton handoff: shimmer until the capture has loaded, then fade the screen in.
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => setLoaded(true);
+    img.src = image.src;
+  }, [image.src]);
+
   return (
-    <div
-      role="img"
-      aria-label={image.alt}
-      data-scroll={image.scroll ? "true" : "false"}
-      className={`ro-screen ${className}`}
-      style={
-        {
-          backgroundImage: `url(${image.src})`,
-          "--ro-dur": `${duration}s`,
-          "--ro-delay": `${delay}s`,
-        } as CSSProperties
-      }
-    />
+    <>
+      <span aria-hidden className={`ro-skeleton absolute inset-0 transition-opacity duration-500 ${loaded ? "opacity-0" : "opacity-100"}`} />
+      <div
+        role="img"
+        aria-label={image.alt}
+        data-scroll={image.scroll ? "true" : "false"}
+        className={`ro-screen transition-opacity duration-700 ${loaded ? "opacity-100" : "opacity-0"} ${className}`}
+        style={
+          {
+            backgroundImage: `url(${image.src})`,
+            "--ro-dur": `${duration}s`,
+            "--ro-delay": `${delay}s`,
+          } as CSSProperties
+        }
+      />
+    </>
   );
 }
 

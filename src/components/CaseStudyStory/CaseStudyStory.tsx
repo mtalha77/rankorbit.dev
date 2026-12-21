@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { LiquidHeart } from "@/components/motion/LiquidHeart";
 import type { CaseStudy, CaseStudySection } from "@/lib/case-studies";
 
 const eyebrow =
@@ -52,8 +54,10 @@ function Section({ section, index }: { section: CaseStudySection; index: number 
 
 export function CaseStudyStory({
   study,
+  slug,
 }: {
   study: CaseStudy;
+  slug: string;
 }) {
   return (
     <article
@@ -140,12 +144,18 @@ export function CaseStudyStory({
               Tell us what you are building and we will scope it with you.
             </p>
           </div>
-          <Link
-            href="/scope"
-            className="cssbuttons-io inline-flex h-12 shrink-0 items-center justify-center px-7 text-[15px] font-semibold sm:h-14 sm:text-[16px]"
-          >
-            <span>Scope your project</span>
-          </Link>
+          <Magnetic>
+            <Link
+              href="/scope"
+              className="cssbuttons-io inline-flex h-12 shrink-0 items-center justify-center px-7 text-[15px] font-semibold sm:h-14 sm:text-[16px]"
+            >
+              <span>Scope your project</span>
+            </Link>
+          </Magnetic>
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <LiquidHeart storageKey={`ro-case-liked:${slug}`} label="Found this case study useful?" />
         </div>
 
         {study.sources && study.sources.length > 0 ? (

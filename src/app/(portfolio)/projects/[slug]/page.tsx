@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </div>
 
-      {study ? <CaseStudyStory study={study} /> : null}
+      {study ? <CaseStudyStory study={study} slug={project.slug} /> : null}
 
       <RelatedProjects slug={project.slug} />
 

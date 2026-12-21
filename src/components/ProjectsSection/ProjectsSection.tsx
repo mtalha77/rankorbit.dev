@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { LayoutGroup, motion } from "framer-motion";
 import { PROJECT_CATEGORIES, PROJECTS, type ProjectCategory } from "@/lib/projects";
 import { getCaseStudy } from "@/lib/case-studies";
 import { DeviceShowcase } from "@/components/CaseStudyStory/DeviceShowcase";
+import { SkeletonImage } from "@/components/motion/SkeletonImage";
+import { VelocityTilt } from "@/components/motion/VelocityTilt";
 
 type Project = (typeof PROJECTS)[number];
 
@@ -41,13 +44,12 @@ function ProjectCard({ project, priority }: { project: Project; priority: boolea
           </div>
         ) : (
           <div className="w-[84%] [perspective:1600px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <SkeletonImage
               src={project.heroSrc}
               alt={`${project.title} project preview`}
-              className="block h-auto w-full rounded-xl shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)] ring-1 ring-black/5 transition duration-700 ease-out [transform:rotateX(8deg)_rotateY(-10deg)] group-hover:[transform:rotateX(2deg)_rotateY(-3deg)]"
+              className="rounded-xl shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)] ring-1 ring-black/5 transition duration-700 ease-out [transform:rotateX(8deg)_rotateY(-10deg)] group-hover:[transform:rotateX(2deg)_rotateY(-3deg)]"
+              imgClassName="block h-auto w-full"
               loading={priority ? "eager" : "lazy"}
-              decoding="async"
               fetchPriority={priority ? "high" : "auto"}
             />
           </div>
@@ -97,32 +99,51 @@ export function ProjectsSection() {
   const shown = active === "all" ? PROJECTS : PROJECTS.filter((p) => (p.categories as ProjectCategory[]).includes(active));
 
   const chip = (selected: boolean) =>
-    `rounded-full border px-4 py-1.5 font-sans text-sm font-medium transition ${
+    `relative rounded-full border px-4 py-1.5 font-sans text-sm font-medium transition-colors duration-300 ${
       selected
-        ? "border-[#0C1013] bg-[#0C1013] text-white dark:border-[#05FF85] dark:bg-[#05FF85] dark:text-[#0a0a0a]"
+        ? "border-transparent text-white dark:text-[#0a0a0a]"
         : "border-zinc-300 text-zinc-700 hover:border-[#049B56] hover:text-[#049B56] dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-[#05FF85] dark:hover:text-[#05FF85]"
     }`;
+
+  // Tab pill glide: the selected background slides between filters.
+  const pill = (selected: boolean) =>
+    selected ? (
+      <motion.span
+        layoutId="projects-filter-pill"
+        aria-hidden
+        className="absolute inset-0 -z-0 rounded-full bg-[#0C1013] dark:bg-[#05FF85]"
+        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+      />
+    ) : null;
 
   return (
     <section className="w-full border-t border-zinc-200 bg-zinc-100 px-4 py-12 dark:border-zinc-800/50 dark:bg-[#0a0a0a] sm:px-6 md:px-8 md:py-16">
       <div className="mx-auto w-full max-w-7xl">
+        <LayoutGroup id="projects-filter">
         <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
           <button type="button" aria-pressed={active === "all"} onClick={() => setActive("all")} className={chip(active === "all")}>
-            All <span className="opacity-60">{PROJECTS.length}</span>
+            {pill(active === "all")}
+            <span className="relative">All <span className="opacity-60">{PROJECTS.length}</span></span>
           </button>
           {(Object.keys(PROJECT_CATEGORIES) as ProjectCategory[])
             .filter((c) => counts.get(c))
             .map((c) => (
               <button key={c} type="button" aria-pressed={active === c} onClick={() => setActive(c)} className={chip(active === c)}>
-                {PROJECT_CATEGORIES[c].label} <span className="opacity-60">{counts.get(c)}</span>
+                {pill(active === c)}
+                <span className="relative">
+                  {PROJECT_CATEGORIES[c].label} <span className="opacity-60">{counts.get(c)}</span>
+                </span>
               </button>
             ))}
         </div>
+        </LayoutGroup>
 
         <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
           {shown.map((project, index) => (
             <li key={project.slug}>
-              <ProjectCard project={project} priority={index < 2} />
+              <VelocityTilt className="h-full" max={6}>
+                <ProjectCard project={project} priority={index < 2} />
+              </VelocityTilt>
             </li>
           ))}
         </ul>

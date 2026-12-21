@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Facebook, Instagram, Mail, Phone, X, Youtube } from "lucide-react";
 import { ArrowIcon } from "@/components/icons/ArrowIcon";
+import { ProgressButton } from "@/components/motion/ProgressButton";
 
 function sanitizeName(value: string) {
   return value.replace(/[0-9]/g, "");
@@ -226,20 +227,19 @@ export function ContactSection() {
             ))}
 
             <div className="md:col-span-2">
+              <ProgressButton
+                state={submitted ? "done" : sending ? "sending" : "idle"}
+                doneLabel="Message sent"
+                className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-none border border-zinc-400 bg-transparent px-6 py-3 font-sans text-sm font-medium uppercase tracking-wide text-zinc-900 transition-colors hover:border-[#04E885] hover:text-[#04E885] focus:outline-none focus:ring-2 focus:ring-[#04E885]/60 disabled:cursor-default dark:border-white/30 dark:text-white dark:hover:border-[#04E885] dark:hover:text-[#04E885] sm:w-fit sm:justify-start"
+              >
+                Send message
+                <ArrowIcon />
+              </ProgressButton>
               {submitted ? (
-                <p className="font-sans text-sm font-medium uppercase tracking-wide text-violet-400">
+                <p className="mt-3 font-sans text-sm font-medium uppercase tracking-wide text-violet-400">
                   Thank you. We&apos;ll be in touch.
                 </p>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={sending}
-                  className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-none border border-zinc-400 bg-transparent px-6 py-3 font-sans text-sm font-medium uppercase tracking-wide text-zinc-900 transition-colors hover:border-[#04E885] hover:text-[#04E885] focus:outline-none focus:ring-2 focus:ring-[#04E885]/60 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/30 dark:text-white dark:hover:border-[#04E885] dark:hover:text-[#04E885] sm:w-fit sm:justify-start"
-                >
-                  {sending ? "Sending…" : "Send message"}
-                  {!sending ? <ArrowIcon /> : null}
-                </button>
-              )}
+              ) : null}
               {error ? (
                 <p className="mt-3 font-sans text-sm text-red-500 dark:text-red-400">
                   {error}

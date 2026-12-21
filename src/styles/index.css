@@ -469,3 +469,57 @@ h6 {
 .slide.is-active .slide__title .title-line:nth-of-type(2n) .title-line__span {
   transition-delay: 0.2s;
 }
+
+/* Skeleton shimmer used by SkeletonImage (skeleton handoff) */
+.ro-skeleton {
+  background: linear-gradient(100deg, rgba(161, 161, 170, 0.18) 20%, rgba(161, 161, 170, 0.34) 40%, rgba(161, 161, 170, 0.18) 60%);
+  background-size: 200% 100%;
+  animation: ro-shimmer 1.3s linear infinite;
+}
+@keyframes ro-shimmer {
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ro-skeleton { animation: none; }
+}
+
+/* ---- Site-wide micro-interactions (see components/motion/GlobalMotion.tsx) ---- */
+
+/* Skeleton handoff: shimmer behind any image that is still loading */
+img.ro-img-pending {
+  background-image: linear-gradient(100deg, rgba(161, 161, 170, 0.18) 20%, rgba(161, 161, 170, 0.34) 40%, rgba(161, 161, 170, 0.18) 60%);
+  background-size: 200% 100%;
+  animation: ro-shimmer 1.3s linear infinite;
+}
+
+/* Magnetic buttons ease back when the pointer leaves */
+.cssbuttons-io,
+.cssbuttons-io-outline {
+  transition-property: color, background-color, border-color, box-shadow, opacity, translate, scale;
+  transition-duration: 0.25s;
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1.2);
+}
+
+/* Toggle squash: toggles, tabs, switches and primary buttons squash on press */
+@media (prefers-reduced-motion: no-preference) {
+  .cssbuttons-io:active,
+  .cssbuttons-io-outline:active,
+  button[aria-pressed]:active,
+  button[aria-expanded]:active,
+  [role="tab"]:active,
+  [role="switch"]:active,
+  summary:active {
+    scale: 1.04 0.9;
+  }
+  button[aria-pressed],
+  button[aria-expanded],
+  [role="tab"],
+  [role="switch"] {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform, scale, width;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  img.ro-img-pending { animation: none; }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { HoldToConfirm } from "@/components/motion/HoldToConfirm";
 
 type DeleteConfirmCardProps = {
   title: string;
@@ -88,14 +89,13 @@ export function DeleteConfirmCard({
           >
             Cancel
           </button>
-          <button
-            type="button"
+          <HoldToConfirm
+            label={pending ? "Deleting…" : "Hold to delete"}
+            doneLabel="Deleting…"
             disabled={pending}
-            onClick={onConfirm}
-            className="rounded-full border border-red-500/40 bg-red-500/15 px-5 py-2.5 text-sm font-semibold text-red-300 transition hover:border-red-400/50 hover:bg-red-500/25 hover:text-red-200 disabled:opacity-50"
-          >
-            {pending ? "Deleting…" : "Delete"}
-          </button>
+            onConfirm={onConfirm}
+            className="rounded-full border border-red-500/40 bg-red-500/15 px-5 py-2.5 text-sm font-semibold text-red-300 transition hover:border-red-400/50 hover:text-red-200 disabled:opacity-50"
+          />
         </div>
       </div>
     </div>

@@ -418,19 +418,19 @@ export const nextJsDevelopmentContent: ServiceSubPageContent = {
     description: "Guides that help you plan a Next.js project with confidence.",
     items: [
       blogLink(
-        "Choosing a rendering strategy for each route",
-        "/react-development",
+        "Case study: Araya, a multi-tenant healthcare platform",
+        "/projects/araya",
+        "Case study",
+      ),
+      blogLink(
+        "Rescue a vibe-coded app",
+        "/vibe-code-rescue",
         "Guide",
       ),
       blogLink(
-        "Next.js migration without losing search rankings",
-        "/dedicated-development-team",
-        "Process",
-      ),
-      blogLink(
-        "How to hire Next.js developers who understand SEO",
-        "/contact",
-        "Hiring",
+        "Scope your Next.js project",
+        "/scope",
+        "Planning",
       ),
     ],
   },

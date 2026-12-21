@@ -425,19 +425,19 @@ export const nodeJsDevelopmentContent: ServiceSubPageContent = {
     description: "Guides to help you plan reliable server-side systems.",
     items: [
       blogLink(
-        "Modular monolith or microservices: choosing for your team",
-        "/dedicated-development-team",
+        "Case study: Araya, NestJS microservices on AWS",
+        "/projects/araya",
+        "Case study",
+      ),
+      blogLink(
+        "HIPAA for telehealth app founders",
+        "/blog/hipaa-for-telehealth-app-founders",
         "Guide",
       ),
       blogLink(
-        "Hiring Node.js engineers who think about production",
-        "/hire-full-stack-developers",
-        "Hiring",
-      ),
-      blogLink(
-        "A launch checklist for new backend services",
-        "/contact",
-        "Process",
+        "Scope your backend project",
+        "/scope",
+        "Planning",
       ),
     ],
   },
