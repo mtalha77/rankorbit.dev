@@ -157,7 +157,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
 
   teledental: {
     stats: [
-      { value: "5 mo", label: "From slow site to live clinic" },
+      { value: "5 mo", label: "From new design to live clinic" },
       { value: "10", label: "Approved milestones" },
       { value: "24/7", label: "Virtual dental care" },
     ],
@@ -179,13 +179,13 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         heading: "The challenge",
         paragraphs: [
-          "Teledental's site no longer matched its new Figma design, and it was slow and hard to find in search. The client wanted a React team that could fix speed and SEO first, then grow with the business.",
+          "Teledental was ready for its next stage: a fresh Figma design, a faster experience and stronger visibility in search. The client wanted a React team that could deliver that first, then keep building the product as the business grew.",
         ],
       },
       {
         heading: "What we built",
         steps: [
-          { title: "A fast, rebuilt front end", text: "matching the new Figma design, with page-speed and SEO fixes." },
+          { title: "A fast, rebuilt front end", text: "built from the new Figma design and tuned for page speed and search." },
           { title: "Onboarding for both sides:", text: "patient and dentist sign-up and profile management." },
           { title: "Run-the-clinic dashboards:", text: "a dentist dashboard, CRM screens and admin messaging." },
           { title: "On-demand care:", text: "a flow that connects a patient with an available dentist, with video consultations and payments built in." },
@@ -195,7 +195,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         heading: "How we worked",
         bullets: [
           { title: "No restart.", text: "We kept the existing codebase, so the client saw value from week one." },
-          { title: "Stabilise, then scale.", text: "A speed, SEO and bug audit came first, so every new feature landed on solid ground." },
+          { title: "Stabilise, then scale.", text: "A speed and SEO review came first, so every new feature landed on a solid base." },
           { title: "Ten approved milestones.", text: "The client reviewed and signed off each step before the next began." },
         ],
       },
