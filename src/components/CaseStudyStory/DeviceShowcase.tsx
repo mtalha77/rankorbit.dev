@@ -121,8 +121,8 @@ export function DeviceShowcase({ desktop, phones = [] }: { desktop?: CaseStudyIm
         ref={ref}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="relative mx-auto w-full max-w-[640px] py-6"
-        style={{ perspective: "1600px" }}
+        className="relative mx-auto w-full py-6"
+        style={{ perspective: "1600px", maxWidth: "min(640px, calc((100svh - 13rem) * 1.25))" }}
       >
         <style>{css}</style>
         {glow}
@@ -154,8 +154,8 @@ export function DeviceShowcase({ desktop, phones = [] }: { desktop?: CaseStudyIm
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative mx-auto w-full max-w-[880px] px-[4%] py-6 sm:py-8"
-      style={{ perspective: "2000px" }}
+      className="relative mx-auto w-full px-[4%] py-6 sm:py-8"
+      style={{ perspective: "2000px", maxWidth: "min(880px, calc((100svh - 13rem) * 1.4))" }}
     >
       <style>{css}</style>
       {glow}
