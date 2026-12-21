@@ -20,7 +20,7 @@ const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 const TILT_MAX = 10;
 
 /**
- * Portrait card — Tilt Frame only (no name / role / quote captions).
+ * Portrait card with a designation label (no name / quote captions).
  */
 export function TeamMemberCard({ member, className = "" }: TeamMemberCardProps) {
   const reduceMotion = useReducedMotion();
@@ -93,6 +93,10 @@ export function TeamMemberCard({ member, className = "" }: TeamMemberCardProps) 
             className={`object-cover object-center transition-transform duration-[900ms] ${ease} scale-[1.03] xl:scale-100 xl:group-hover:scale-[1.03]`}
             priority={member.featured}
           />
+
+          <p className="pointer-events-none absolute inset-x-2 bottom-2 z-10 rounded-full bg-[#0C1013]/85 px-3 py-1.5 text-center font-sans text-[0.6875rem] font-medium leading-tight tracking-[-0.01em] text-white backdrop-blur-sm sm:text-[0.75rem]">
+            {member.role}
+          </p>
 
           {!reduceMotion ? (
             <motion.div
