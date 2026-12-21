@@ -149,6 +149,53 @@ export function articleSchema(input: {
   };
 }
 
+/** A project case study page: an Article about the work, naming the client and the categories. */
+export function caseStudySchema(input: {
+  path: string;
+  headline: string;
+  description: string;
+  image?: string;
+  client: string;
+  clientUrl?: string;
+  keywords?: string[];
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.headline,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    mainEntityOfPage: absoluteUrl(input.path),
+    ...(input.image ? { image: [input.image.startsWith("http") ? input.image : absoluteUrl(input.image)] } : {}),
+    about: {
+      "@type": "Organization",
+      name: input.client,
+      ...(input.clientUrl ? { url: input.clientUrl } : {}),
+    },
+    ...(input.keywords?.length ? { keywords: input.keywords.join(", ") } : {}),
+    author: { "@id": SCHEMA_IDS.organization },
+    publisher: { "@id": SCHEMA_IDS.organization },
+    isPartOf: { "@id": SCHEMA_IDS.website },
+    inLanguage: "en-US",
+  };
+}
+
+/** An ordered list of pages, such as the case studies on /projects or a service page's "Our work". */
+export function itemListSchema(name: string, items: { name: string; path: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  };
+}
+
 export function faqSchema(items: { question: string; answer: string }[]): Json {
   return {
     "@context": "https://schema.org",

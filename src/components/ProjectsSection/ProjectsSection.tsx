@@ -1,58 +1,84 @@
 "use client";
 
 import Link from "next/link";
-import { PROJECTS } from "@/lib/projects";
+import { useMemo, useState } from "react";
+import { PROJECT_CATEGORIES, PROJECTS, type ProjectCategory } from "@/lib/projects";
+import { getCaseStudy } from "@/lib/case-studies";
+import { DeviceShowcase } from "@/components/CaseStudyStory/DeviceShowcase";
 
-function ProjectCard({
-  slug,
-  title,
-  subtitle,
-  year,
-  heroSrc,
-  fetchPriority,
-}: {
-  slug: string;
-  title: string;
-  subtitle: string;
-  year: string;
-  heroSrc: string;
-  fetchPriority?: "high" | "low" | "auto";
-}) {
+type Project = (typeof PROJECTS)[number];
+
+function CategoryTags({ categories }: { categories: ProjectCategory[] }) {
+  return (
+    <ul className="flex flex-wrap gap-1.5" aria-label="Categories">
+      {categories.map((c) => (
+        <li
+          key={c}
+          className="rounded-full border border-zinc-300 px-2.5 py-0.5 font-sans text-[10px] uppercase tracking-wide text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
+        >
+          {PROJECT_CATEGORIES[c].label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A project card: 3D device scene for case studies, the project image for the rest, with a short overview. */
+function ProjectCard({ project, priority }: { project: Project; priority: boolean }) {
+  const study = getCaseStudy(project.slug);
+  const hasDevices = Boolean(study && (study.showcase.length > 0 || (study.phones?.length ?? 0) > 0));
+  const stat = study?.stats[0];
+
   return (
     <Link
-      href={`/projects/${slug}`}
-      className="group flex w-full min-w-0 justify-center rounded-xl outline-none transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:scale-[1.008] hover:shadow-[0_14px_44px_-18px_rgba(124,58,237,0.22),0_10px_22px_-12px_rgba(0,0,0,0.12)] focus-visible:ring-2 focus-visible:ring-purple-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-100 dark:hover:shadow-[0_14px_44px_-18px_rgba(124,58,237,0.22),0_10px_22px_-12px_rgba(0,0,0,0.45)] dark:focus-visible:ring-offset-[#0a0a0a]"
+      href={`/projects/${project.slug}`}
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white outline-none transition duration-500 ease-out hover:-translate-y-1 hover:border-[#049B56]/40 hover:shadow-[0_24px_60px_-30px_rgba(4,155,86,0.45)] focus-visible:ring-2 focus-visible:ring-[#049B56]/60 dark:border-zinc-800 dark:bg-[#111] dark:hover:border-[#05FF85]/40"
     >
-      {/* Inline column sized by the image; header uses w-0 min-w-full so it matches card edges */}
-      <div className="mx-auto inline-flex max-w-full flex-col gap-4">
-        <div className="flex w-0 min-w-full items-start justify-between gap-3 sm:gap-4">
-          <div className="min-w-0 flex-1">
-            <h2 className="line-clamp-2 break-words font-sans text-xl font-bold text-zinc-950 transition-colors duration-500 ease-out group-hover:text-zinc-800 sm:line-clamp-none sm:text-2xl md:truncate dark:text-white dark:group-hover:text-zinc-50">
-              {title}
-            </h2>
-            <p className="mt-1 line-clamp-2 font-sans text-sm text-zinc-600 transition-colors duration-500 ease-out group-hover:text-zinc-700 dark:text-zinc-400 dark:group-hover:text-zinc-300">
-              {subtitle}
-            </p>
+      <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[radial-gradient(120%_90%_at_50%_100%,#e9f7ef_0%,#f4f4f5_55%)] dark:bg-[radial-gradient(120%_90%_at_50%_100%,#0f2a1d_0%,#0d0d0d_60%)]">
+        {hasDevices && study ? (
+          <div className="w-[92%]">
+            <DeviceShowcase desktop={study.showcase[0]} phones={study.phones} variant="card" />
           </div>
-          <span className="shrink-0 font-sans text-xs font-medium uppercase tracking-wide text-zinc-500 transition-colors duration-500 ease-out group-hover:text-zinc-600 dark:group-hover:text-zinc-400 sm:text-sm">
-            {year}
+        ) : (
+          <div className="w-[84%] [perspective:1600px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.heroSrc}
+              alt={`${project.title} project preview`}
+              className="block h-auto w-full rounded-xl shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)] ring-1 ring-black/5 transition duration-700 ease-out [transform:rotateX(8deg)_rotateY(-10deg)] group-hover:[transform:rotateX(2deg)_rotateY(-3deg)]"
+              loading={priority ? "eager" : "lazy"}
+              decoding="async"
+              fetchPriority={priority ? "high" : "auto"}
+            />
+          </div>
+        )}
+        {study ? (
+          <span className="absolute top-4 left-4 rounded-full bg-[#0C1013] px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-widest text-[#05FF85]">
+            Case study
           </span>
+        ) : null}
+      </div>
+
+      <div className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="font-sans text-xl font-bold text-zinc-950 sm:text-2xl dark:text-white">{project.title}</h2>
+            <p className="mt-1 font-sans text-sm text-zinc-500 dark:text-zinc-400">{project.subtitle}</p>
+          </div>
+          <span className="shrink-0 font-sans text-xs font-medium uppercase tracking-wide text-zinc-500">{project.year}</span>
         </div>
-        <div className="relative overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 shadow-inner ring-1 ring-zinc-200/80 transition-[border-color,box-shadow,ring-color] duration-500 ease-out group-hover:border-zinc-300 group-hover:ring-purple-500/20 dark:border-zinc-800/90 dark:bg-zinc-950 dark:ring-white/5 dark:group-hover:border-zinc-600/90 dark:group-hover:ring-purple-500/15">
-          {/* Intrinsic-size hero: card border hugs image (no side letterboxing). */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={heroSrc}
-            alt=""
-            className="block h-auto max-h-[min(72vw,520px)] w-auto max-w-full object-contain transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
-            loading="eager"
-            decoding="async"
-            fetchPriority={fetchPriority ?? "auto"}
-          />
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-900/25 via-transparent to-transparent opacity-55 transition-opacity duration-500 ease-out group-hover:opacity-45 dark:from-black/45"
-            aria-hidden
-          />
+        <p className="line-clamp-3 font-sans text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">{project.description}</p>
+        {stat ? (
+          <p className="flex items-baseline gap-2 font-sans">
+            <span className="text-2xl font-bold text-[#049B56] dark:text-[#05FF85]">{stat.value}</span>
+            <span className="text-sm text-zinc-600 dark:text-zinc-400">{stat.label}</span>
+          </p>
+        ) : null}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-2">
+          <CategoryTags categories={project.categories as ProjectCategory[]} />
+          <span className="font-sans text-sm font-semibold text-[#049B56] transition group-hover:translate-x-0.5 dark:text-[#05FF85]">
+            {study ? "Read the case study →" : "View project →"}
+          </span>
         </div>
       </div>
     </Link>
@@ -60,22 +86,46 @@ function ProjectCard({
 }
 
 export function ProjectsSection() {
+  const [active, setActive] = useState<ProjectCategory | "all">("all");
+
+  const counts = useMemo(() => {
+    const c = new Map<ProjectCategory, number>();
+    for (const p of PROJECTS) for (const cat of p.categories as ProjectCategory[]) c.set(cat, (c.get(cat) ?? 0) + 1);
+    return c;
+  }, []);
+
+  const shown = active === "all" ? PROJECTS : PROJECTS.filter((p) => (p.categories as ProjectCategory[]).includes(active));
+
+  const chip = (selected: boolean) =>
+    `rounded-full border px-4 py-1.5 font-sans text-sm font-medium transition ${
+      selected
+        ? "border-[#0C1013] bg-[#0C1013] text-white dark:border-[#05FF85] dark:bg-[#05FF85] dark:text-[#0a0a0a]"
+        : "border-zinc-300 text-zinc-700 hover:border-[#049B56] hover:text-[#049B56] dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-[#05FF85] dark:hover:text-[#05FF85]"
+    }`;
+
   return (
     <section className="w-full border-t border-zinc-200 bg-zinc-100 px-4 py-12 dark:border-zinc-800/50 dark:bg-[#0a0a0a] sm:px-6 md:px-8 md:py-16">
-      <div className="w-full">
-        <div className="grid grid-cols-1 gap-10 pb-2 pt-1 md:grid-cols-2 md:gap-x-10 md:gap-y-12">
-          {PROJECTS.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              slug={project.slug}
-              title={project.title}
-              subtitle={project.subtitle}
-              year={project.year}
-              heroSrc={project.heroSrc}
-              fetchPriority={index < 4 ? "high" : "auto"}
-            />
-          ))}
+      <div className="mx-auto w-full max-w-7xl">
+        <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
+          <button type="button" aria-pressed={active === "all"} onClick={() => setActive("all")} className={chip(active === "all")}>
+            All <span className="opacity-60">{PROJECTS.length}</span>
+          </button>
+          {(Object.keys(PROJECT_CATEGORIES) as ProjectCategory[])
+            .filter((c) => counts.get(c))
+            .map((c) => (
+              <button key={c} type="button" aria-pressed={active === c} onClick={() => setActive(c)} className={chip(active === c)}>
+                {PROJECT_CATEGORIES[c].label} <span className="opacity-60">{counts.get(c)}</span>
+              </button>
+            ))}
         </div>
+
+        <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+          {shown.map((project, index) => (
+            <li key={project.slug}>
+              <ProjectCard project={project} priority={index < 2} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

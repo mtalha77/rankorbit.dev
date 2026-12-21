@@ -61,7 +61,7 @@ export const PROJECTS = [
       "How Rank Orbit Dev engineers Snatched’s telehealth platform: role-based admin, audit logs and a HIPAA check on every release.",
     subtitle: "Compliance-first telehealth platform",
     description:
-      "Full-stack engineering and design for a LegitScript-certified telehealth brand: role-based admin, team invitations, audit logs and staging-first releases with a HIPAA check.",
+      "Built from scratch for a LegitScript-certified telehealth brand: role-based admin, team invitations, audit logs and staging-first releases with a HIPAA check.",
     year: "2026",
     role: "Full-Stack Engineering",
     client: "Snatched",
@@ -78,7 +78,7 @@ export const PROJECTS = [
       "How Rank Orbit Dev built Teledental’s virtual dental clinic from scratch in five months: dashboards, video visits and payments.",
     subtitle: "Telehealth & patient UX",
     description:
-      "End-to-end UX for Teledental—accessible scheduling, calm clinical visuals, and compliance-minded patterns patients can trust.",
+      "A virtual dental clinic built from scratch in React: patient and dentist onboarding, dashboards, on-demand video visits and payments.",
     year: "2025",
     role: "Design + Development",
     client: "Teledental",
@@ -114,7 +114,7 @@ export const PROJECTS = [
       "How Rank Orbit Dev built Araya: a multi-tenant healthcare platform with insurance verification, checkout and automated patient follow-up texts.",
     subtitle: "Multi-tenant healthcare operations",
     description:
-      "A fully working MVP on a cloud-ready microservices stack: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
+      "A fully working MVP built from scratch on a cloud-ready microservices stack: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
     year: "2025",
     role: "Full-Stack Development",
     client: "SapientLogic",
