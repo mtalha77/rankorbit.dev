@@ -696,7 +696,8 @@ export function ScopeFormProvider({
                   )}
                 </div>
                 {isIndustries ? (
-                  <aside className="hidden flex-col justify-center rounded-r-[26px] bg-[#0C1013] px-8 py-10 lg:flex">
+                  <aside className="hidden rounded-r-[26px] bg-[#0C1013] lg:block">
+                    <div className="sticky top-0 flex min-h-[min(34rem,92vh)] flex-col justify-center px-8 py-10">
                     <p className="flex items-center gap-2 text-[12px] font-semibold tracking-[0.16em] text-[#05FF85] uppercase">
                       <span className="size-1.5 rounded-full bg-[#05FF85]" />
                       Live preview
@@ -727,6 +728,7 @@ export function ScopeFormProvider({
                         ? `${pickedFeatures.length} feature${pickedFeatures.length === 1 ? "" : "s"} in your sketch`
                         : "No features picked yet"}
                     </p>
+                    </div>
                   </aside>
                 ) : null}
               </div>

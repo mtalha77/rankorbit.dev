@@ -257,7 +257,7 @@ export function ProductPreview({
   return (
     <div className="relative w-full" style={{ containerType: "inline-size" }} aria-hidden>
       {/* Laptop */}
-      <div className="w-[88%]" style={{ fontSize: "1.75cqw" }}>
+      <div className="w-[76%]" style={{ fontSize: "1.5cqw" }}>
         <div className="rounded-t-[1.1em] border-[0.45em] border-[#22262A] bg-[#22262A] shadow-[0_2em_4em_-2em_rgba(0,0,0,0.9)]">
           <div className="flex aspect-[16/10] overflow-hidden rounded-[0.5em] bg-[#F5F7F6]">
             {/* sidebar */}
@@ -322,7 +322,7 @@ export function ProductPreview({
       </div>
 
       {/* Phone */}
-      <div className="absolute right-0 bottom-[-4%] w-[23%]" style={{ fontSize: "1.55cqw" }}>
+      <div className="absolute right-0 bottom-[-3%] w-[21.5%]" style={{ fontSize: "1.45cqw" }}>
         <div className="rounded-[1.9em] border-[0.4em] border-[#22262A] bg-[#22262A] shadow-[0_1.6em_3em_-1.4em_rgba(0,0,0,0.9)]">
           <div className="flex aspect-[9/18.5] flex-col overflow-hidden rounded-[1.5em] bg-[#F5F7F6]">
             <div className="flex items-center justify-between bg-[#0C1013] px-[0.9em] pt-[1.3em] pb-[0.7em]">
