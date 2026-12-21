@@ -99,3 +99,21 @@ html.csd-brand .csd-root :is(input, textarea, select) {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.16);
 }
+
+/* Page canvas and menu */
+html.csd-brand .csd-root {
+  color-scheme: dark;
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(1800px 1000px at 78% -30%, rgba(5, 255, 133, 0.06), transparent 55%),
+    radial-gradient(1500px 900px at -20% 110%, rgba(5, 255, 133, 0.04), transparent 58%);
+  color: #fff;
+  font-family: var(--font-glory), ui-sans-serif, system-ui, sans-serif;
+}
+html.csd-brand .csd-root .csd-nav-link {
+  color: #d4d4d8;
+}
+html.csd-brand .csd-root .csd-nav-link:hover,
+html.csd-brand .csd-root .csd-nav-link[aria-current] {
+  color: #05ff85;
+}
