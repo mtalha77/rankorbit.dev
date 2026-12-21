@@ -450,7 +450,7 @@ export function ScopeFormProvider({
                                   onClick={() => toggleFeature(feature.id)}
                                   className={`flex cursor-pointer items-center gap-2.5 rounded-[12px] border px-3 py-2 text-left transition duration-200 ${
                                     on
-                                      ? "border-[#0C1013] bg-[#0C1013] text-white"
+                                      ? "border-[#0C1013] bg-[#E7FFF3] text-[#0C1013]"
                                       : "border-[#555555]/20 bg-white text-[#0C1013] hover:border-[#0C1013]"
                                   }`}
                                 >
@@ -469,7 +469,7 @@ export function ScopeFormProvider({
                                     <span className="block truncate text-[13px] font-semibold sm:text-[14px]">
                                       {feature.label}
                                     </span>
-                                    <span className={`hidden truncate text-[12px] sm:block ${on ? "text-white/65" : "text-[#555555]"}`}>
+                                    <span className="hidden truncate text-[12px] text-[#555555] sm:block">
                                       {feature.hint}
                                     </span>
                                   </span>

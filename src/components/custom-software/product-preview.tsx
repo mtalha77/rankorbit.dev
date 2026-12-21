@@ -255,7 +255,7 @@ export function ProductPreview({
   const extra = features.length - laptopFeatures.length;
 
   return (
-    <div className="relative w-full" style={{ containerType: "inline-size" }} aria-hidden>
+    <div data-light className="relative w-full" style={{ containerType: "inline-size" }} aria-hidden>
       {/* Laptop */}
       <div className="w-[76%]" style={{ fontSize: "1.5cqw" }}>
         <div className="rounded-t-[1.1em] border-[0.45em] border-[#22262A] bg-[#22262A] shadow-[0_2em_4em_-2em_rgba(0,0,0,0.9)]">

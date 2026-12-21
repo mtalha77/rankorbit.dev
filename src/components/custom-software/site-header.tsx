@@ -39,9 +39,11 @@ function scrollToSection(event: React.MouseEvent<HTMLAnchorElement>, href: strin
 }
 
 function Logo({ className }: { className?: string }) {
+  const pathname = usePathname();
+  const onDark = pathname.startsWith("/industries");
   return (
     <Image
-      src="/custom-software/logo-mark.png"
+      src={onDark ? "/custom-software/logo-mark-light.png" : "/custom-software/logo-mark.png"}
       alt="rankorbit.dev"
       width={3580}
       height={420}

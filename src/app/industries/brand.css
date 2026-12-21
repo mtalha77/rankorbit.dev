@@ -1,0 +1,101 @@
+/*
+  /industries only: the landing layout keeps its short menu but takes the main site's
+  dark palette and typeface. Scoped to html.csd-brand (set by the industries layout).
+  Anything inside [data-light] (the product preview screens) keeps its own colours.
+*/
+html.csd-brand {
+  color-scheme: dark;
+}
+html.csd-brand body {
+  background: #0a0a0a;
+  color: #fff;
+}
+html.csd-brand body,
+html.csd-brand h1,
+html.csd-brand h2,
+html.csd-brand h3,
+html.csd-brand h4,
+html.csd-brand h5,
+html.csd-brand h6,
+html.csd-brand .font-heading {
+  font-family: var(--font-glory), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+/* Surfaces */
+html.csd-brand .csd-root [class*="bg-white"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#F8F4F1]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#F7F8F2]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#F4F7FC]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#F3F6F8]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#E9EEF3]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#E6E8EA]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#E3E5E8]"]:not([data-light], [data-light] *) {
+  background-color: #141414;
+  background-image: none;
+}
+html.csd-brand .csd-root [class*="bg-[#F5F7F6]"]:not([data-light], [data-light] *) {
+  background-color: #0d0d0d;
+  background-image: none;
+}
+html.csd-brand .csd-root [class*="bg-[#E7FFF3]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#F4FBF7]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#F3FBF6]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="from-[#E7FFF3]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="from-[#C8FFE4]"]:not([data-light], [data-light] *) {
+  background-color: rgba(5, 255, 133, 0.1);
+  background-image: none;
+}
+
+/* Text */
+html.csd-brand .csd-root [class*="text-[#0C1013]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="text-[#3d3d3d]"]:not([data-light], [data-light] *) {
+  color: #fff;
+}
+html.csd-brand .csd-root [class*="text-[#555555]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="text-[#666666]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="text-[#858E96]"]:not([data-light], [data-light] *) {
+  color: #a1a1aa;
+}
+html.csd-brand .csd-root [class*="text-[#049B56]"]:not([data-light], [data-light] *) {
+  color: #05ff85;
+}
+
+/* Lines */
+html.csd-brand .csd-root [class*="border-[#0C1013]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="border-[#555555]"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="border-white"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="divide-[#555555]"]:not([data-light], [data-light] *) > * {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html.csd-brand .csd-root [class*="border-[#05C46C]"]:not([data-light], [data-light] *) {
+  border-color: rgba(5, 255, 133, 0.35);
+}
+html.csd-brand .csd-root [class*="ring-[#0C1013]"]:not([data-light], [data-light] *) {
+  --tw-ring-color: rgba(255, 255, 255, 0.12);
+}
+html.csd-brand .csd-root [aria-pressed="true"]:not([data-light] *) {
+  border-color: #05ff85;
+}
+
+/* Anything sitting on solid green keeps dark text */
+html.csd-brand .csd-root [class*="bg-[#05FF85]"]:not([class*=":bg-[#05FF85]"]),
+html.csd-brand .csd-root [class*="bg-[#05FF85]"]:not([class*=":bg-[#05FF85]"]) [class*="text-[#0C1013]"] {
+  color: #0c1013;
+}
+
+/* Dark filled buttons become the site's green primary button */
+html.csd-brand .csd-root :is(button, a)[class*="bg-[#0C1013]"][class*="text-white"]:not([data-light] *) {
+  background-color: #05ff85;
+  color: #0c1013;
+}
+html.csd-brand .csd-root :is(button, a)[class*="bg-[#0C1013]"][class*="text-white"]:not([data-light] *):hover {
+  background-color: #fff;
+}
+
+/* Form fields */
+html.csd-brand .csd-root :is(input, textarea, select) {
+  background-color: #0d0d0d;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
