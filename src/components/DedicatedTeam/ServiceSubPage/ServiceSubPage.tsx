@@ -18,19 +18,22 @@ import { SubWhatIs } from "@/components/DedicatedTeam/ServiceSubPage/sections/Su
 import { SubWhyService } from "@/components/DedicatedTeam/ServiceSubPage/sections/SubWhyService";
 import { SubWhyUs } from "@/components/DedicatedTeam/ServiceSubPage/sections/SubWhyUs";
 import { FinalCTA } from "@/components/FinalCTA/FinalCTA";
+import { OurWork } from "@/components/OurWork/OurWork";
 import { Footer } from "@/components/Footer/Footer";
 import { Testimonials } from "@/components/Testimonials/Testimonials";
 import { TrustedCompanies } from "@/components/TrustedCompanies/TrustedCompanies";
 
 type ServiceSubPageProps = {
   content: ServiceSubPageContent;
+  /** Route path; shows the "Our work" case study links for that service. */
+  workPath?: string;
 };
 
 /**
  * Shared Dedicated-style template for all service subpages.
  * Only `content` changes per route.
  */
-export function ServiceSubPage({ content }: ServiceSubPageProps) {
+export function ServiceSubPage({ content, workPath }: ServiceSubPageProps) {
   return (
     <ServiceContentProvider content={content}>
       <SubHero />
@@ -47,6 +50,7 @@ export function ServiceSubPage({ content }: ServiceSubPageProps) {
       <SubEngagement />
       <SubPricing />
       <SubCaseStudies />
+      {workPath ? <OurWork path={workPath} /> : null}
       <ScrollReveal>
         <Testimonials hideBadge pageAligned />
       </ScrollReveal>

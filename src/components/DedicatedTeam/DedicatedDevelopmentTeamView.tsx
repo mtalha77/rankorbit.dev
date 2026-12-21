@@ -17,6 +17,7 @@ import { DedicatedWhenToHire } from "@/components/DedicatedTeam/DedicatedWhenToH
 import { DedicatedWhyUs } from "@/components/DedicatedTeam/DedicatedWhyUs";
 import { ScrollReveal } from "@/components/DedicatedTeam/ScrollReveal";
 import { FinalCTA } from "@/components/FinalCTA/FinalCTA";
+import { OurWork } from "@/components/OurWork/OurWork";
 import { Footer } from "@/components/Footer/Footer";
 import { Testimonials } from "@/components/Testimonials/Testimonials";
 import { TrustedCompanies } from "@/components/TrustedCompanies/TrustedCompanies";
@@ -47,6 +48,7 @@ export function DedicatedDevelopmentTeamView() {
       </ScrollReveal>
       <DedicatedPricing />
       <DedicatedCaseStudies />
+      <OurWork path="/dedicated-development-team" />
       <ScrollReveal>
         <Testimonials hideBadge pageAligned />
       </ScrollReveal>

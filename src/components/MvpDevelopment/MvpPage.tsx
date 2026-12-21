@@ -1,5 +1,6 @@
 import { ScrollReveal } from "@/components/DedicatedTeam/ScrollReveal";
 import { FinalCTA } from "@/components/FinalCTA/FinalCTA";
+import { OurWork } from "@/components/OurWork/OurWork";
 import { Footer } from "@/components/Footer/Footer";
 import { Testimonials } from "@/components/Testimonials/Testimonials";
 import { TrustedCompanies } from "@/components/TrustedCompanies/TrustedCompanies";
@@ -41,6 +42,7 @@ export function MvpPage() {
       <MvpComparison />
       <MvpPricing />
       <MvpCaseStudies />
+      <OurWork path="/mvp-development" />
       <ScrollReveal>
         <Testimonials hideBadge pageAligned />
       </ScrollReveal>

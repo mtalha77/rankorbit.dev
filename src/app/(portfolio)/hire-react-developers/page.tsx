@@ -33,7 +33,7 @@ export default function HireReactDevelopersPage() {
   return (
     <>
       <JsonLd data={schemas} />
-      <ServiceSubPage content={content} />
+      <ServiceSubPage content={content} workPath="/hire-react-developers" />
     </>
   );
 }

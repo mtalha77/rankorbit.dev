@@ -33,7 +33,7 @@ export default function ReactDevelopmentPage() {
   return (
     <>
       <JsonLd data={schemas} />
-      <ServiceSubPage content={content} />
+      <ServiceSubPage content={content} workPath="/react-development" />
     </>
   );
 }
