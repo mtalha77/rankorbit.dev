@@ -429,19 +429,19 @@ export const reactDevelopmentContent: ServiceSubPageContent = {
     description: "Reading to help you plan your React project.",
     items: [
       blogLink(
-        "Structuring a React codebase for ten developers",
-        "/dedicated-development-team",
-        "Guide",
+        "Case study: Teledental, a virtual dental clinic in React",
+        "/projects/teledental",
+        "Case study",
       ),
       blogLink(
-        "When to add server rendering to a React application",
-        "/next-js-development",
-        "Guide",
+        "Case study: Maverick Motors online dealership",
+        "/projects/maverickmotors",
+        "Case study",
       ),
       blogLink(
-        "Reusing React skills for mobile with React Native",
-        "/react-native-development",
-        "Process",
+        "Scope your React project",
+        "/scope",
+        "Planning",
       ),
     ],
   },

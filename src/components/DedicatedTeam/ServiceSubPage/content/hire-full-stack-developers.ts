@@ -413,19 +413,19 @@ export const hireFullStackDevelopersContent: ServiceSubPageContent = {
     description: "Short guides to help you plan your engineering capacity.",
     items: [
       blogLink(
-        "Full stack versus specialist teams for startups: a decision framework",
-        "/dedicated-development-team",
+        "Case study: a full-platform team for Brello Health",
+        "/projects/brello-health",
+        "Case study",
+      ),
+      blogLink(
+        "HIPAA for telehealth app founders",
+        "/blog/hipaa-for-telehealth-app-founders",
         "Guide",
       ),
       blogLink(
-        "What to ask when you hire a full stack developer",
-        "/node-js-development",
-        "Hiring",
-      ),
-      blogLink(
-        "Planning your first sprint with a new remote engineer",
-        "/contact",
-        "Process",
+        "Project, MVP or dedicated team: compare engagement models",
+        "/models",
+        "Planning",
       ),
     ],
   },

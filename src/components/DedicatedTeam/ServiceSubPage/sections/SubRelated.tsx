@@ -199,7 +199,7 @@ export function SubRelated() {
                           isColorful ? "text-[#0C1013]" : "text-[#049B56]"
                         }`}
                       >
-                        Read article
+                        Read more
                         <span aria-hidden>→</span>
                       </span>
                     </Link>

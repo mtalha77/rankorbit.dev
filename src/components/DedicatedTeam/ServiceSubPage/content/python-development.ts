@@ -436,14 +436,19 @@ export const pythonDevelopmentContent: ServiceSubPageContent = {
     description: "Guides to help you plan Python-based systems.",
     items: [
       blogLink(
-        "Taking a machine learning prototype into production",
-        "/dedicated-development-team",
-        "Guide",
+        "Our projects and case studies",
+        "/projects",
+        "Portfolio",
       ),
       blogLink(
-        "How to hire Python engineers who write production code",
-        "/hire-full-stack-developers",
-        "Hiring",
+        "Project, MVP or dedicated team: compare engagement models",
+        "/models",
+        "Planning",
+      ),
+      blogLink(
+        "Scope your Python project",
+        "/scope",
+        "Planning",
       ),
     ],
   },
