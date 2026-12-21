@@ -138,6 +138,16 @@ export const SEO_ROUTES: readonly SeoRoute[] = [
     primaryKeyword: "react native app development services",
   },
   {
+    path: "/industries/healthcare-software-development",
+    segment: "service",
+    index: true,
+    inSitemap: true,
+    priority: 0.8,
+    changeFrequency: "monthly",
+    primaryKeyword: "healthcare software development company",
+    summary: "Healthcare software development: telehealth platforms, patient portals and clinic software built for HIPAA requirements.",
+  },
+  {
     path: "/python-development",
     segment: "stack",
     index: true,
@@ -210,7 +220,7 @@ export const SEO_ROUTES: readonly SeoRoute[] = [
     inSitemap: true,
     priority: 0.8,
     changeFrequency: "monthly",
-    primaryKeyword: "healthcare software development company",
+    primaryKeyword: "industry software development",
     summary: "Industry hub: custom software for healthcare and telehealth, marketplaces, hospitality, real estate and coaching.",
   },
   {

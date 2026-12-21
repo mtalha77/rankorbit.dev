@@ -57,6 +57,13 @@ export const ALL_SERVICE_LINKS: readonly (ServiceRelatedLink & {
       "Python backends, data pipelines, and AI-ready services at scale.",
   },
   {
+    slug: "healthcare-software-development",
+    label: "Healthcare Software Development",
+    href: "/industries/healthcare-software-development",
+    description:
+      "Telehealth, patient portals, and clinic software built for HIPAA requirements.",
+  },
+  {
     slug: "dedicated-development-team",
     label: "Dedicated Development Team",
     href: "/dedicated-development-team",
