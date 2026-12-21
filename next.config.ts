@@ -29,6 +29,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Scramble was removed from the portfolio (Dec 2026); keep the old URLs working.
+      { source: "/projects/scramble", destination: "/projects", permanent: true },
+      { source: "/custom-software-development/work/scramble", destination: "/projects", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

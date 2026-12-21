@@ -94,7 +94,7 @@ export const PROJECTS = [
     title: "Caro Health",
     metaTitle: "Caro Health Membership Platform | Rank Orbit Dev",
     metaDescription:
-      "How Rank Orbit Dev built Caro Health’s membership platform in about three months: $0 virtual visits, referrals, payments and analytics in one product.",
+      "How Rank Orbit Dev built Caro Health’s membership platform in about three months: virtual visits, referrals, payments and analytics in one product.",
     subtitle: "Healthcare membership platform",
     description:
       "One web platform for a nationwide healthcare membership: instant sign-up, care access by plan, virtual visits, referrals and an analytics dashboard.",
@@ -160,12 +160,12 @@ export const PROJECTS = [
     slug: "quatta",
     categories: ["mobile-apps", "fintech", "ai-products"] as ProjectCategory[],
     title: "Quatta",
-    metaTitle: "Quatta 4.9-Star Fintech App in Flutter | Rank Orbit Dev",
+    metaTitle: "Quatta 4.9-Star Fintech App for iOS and Android | Rank Orbit Dev",
     metaDescription:
-      "How Rank Orbit Dev built Quatta in Flutter: a Money Health Score, daily missions and an AI assistant, rated 4.9 out of 5 from 124 App Store ratings.",
+      "How Rank Orbit Dev built Quatta in Flutter for iOS and Android: a Money Health Score, daily missions and an AI assistant, rated 4.9 from 124 App Store ratings.",
     subtitle: "Fintech mobile app",
     description:
-      "A Flutter app that scores financial health and assigns daily missions, with an AI assistant, subscriptions and a coaching dashboard. Rated 4.9 on the App Store.",
+      "A Flutter app for iOS and Android that scores financial health and assigns daily missions, with an AI assistant, subscriptions and a coaching dashboard. Rated 4.9 on the App Store.",
     year: "2026",
     role: "Mobile + Web Development",
     client: "Quatta",
@@ -270,17 +270,17 @@ export const PROJECTS = [
   {
     mediaFolder: "6",
     slug: "islerocap",
-    categories: ["fintech", "websites"] as ProjectCategory[],
-    title: "IsleroCap",
-    metaTitle: "Professional Financial Technology Platform Case Study",
+    categories: ["fintech", "saas"] as ProjectCategory[],
+    title: "Islero Capital",
+    metaTitle: "Islero Capital Forex Trading Platform | Rank Orbit Dev",
     metaDescription:
-      "Explore a financial technology project focused on usability, performance, security, and scalable digital experiences. Contact Us Today",
-    subtitle: "Finance & brand systems",
+      "How Rank Orbit Dev built the Islero Capital forex trading platform, with live pricing feeds and a CRM for the team behind it.",
+    subtitle: "Forex trading platform",
     description:
-      "Visual identity and digital execution for IsleroCap—precision, trust, and a refined system across web and collateral.",
+      "A forex trading platform for Islero Capital, with live pricing feeds and a CRM for managing clients.",
     year: "2026",
     role: "Design + Development",
-    client: "IsleroCap",
+    client: "Islero Capital",
     agency: "RankOrbit",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209324/islero_jekn97.png",
@@ -341,25 +341,6 @@ export const PROJECTS = [
     agency: "RankOrbit",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209431/frank_ofsp3b.png",
-    ),
-  },
-  {
-    mediaFolder: "11",
-    slug: "scramble",
-    categories: ["websites"] as ProjectCategory[],
-    title: "Scramble",
-    metaTitle: "Top-Rated Interactive Digital Platform Project Review",
-    metaDescription:
-      "See how an interactive digital platform improves engagement, user experiences, and overall business performance. Contact Us Today",
-    subtitle: "Product experience & engagement",
-    description:
-      "UX and interface design for Scramble—playful structure, clear hierarchy, and flows that keep users moving without friction.",
-    year: "2026",
-    role: "Design + Development",
-    client: "Scramble",
-    agency: "RankOrbit",
-    heroSrc: heroImg(
-      "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209443/scramble_rjttez.png",
     ),
   },
 ] as const;
