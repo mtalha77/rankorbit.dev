@@ -60,9 +60,9 @@ export function CaseStudyStory({
   title: string;
   fallbackImage: string;
 }) {
-  const clientLink = study.glance.find((g) => g.href && !g.href.includes("clutch"))?.href;
+  const phones = study.phones ?? [];
   const showcase =
-    study.showcase.length > 0
+    study.showcase.length > 0 || phones.length > 0
       ? study.showcase
       : [{ src: fallbackImage, label: title, alt: `${title} product screens` }];
 
@@ -97,50 +97,9 @@ export function CaseStudyStory({
 
         {/* Product */}
         <div className="mt-12">
-          <CaseStudyShowcase images={showcase} url={clientLink} />
+          <CaseStudyShowcase desktop={showcase} phones={phones} />
         </div>
 
-        {study.details && study.details.length > 0 ? (
-          study.detailStyle === "phone" ? (
-            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {study.details.map((d) => (
-                <figure key={d.src} className="group text-center">
-                  <div className="mx-auto overflow-hidden rounded-[1.6rem] border-[6px] border-[#0C1013] bg-[#0C1013] shadow-[0_24px_50px_-30px_rgba(12,16,19,0.7)] transition duration-300 group-hover:-translate-y-1 dark:border-zinc-800">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={d.src} alt={d.alt} className="block h-auto w-full" loading="lazy" decoding="async" />
-                  </div>
-                  <figcaption className="mt-3 font-sans text-sm font-medium text-[#0C1013] dark:text-white">{d.label}</figcaption>
-                </figure>
-              ))}
-            </div>
-          ) : (
-            <div className={`mt-6 grid gap-4 ${study.details.length > 1 ? "sm:grid-cols-2" : ""}`}>
-              {study.details.map((d) => (
-                <figure
-                  key={d.src}
-                  className="group overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-white/10 dark:bg-white/[0.03]"
-                >
-                  <div className="flex max-h-[420px] items-center justify-center overflow-hidden bg-zinc-100 p-4 dark:bg-black/30 sm:p-6">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={d.src}
-                      alt={d.alt}
-                      className="block max-h-[380px] w-auto max-w-full rounded-xl shadow-[0_20px_40px_-28px_rgba(12,16,19,0.6)] transition duration-500 group-hover:scale-[1.03]"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <figcaption className="px-5 py-4">
-                    <p className="font-sans text-sm font-semibold text-[#0C1013] dark:text-white">{d.label}</p>
-                    {d.caption ? (
-                      <p className="mt-1 font-sans text-sm leading-[1.55] text-[#555555] dark:text-zinc-400">{d.caption}</p>
-                    ) : null}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          )
-        ) : null}
 
         {/* At a glance */}
         <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-white/10 dark:bg-white/10 sm:grid-cols-2 lg:grid-cols-4">

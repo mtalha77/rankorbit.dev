@@ -20,12 +20,10 @@ export type CaseStudy = {
   lead: string;
   /** Headline results, shown as large figures. Real numbers only. */
   stats: { value: string; label: string }[];
-  /** Full-page views in a browser frame; the reader switches between them. */
+  /** Desktop views shown in a laptop frame; the reader switches between them. Empty with phones set shows phones only. */
   showcase: CaseStudyImage[];
-  /** Cropped close-ups of the screens that matter, shown as cards. */
-  details?: CaseStudyImage[];
-  /** "phone" shows details as phone screens instead of cards. */
-  detailStyle?: "card" | "phone";
+  /** Mobile views shown in phone frames; the first one overlaps the laptop. */
+  phones?: CaseStudyImage[];
   glance: { label: string; value: string; href?: string }[];
   sections: CaseStudySection[];
   quote?: { text: string; name: string; role: string; href?: string };
@@ -40,11 +38,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "<3 min", label: "Response time on live issues" },
     ],
     showcase: [
-      { src: "/projects/case-studies/brello-product-page.webp", label: "Product page", alt: "Brello Health tirzepatide product page with the buy-box layout" },
+      { src: "/projects/case-studies/brello-desktop.webp", label: "Product page", alt: "Brello Health product page with plan selection and checkout" },
     ],
-    details: [
-      { src: "/projects/case-studies/brello-buy-box.webp", label: "Buy box", alt: "Brello plan selection buy box with price, plan and California option", caption: "Buy-box-first checkout: plan, price and state options in one card." },
-      { src: "/projects/case-studies/brello-gallery.webp", label: "Product gallery", alt: "Brello product gallery with five slides", caption: "CMS-managed product gallery, editable by Brello's team without a deploy." },
+    phones: [
+      { src: "/projects/case-studies/brello-mobile.webp", label: "Mobile product page", alt: "Brello Health product page on a phone with the sticky start button" },
     ],
     lead:
       "Brello Health sells GLP-1 weight-loss and wellness programs online, with new orders and renewals every day. Our dedicated full-stack team works side by side with Brello's CEO, CTO and in-house tech teams on the whole platform: the backend and frontend, the Stripe revenue side, the marketing pages, and a move from WordPress to Payload CMS and a new Nexus checkout on AWS, all while the business keeps selling.",
@@ -102,8 +99,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "Staging", label: "First, before production" },
     ],
     showcase: [
-      { src: "/projects/case-studies/snatched-home.webp", label: "Homepage", alt: "Snatched telehealth homepage" },
-      { src: "/projects/case-studies/snatched-compare.webp", label: "Why Snatched", alt: "Snatched comparison of telehealth benefits against traditional clinics" },
+      { src: "/projects/case-studies/snatched-desktop.webp", label: "Homepage", alt: "Snatched telehealth homepage" },
+    ],
+    phones: [
+      { src: "/projects/case-studies/snatched-mobile.webp", label: "Mobile homepage", alt: "Snatched homepage on a phone" },
+      { src: "/projects/case-studies/snatched-protocols-mobile.webp", label: "Protocols", alt: "Snatched treatment list on a phone with prices" },
     ],
     lead:
       "Snatched is a LegitScript-certified telehealth brand selling clinician-prescribed weight-loss and peptide treatments across the US. We are the full-stack engineering team behind its platform: the admin system its staff run the business from, the design, and a release process where every change passes a HIPAA check before it reaches patients.",
@@ -154,7 +154,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "10", label: "Approved milestones" },
       { value: "24/7", label: "Virtual dental care" },
     ],
-    showcase: [],
+    showcase: [
+      { src: "/projects/case-studies/teledental-desktop.webp", label: "Homepage", alt: "Teledental homepage for live video dentist consultations" },
+    ],
+    phones: [
+      { src: "/projects/case-studies/teledental-mobile.webp", label: "Mobile homepage", alt: "Teledental homepage on a phone" },
+    ],
     lead:
       "Teledental connects patients with certified teledentists for virtual consults and emergency dental care, from home, 24/7. We took its live React site and built the product behind it, milestone by milestone: onboarding, dashboards, video visits, payments and an on-demand model that matches a patient with an available dentist.",
     glance: [
@@ -208,11 +213,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "$0", label: "Per virtual visit for members" },
     ],
     showcase: [
-      { src: "/projects/case-studies/caro-home.webp", label: "Homepage", alt: "Caro Health homepage offering $0 doctor visits" },
-    ],
-    details: [
-      { src: "/projects/case-studies/caro-hero-copy.webp", label: "Offer", alt: "Caro Health headline, plan button and membership figures", caption: "One clear offer: $0 visits, 24/7, from $29 a month." },
-      { src: "/projects/case-studies/caro-doctor-card.webp", label: "Visit status", alt: "Caro Health card showing a doctor available now for a video visit", caption: "Live availability makes the next step obvious for members." },
+      { src: "/projects/case-studies/caro-desktop.webp", label: "Homepage", alt: "Caro Health homepage offering $0 doctor visits" },
     ],
     lead:
       "Caro Health offers $0 virtual visits with physicians, 24/7, in all 50 states, for one flat monthly fee. We built the web platform that ties membership, visits, referrals, payments and analytics into one product, in about three months.",
@@ -316,7 +317,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "Live", label: "With paying subscribers" },
     ],
     showcase: [
-      { src: "/projects/case-studies/altr-home.webp", label: "Homepage", alt: "ALTR HOUSE homepage with a projected sewing pattern" },
+      { src: "/projects/case-studies/altr-desktop.webp", label: "Homepage", alt: "ALTR HOUSE homepage with a projected sewing pattern" },
+    ],
+    phones: [
+      { src: "/projects/case-studies/altr-mobile.webp", label: "Mobile homepage", alt: "ALTR HOUSE homepage on a phone" },
+      { src: "/projects/case-studies/altr-generator-mobile.webp", label: "Pattern generator", alt: "ALTR HOUSE live pattern generator on a phone" },
     ],
     lead:
       "ALTR HOUSE turns a sewist's own body measurements into a custom sewing pattern, online. We built the entire platform: the pattern generation engine, user accounts, the Design Studio and checkout. It launched to paying subscribers and earned a verified 5.0 review on Clutch.",
@@ -368,10 +373,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "2", label: "App stores, live" },
     ],
     showcase: [
-      { src: "/projects/case-studies/task-home.webp", label: "Product site", alt: "TASK marketplace website with app previews" },
+      { src: "/projects/case-studies/task-desktop.webp", label: "Product site", alt: "TASK marketplace website" },
     ],
-    details: [
-      { src: "/projects/case-studies/task-phones.webp", label: "App screens", alt: "Three TASK app screens for brands and taskers", caption: "One app for both sides of the marketplace, on iOS and Android." },
+    phones: [
+      { src: "/projects/case-studies/task-mobile.webp", label: "Mobile site", alt: "TASK website on a phone with the app preview" },
     ],
     lead:
       "TASK is a mobile marketplace on iOS and Android where brands post paid tasks and independent taskers complete them. We built the backend, the admin dashboard and the mobile app, with AI that turns keyword data into a campaign plan and a two-way sync with partner platform RankBell, all backed by 758 automated tests.",
@@ -427,10 +432,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "9", label: "Releases in 2026" },
     ],
     showcase: [
-      { src: "/projects/case-studies/quatta-app-store.webp", label: "App Store", alt: "Quatta on the App Store with a 4.9 rating" },
     ],
-    detailStyle: "phone",
-    details: [
+    phones: [
       { src: "/projects/case-studies/quatta-screen-1.webp", label: "Money Health Score", alt: "Quatta Money Health Score screen" },
       { src: "/projects/case-studies/quatta-screen-2.webp", label: "Missions", alt: "Quatta missions screen with XP progress" },
       { src: "/projects/case-studies/quatta-screen-3.webp", label: "Leak scan", alt: "Quatta leak scan screen" },
@@ -486,7 +489,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "4", label: "Key pages redesigned" },
       { value: "3", label: "Screen sizes polished" },
     ],
-    showcase: [],
+    showcase: [
+      { src: "/projects/case-studies/maverick-desktop.webp", label: "Homepage", alt: "Maverick Motors homepage with vehicle search" },
+    ],
+    phones: [
+      { src: "/projects/case-studies/maverick-mobile.webp", label: "Mobile homepage", alt: "Maverick Motors homepage on a phone" },
+    ],
     lead:
       "Maverick Motors sells cars fully online from the Dallas-Fort Worth area, so its website is its showroom. We audited and polished every screen of its React and Tailwind site, and the client came back with a second contract to rebuild four key pages from a new design.",
     glance: [
