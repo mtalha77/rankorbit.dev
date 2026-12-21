@@ -38,6 +38,7 @@ export function Magnetic({
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={reset}
+      data-magnetic
       style={{ x, y }}
       className={`inline-flex ${className}`}
     >

@@ -48,7 +48,7 @@ export function VelocityTilt({
   };
 
   return (
-    <div className={className} style={{ perspective: "900px" }} onPointerMove={onMove} onPointerLeave={reset}>
+    <div data-no-tilt className={className} style={{ perspective: "900px" }} onPointerMove={onMove} onPointerLeave={reset}>
       <motion.div className="h-full" style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}>
         {children}
       </motion.div>

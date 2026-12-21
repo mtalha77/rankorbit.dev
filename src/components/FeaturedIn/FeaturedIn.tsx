@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -185,13 +186,21 @@ export function FeaturedIn() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setFilter(item.id)}
-                className={`inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border px-3.5 py-2 text-center font-sans text-[12px] font-medium tracking-[-0.01em] transition-colors duration-300 sm:min-h-11 sm:px-5 sm:text-[13px] md:text-sm ${
+                className={`relative inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border px-3.5 py-2 text-center font-sans text-[12px] font-medium tracking-[-0.01em] transition-colors duration-300 sm:min-h-11 sm:px-5 sm:text-[13px] md:text-sm ${
                   selected
-                    ? "border-[#0C1013] bg-[#0C1013] text-white dark:border-white dark:bg-white dark:text-[#0C1013]"
+                    ? "border-transparent text-white dark:text-[#0C1013]"
                     : "border-[#0C1013]/15 bg-transparent text-[#757472] hover:border-[#0C1013]/40 hover:text-[#0C1013] dark:border-white/20 dark:text-zinc-400 dark:hover:border-white/40 dark:hover:text-white"
                 }`}
               >
-                {item.label}
+                {selected ? (
+                  <motion.span
+                    layoutId="featured-in-filter-pill"
+                    aria-hidden
+                    className="absolute inset-0 rounded-full bg-[#0C1013] dark:bg-white"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                ) : null}
+                <span className="relative">{item.label}</span>
               </button>
             );
           })}
