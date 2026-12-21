@@ -5,6 +5,7 @@ import { FitFrame } from "@/components/custom-software/fit-frame";
 import { SiteHeader } from "@/components/custom-software/site-header";
 import { BuildCta } from "@/components/custom-software/build-cta";
 import { CaseStudies } from "@/components/custom-software/case-studies";
+import { OurWork } from "@/components/OurWork/OurWork";
 import { HowItWorks } from "@/components/custom-software/how-it-works";
 import { ServiceCards } from "@/components/custom-software/service-cards";
 import { IndustriesSection } from "@/components/custom-software/industries-section";
@@ -215,6 +216,8 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
       <BuildCta />
 
       <CaseStudies className="bg-white" />
+
+      <OurWork path={variant === "industries" ? "/industries" : "/custom-software-development"} />
 
       <WhyRankOrbit className="bg-[#E9EEF3]" />
 

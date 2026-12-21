@@ -33,7 +33,7 @@ export default function HireFullStackDevelopersPage() {
   return (
     <>
       <JsonLd data={schemas} />
-      <ServiceSubPage content={content} />
+      <ServiceSubPage content={content} workPath="/hire-full-stack-developers" />
     </>
   );
 }

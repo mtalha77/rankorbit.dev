@@ -272,7 +272,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { src: "/projects/case-studies/araya-cover.webp", label: "Araya", alt: "Araya multi-tenant healthcare operations platform" },
     ],
     lead:
-      "Araya runs healthcare operations across organizations and locations: insurance verification, checkout and follow-up texts to patients after discharge. We built it as a fully working MVP on a cloud-ready microservices stack, and more than a year later the same team keeps extending it.",
+      "Araya runs healthcare operations across organizations and locations: insurance verification, checkout and follow-up texts to patients after discharge. We built it from scratch as a fully working MVP on a cloud-ready microservices stack, and more than a year later the same team keeps extending it.",
     glance: [
       { label: "Client", value: "SapientLogic (Araya platform)" },
       { label: "Users", value: "Location staff, admins, patients" },
@@ -503,28 +503,29 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { src: "/projects/case-studies/maverick-mscroll.webp", label: "Mobile homepage", alt: "Maverick Motors homepage on a phone", scroll: true },
     ],
     lead:
-      "Maverick Motors sells cars fully online from the Dallas-Fort Worth area, so its website is its showroom. We audited and polished every screen of its React and Tailwind site, and the client came back with a second contract to rebuild four key pages from a new design.",
+      "Maverick Motors sells cars fully online from the Dallas-Fort Worth area, so its website is its showroom. We polished every page, from the front end to the backend, working in step with the client's other teams, and the client came back with a second contract to rebuild four key pages from a new design.",
     glance: [
       { label: "Client", value: "Maverick Motors, Lewisville, Texas", href: "https://maverickmotors.us" },
       { label: "Users", value: "Car buyers, sellers and trade-ins" },
-      { label: "Our role", value: "Frontend UI polish, then a four-page redesign" },
+      { label: "Our role", value: "Full-stack polish of every page, then a four-page redesign" },
       { label: "Stack", value: "React, Tailwind CSS, Figma" },
     ],
     sections: [
       {
         heading: "The challenge",
         paragraphs: [
-          "The site already offered inventory search, a payment estimator, financing, a 30-second instant cash offer, trade-ins and an AI assistant. The client wanted it to go \u201cfrom functional to flawless\u201d, because for a dealership with no walk-in showroom, every misaligned screen costs trust.",
+          "The site already offered inventory search, a payment estimator, financing, a 30-second instant cash offer, trade-ins and an AI assistant. The client wanted it to go \u201cfrom functional to flawless\u201d, because for a dealership with no walk-in showroom, every screen has to earn the buyer's trust.",
         ],
       },
       {
         heading: "What we did",
         steps: [
-          { title: "A full UI audit", text: "against one layout grid and spacing scale." },
+          { title: "A full review of every page", text: "against one layout grid and spacing scale." },
           { title: "Pixel-level polish", text: "across mobile, tablet and desktop." },
           { title: "Every interaction state made clear:", text: "hover, focus, disabled and micro-animations." },
           { title: "Accessibility basics:", text: "visible focus states and a sensible keyboard order." },
           { title: "Reusable Tailwind components,", text: "so new pages stay consistent." },
+          { title: "Front end and backend in step:", text: "changes planned and shipped together with the client's other teams." },
           { title: "A four-page revamp", text: "built from the client's new Figma design." },
         ],
       },

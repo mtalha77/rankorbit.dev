@@ -33,7 +33,7 @@ export default function NextJsDevelopmentPage() {
   return (
     <>
       <JsonLd data={schemas} />
-      <ServiceSubPage content={content} />
+      <ServiceSubPage content={content} workPath="/next-js-development" />
     </>
   );
 }

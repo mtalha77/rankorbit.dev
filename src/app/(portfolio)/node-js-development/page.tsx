@@ -33,7 +33,7 @@ export default function NodeJsDevelopmentPage() {
   return (
     <>
       <JsonLd data={schemas} />
-      <ServiceSubPage content={content} />
+      <ServiceSubPage content={content} workPath="/node-js-development" />
     </>
   );
 }

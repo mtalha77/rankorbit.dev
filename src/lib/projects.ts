@@ -21,14 +21,14 @@ export function projectPdf(project: { mediaFolder: string }): string | null {
 
 /** Project categories, used to group case studies and link them from related pages. */
 export const PROJECT_CATEGORIES = {
-  healthcare: { label: "Healthcare & telehealth", pages: ["/industries", "/custom-software-development"] },
-  saas: { label: "SaaS platforms", pages: ["/custom-software-development", "/mvp-development"] },
-  marketplaces: { label: "Marketplaces", pages: ["/custom-software-development", "/mvp-development"] },
-  ecommerce: { label: "E-commerce & checkout", pages: ["/next-js-development", "/custom-software-development"] },
-  "mobile-apps": { label: "Mobile apps", pages: ["/react-native-development", "/mvp-development"] },
-  fintech: { label: "Fintech", pages: ["/industries", "/custom-software-development"] },
-  "ai-products": { label: "AI products", pages: ["/custom-software-development", "/mvp-development"] },
-  websites: { label: "Websites & redesigns", pages: ["/react-development", "/next-js-development"] },
+  healthcare: { label: "Healthcare & telehealth" },
+  saas: { label: "SaaS platforms" },
+  marketplaces: { label: "Marketplaces" },
+  ecommerce: { label: "E-commerce & checkout" },
+  "mobile-apps": { label: "Mobile apps" },
+  fintech: { label: "Fintech" },
+  "ai-products": { label: "AI products" },
+  websites: { label: "Websites & redesigns" },
 } as const;
 
 export type ProjectCategory = keyof typeof PROJECT_CATEGORIES;
@@ -179,12 +179,12 @@ export const PROJECTS = [
     title: "Maverick Motors",
     metaTitle: "Maverick Motors Online Dealership UI | Rank Orbit Dev",
     metaDescription:
-      "How Rank Orbit Dev polished every screen of Maverick Motors’ online dealership in React and Tailwind, then rebuilt four key pages.",
+      "How Rank Orbit Dev polished every page of Maverick Motors’ online dealership, front end to backend, then rebuilt four key pages.",
     subtitle: "Online dealership UI & redesign",
     description:
-      "Frontend UI polish across mobile, tablet and desktop for an online-only car dealership in Texas, followed by a four-page redesign from new Figma files.",
+      "Full-stack polish across every page for an online-only car dealership in Texas, working alongside its other teams, followed by a four-page redesign from new Figma files.",
     year: "2025",
-    role: "Frontend UI + Redesign",
+    role: "Full-Stack Polish + Redesign",
     client: "Maverick Motors",
     agency: "RankOrbit",
     heroSrc: heroImg(
@@ -399,3 +399,19 @@ export function getRelatedProjects(slug: string, limit = 3) {
     .slice(0, limit)
     .map((x) => x.p);
 }
+
+/**
+ * Case studies linked from each service page in its "Our work" section.
+ * Technology pages list only projects built with that technology.
+ */
+export const SERVICE_PAGE_WORK: Record<string, string[]> = {
+  "/custom-software-development": ["brello-health", "teledental", "araya", "caro-health", "alter-house", "task"],
+  "/industries": ["brello-health", "snatched", "teledental", "caro-health", "araya", "quatta"],
+  "/mvp-development": ["araya", "task", "quatta", "alter-house"],
+  "/dedicated-development-team": ["brello-health", "snatched", "araya"],
+  "/hire-full-stack-developers": ["brello-health", "snatched", "araya"],
+  "/react-development": ["teledental", "maverickmotors"],
+  "/hire-react-developers": ["teledental", "maverickmotors"],
+  "/next-js-development": ["araya"],
+  "/node-js-development": ["araya"],
+};
