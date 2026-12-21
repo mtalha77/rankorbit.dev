@@ -217,13 +217,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     stats: [
       { value: "~3 mo", label: "Kickoff to completion" },
       { value: "50", label: "States served" },
-      { value: "$0", label: "Per virtual visit for members" },
     ],
     showcase: [
-      { src: "/projects/case-studies/caro-desktop.webp", label: "Homepage", alt: "Caro Health homepage offering $0 doctor visits" },
+      { src: "/projects/case-studies/caro-desktop.webp", label: "Homepage", alt: "Caro Health homepage" },
     ],
     lead:
-      "Caro Health offers $0 virtual visits with physicians, 24/7, in all 50 states, for one flat monthly fee. We built the web platform that ties membership, visits, referrals, payments and analytics into one product, in about three months.",
+      "Caro Health offers virtual visits with physicians, 24/7, in all 50 states, for one flat monthly fee. We built the web platform that ties membership, visits, referrals, payments and analytics into one product, in about three months.",
     glance: [
       { label: "Client", value: "Caro Health, US healthcare membership", href: "https://mycarohealth.com" },
       { label: "Users", value: "Members, care providers, admins" },
@@ -447,10 +446,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { src: "/projects/case-studies/quatta-screen-4.webp", label: "Onboarding", alt: "Quatta agent onboarding screen" },
     ],
     lead:
-      "Quatta scores your financial health, then hands you small daily missions to close the gaps. We built it in Flutter from the founder's Figma design, with an AI assistant and a coaching dashboard, and we have kept shipping updates since launch. It holds a 4.9 out of 5 rating from 124 App Store ratings.",
+      "Quatta scores your financial health, then hands you small daily missions to close the gaps. We built it in Flutter for iOS and Android from the founder's Figma design, with an AI assistant and a coaching dashboard, and we have kept shipping updates since launch. It holds a 4.9 out of 5 rating from 124 App Store ratings.",
     glance: [
       { label: "Client", value: "Quatta, founder Anna Palomino", href: "https://apps.apple.com/app/id6755897717" },
-      { label: "Platforms", value: "iPhone app, web admin dashboard" },
+      { label: "Platforms", value: "iOS and Android apps, web admin dashboard" },
       { label: "App Store rating", value: "4.9 out of 5 from 124 ratings" },
       { label: "Releases", value: "9 App Store versions in 2026" },
     ],
