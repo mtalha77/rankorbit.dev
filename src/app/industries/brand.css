@@ -213,3 +213,13 @@ html.csd-brand.dark .csd-root [role="dialog"] [class*="rounded-full"][class*="bo
 html.csd-brand.dark .csd-root [class*="border-[#05C46C]"]:not([data-light] *) {
   border-color: rgba(5, 255, 133, 0.6);
 }
+
+/* ---- Rescue page additions ---- */
+html.csd-brand.dark .csd-root [class*="bg-[#EEF6FF]"]:not([data-light], [data-light] *) {
+  background-color: #141414;
+  background-image: none;
+}
+/* Step icons coloured inline for a white card */
+html.csd-brand.dark .csd-root #how-it-works [style*="color"] svg {
+  filter: brightness(1.5) saturate(1.1);
+}
