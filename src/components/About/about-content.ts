@@ -36,8 +36,8 @@ export const ABOUT_CARDS: readonly AboutCard[] = [
   {
     id: "satisfaction",
     variant: "accent",
-    label: "Client Satisfaction",
-    value: "98%",
+    label: "Star Rating on Clutch",
+    value: "5.0",
     description:
       "Custom solutions that tackle real industry problems and support growth.",
   },
