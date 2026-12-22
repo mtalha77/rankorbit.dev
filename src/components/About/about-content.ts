@@ -42,15 +42,8 @@ export const ABOUT_CARDS: readonly AboutCard[] = [
       "Custom solutions that tackle real industry problems and support growth.",
   },
   {
-    id: "expertise",
-    variant: "surface",
-    value: "15+",
-    description:
-      "Hands-on expertise behind every product, helping businesses grow and succeed.",
-  },
-  {
     id: "industries",
-    variant: "accent",
+    variant: "surface",
     label: "Industries Served",
     value: "08+",
     description:
