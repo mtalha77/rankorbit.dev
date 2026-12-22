@@ -10,7 +10,7 @@ const defaultTabs = [
     items: [
       {
         q: "What does it cost to build custom software with Rank Orbit Dev?",
-        a: "Projects typically start at $5,000. Discovery is a fixed price, so you know what the plan, prototype, and scope cost before you commit to the build. The build then runs month to month with a senior squad. We share exact numbers on the first call, once we understand what you are building.",
+        a: "Discovery is a fixed price, so you know what the plan, prototype, and scope cost before you commit to the build. The build then runs month to month with a senior squad. We share exact numbers on the first call, once we understand what you are building.",
       },
       {
         q: "Do I need to commit long-term?",
@@ -161,8 +161,25 @@ const rescueTabs = [
   },
 ];
 
-export function Faqs({ variant = "default" }: { variant?: "default" | "rescue" } = {}) {
-  const tabs = variant === "rescue" ? rescueTabs : defaultTabs;
+/** The starting price is shown on the industries page only. */
+const STARTING_PRICE_LINE = "Projects typically start at $5,000. ";
+
+export function Faqs({
+  variant = "default",
+  startingPrice = false,
+}: { variant?: "default" | "rescue"; startingPrice?: boolean } = {}) {
+  const baseTabs = variant === "rescue" ? rescueTabs : defaultTabs;
+  const tabs =
+    startingPrice && variant === "default"
+      ? baseTabs.map((panel) => ({
+          ...panel,
+          items: panel.items.map((item) =>
+            item.q.startsWith("What does it cost to build custom software")
+              ? { ...item, a: STARTING_PRICE_LINE + item.a }
+              : item,
+          ),
+        }))
+      : baseTabs;
   const [tab, setTab] = useState(0);
   const [open, setOpen] = useState(0);
   const intro =

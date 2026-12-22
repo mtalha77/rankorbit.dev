@@ -262,7 +262,7 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
 
       <WhyRankOrbit className="bg-[#E9EEF3]" />
 
-      <Faqs />
+      <Faqs startingPrice={variant === "industries"} />
 
       <SiteFooter />
     </LandingScroll>
