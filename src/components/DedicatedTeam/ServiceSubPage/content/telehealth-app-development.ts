@@ -67,7 +67,7 @@ export const telehealthAppDevelopmentContent: ServiceSubPageContent = {
   },
   whyChooseService: {
     badge: "Care Models",
-    title: "The three telehealth models we build",
+    title: "The telehealth models we build",
     description:
       "Most virtual care products are one of these, or a mix. Knowing which one you are decides the scope.",
     items: [

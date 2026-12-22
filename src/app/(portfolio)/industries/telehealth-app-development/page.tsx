@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { breadcrumbSchema, faqSchema, organizationSchema, serviceSchema } from "@/lib/seo/schema";
-import {
-  getServiceSubPageContent,
-  ServiceSubPage,
-} from "@/components/DedicatedTeam/ServiceSubPage";
+import { getServiceSubPageContent } from "@/components/DedicatedTeam/ServiceSubPage";
+import { TelehealthPage } from "@/components/Telehealth/TelehealthPage";
 
 const PATH = "/industries/telehealth-app-development";
 const content = getServiceSubPageContent("telehealth-app-development");
@@ -36,7 +34,7 @@ export default function TelehealthAppDevelopmentPage() {
   return (
     <>
       <JsonLd data={schemas} />
-      <ServiceSubPage content={content} workPath={PATH} />
+      <TelehealthPage content={content} />
     </>
   );
 }
