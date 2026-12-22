@@ -166,3 +166,8 @@ html.csd-brand .csd-root #how-it-works svg {
 html.csd-brand .csd-root [class*="text-[#555555]"]:not([data-light], [data-light] *) {
   color: #b4b4bd;
 }
+
+/* Text-only client logos in dark brand colours */
+html.csd-brand .csd-root [class*="text-[#266069]"]:not([data-light], [data-light] *) {
+  color: #7fd6e0;
+}
