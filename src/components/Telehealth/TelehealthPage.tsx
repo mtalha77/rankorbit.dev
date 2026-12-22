@@ -203,7 +203,7 @@ export function TelehealthPage({ content }: { content: ServiceSubPageContent }) 
 
           <div className="relative mx-auto w-full max-w-[40rem]">
             {brello ? <DeviceShowcase desktop={brello.showcase[0]} phones={brello.phones} variant="card" /> : null}
-            <p className="mt-3 text-center font-sans text-[14px] text-white/60">
+            <p className="mt-3 text-center font-sans text-[14px] text-white/75">
               Shown: Brello Health, a live telehealth platform our team works on
             </p>
           </div>
@@ -478,23 +478,6 @@ export function TelehealthPage({ content }: { content: ServiceSubPageContent }) 
                 <p className="mt-3 font-sans text-base leading-[1.65] text-[#52525C] dark:text-zinc-300">{faq.answer}</p>
               </details>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Call to action */}
-      <section aria-labelledby="telehealth-cta-heading" className="relative overflow-hidden bg-[#070908] py-16 text-center text-white sm:py-20">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-40 mx-auto size-[40rem] rounded-full bg-[#05FF85]/[0.12] blur-[120px]" />
-        <div className={`${WRAP} relative`}>
-          <h2 id="telehealth-cta-heading" className="mx-auto max-w-[44rem] font-sans text-[2rem] leading-[1.12] font-bold sm:text-[2.75rem]">
-            {content.contactCta.title}
-          </h2>
-          <p className="mx-auto mt-4 max-w-[40rem] font-sans text-lg leading-[1.6] text-white/80">{content.contactCta.description}</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <ArrowLink href="/scope" primary>
-              Scope your telehealth app
-            </ArrowLink>
-            <ArrowLink href="/contact">Book a call</ArrowLink>
           </div>
         </div>
       </section>
