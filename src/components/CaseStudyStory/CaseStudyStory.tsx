@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { LiquidHeart } from "@/components/motion/LiquidHeart";
@@ -122,7 +123,19 @@ export function CaseStudyStory({
             <blockquote className="mt-2 max-w-3xl font-sans text-xl font-medium leading-[1.5] sm:text-2xl">
               {study.quote.text}
             </blockquote>
-            <figcaption className="mt-6 font-sans text-sm text-white/70">
+            {study.quote.logo ? (
+              <span className="mt-6 inline-flex h-11 items-center rounded-lg bg-white px-3">
+                <Image
+                  src={study.quote.logo.src}
+                  alt={study.quote.logo.alt}
+                  width={study.quote.logo.width}
+                  height={study.quote.logo.height}
+                  unoptimized
+                  className="h-5 w-auto"
+                />
+              </span>
+            ) : null}
+            <figcaption className={`${study.quote.logo ? "mt-3" : "mt-6"} font-sans text-sm text-white/70`}>
               <span className="font-semibold text-white">{study.quote.name}</span>, {study.quote.role}
               {study.quote.href ? (
                 <>

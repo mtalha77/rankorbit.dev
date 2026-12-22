@@ -35,6 +35,23 @@ const LEAD = "mt-4 max-w-[44rem] font-sans text-[1.0625rem] leading-[1.65] text-
 const CARD =
   "rounded-[1.5rem] border border-zinc-200 bg-white dark:border-white/10 dark:bg-[#111212]";
 
+const LOGO_BY_NAME: Record<string, { src: string; width: number; height: number; className: string }> = {
+  "Brello Health": { src: "/client-logos/brello.png", width: 924, height: 271, className: "h-5" },
+  Snatched: { src: "/client-logos/snatched.png", width: 400, height: 70, className: "h-4" },
+  Teledental: { src: "/client-logos/teledental-full.png", width: 1200, height: 287, className: "h-5" },
+  "Caro Health": { src: "/client-logos/caro-health.png", width: 338, height: 74, className: "h-[1.125rem]" },
+};
+
+function ClientLogo({ name }: { name: string }) {
+  const logo = LOGO_BY_NAME[name];
+  if (!logo) return null;
+  return (
+    <span className="inline-flex h-10 shrink-0 items-center rounded-lg border border-zinc-200 bg-white px-3 dark:border-transparent">
+      <Image src={logo.src} alt={`${name} logo`} width={logo.width} height={logo.height} unoptimized className={`w-auto ${logo.className}`} />
+    </span>
+  );
+}
+
 const CLIENT_LOGOS = [
   { name: "Brello Health", src: "/client-logos/brello.png", width: 924, height: 271, className: "h-6 sm:h-7" },
   { name: "Snatched", src: "/client-logos/snatched.png", width: 400, height: 70, className: "h-5 sm:h-6" },
@@ -258,7 +275,10 @@ export function TelehealthPage({ content }: { content: ServiceSubPageContent }) 
                     className={`${CARD} group flex h-full flex-col overflow-hidden transition duration-300 hover:border-[#05FF85]/70 hover:shadow-[0_30px_70px_-40px_rgba(5,255,133,0.55)]`}
                   >
                     <div className="px-6 pt-7 sm:px-8 sm:pt-8">
-                      <p className={EYEBROW}>{platform.role}</p>
+                      <div className="flex items-start justify-between gap-3">
+                        <p className={`${EYEBROW} pt-3`}>{platform.role}</p>
+                        <ClientLogo name={platform.name} />
+                      </div>
                       <h3 className="mt-2 font-sans text-[1.6rem] leading-tight font-bold text-[#0C1013] sm:text-[1.9rem] dark:text-white">
                         {platform.name}
                       </h3>
@@ -333,8 +353,11 @@ export function TelehealthPage({ content }: { content: ServiceSubPageContent }) 
                 <blockquote className="mt-1 font-sans text-xl leading-[1.45] font-semibold text-[#0C1013] dark:text-white">
                   {item.quote}
                 </blockquote>
-                <figcaption className="mt-4 font-sans text-base text-[#757472] dark:text-zinc-400">
-                  {item.person}, {item.company}
+                <figcaption className="mt-4 flex items-center gap-3 font-sans text-base text-[#757472] dark:text-zinc-400">
+                  <ClientLogo name={item.company} />
+                  <span>
+                    {item.person}, {item.company}
+                  </span>
                 </figcaption>
               </figure>
             ))}
