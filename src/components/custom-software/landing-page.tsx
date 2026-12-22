@@ -19,6 +19,7 @@ const SHIPPED_LOGOS = [
   { name: "Brello Health", src: "/client-logos/brello.png", width: 924, height: 271, className: "h-7 sm:h-8", tile: "bg-white" },
   { name: "Snatched", src: "/client-logos/snatched.png", width: 400, height: 70, className: "h-6 sm:h-7", tile: "bg-white" },
   { name: "Teledental", src: "/client-logos/teledental-full.png", width: 1200, height: 287, className: "h-7 sm:h-8", tile: "bg-white" },
+  { name: "Caro Health", src: "/client-logos/caro-health.png", width: 338, height: 74, className: "h-6 sm:h-7", tile: "bg-white" },
   { name: "Quatta", src: "/client-logos/quatta-white.webp", width: 330, height: 93, className: "h-6 sm:h-7", tile: "bg-[#0C1013]" },
 ] as const;
 const TRUST_FACTS = [
