@@ -39,6 +39,7 @@ const CLIENT_LOGOS = [
   { name: "Brello Health", src: "/client-logos/brello.png", width: 924, height: 271, className: "h-6 sm:h-7" },
   { name: "Snatched", src: "/client-logos/snatched.png", width: 400, height: 70, className: "h-5 sm:h-6" },
   { name: "Teledental", src: "/client-logos/teledental-full.png", width: 1200, height: 287, className: "h-6 sm:h-7" },
+  { name: "Caro Health", src: "/client-logos/caro-health.png", width: 338, height: 74, className: "h-5 sm:h-6" },
 ] as const;
 
 const TRUST = [
@@ -219,7 +220,6 @@ export function TelehealthPage({ content }: { content: ServiceSubPageContent }) 
                 <Image src={logo.src} alt={logo.name} width={logo.width} height={logo.height} unoptimized className={`w-auto ${logo.className}`} />
               </span>
             ))}
-            <span className="font-sans text-lg font-bold text-white sm:text-xl">Caro Health</span>
           </div>
         </div>
       </section>
