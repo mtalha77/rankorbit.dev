@@ -58,7 +58,7 @@ function IndustriesHero() {
 
           <ul
             aria-label="Platforms we have shipped"
-            className="mx-auto mt-5 flex max-w-[920px] flex-wrap items-center justify-center gap-x-3 gap-y-2.5 sm:gap-x-4"
+            className="mx-auto mt-5 flex max-w-[1080px] flex-wrap items-center justify-center gap-x-3 gap-y-2.5 sm:gap-x-4"
           >
             <li className="w-full text-[12px] font-semibold tracking-[0.16em] text-[#555555] uppercase sm:w-auto sm:pr-1">
               Shipped for
