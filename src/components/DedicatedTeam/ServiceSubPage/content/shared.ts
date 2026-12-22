@@ -64,6 +64,13 @@ export const ALL_SERVICE_LINKS: readonly (ServiceRelatedLink & {
       "Telehealth, patient portals, and clinic software built for HIPAA requirements.",
   },
   {
+    slug: "telehealth-app-development",
+    label: "Telehealth App Development",
+    href: "/industries/telehealth-app-development",
+    description:
+      "Video visits, online clinics, and subscription care apps for virtual care brands.",
+  },
+  {
     slug: "dedicated-development-team",
     label: "Dedicated Development Team",
     href: "/dedicated-development-team",

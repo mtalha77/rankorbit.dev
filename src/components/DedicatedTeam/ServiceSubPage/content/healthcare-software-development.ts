@@ -391,9 +391,9 @@ export const healthcareSoftwareDevelopmentContent: ServiceSubPageContent = {
     title: "Explore related services",
     items: [
       {
-        label: "MVP Development",
-        href: "/mvp-development",
-        description: "A first version of your product, scoped and shipped fast.",
+        label: "Telehealth App Development",
+        href: "/industries/telehealth-app-development",
+        description: "Video visits, online clinics and subscription care apps.",
       },
       {
         label: "Vibe Code Rescue",

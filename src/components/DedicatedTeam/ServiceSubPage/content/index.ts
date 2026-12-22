@@ -7,6 +7,7 @@ import { nodeJsDevelopmentContent } from "./node-js-development";
 import { pythonDevelopmentContent } from "./python-development";
 import { reactDevelopmentContent } from "./react-development";
 import { reactNativeDevelopmentContent } from "./react-native-development";
+import { telehealthAppDevelopmentContent } from "./telehealth-app-development";
 
 export const SERVICE_SUBPAGE_CONTENT: Record<
   ServiceSubPageSlug,
@@ -20,6 +21,7 @@ export const SERVICE_SUBPAGE_CONTENT: Record<
   "react-native-development": reactNativeDevelopmentContent,
   "python-development": pythonDevelopmentContent,
   "healthcare-software-development": healthcareSoftwareDevelopmentContent,
+  "telehealth-app-development": telehealthAppDevelopmentContent,
 };
 
 export const SERVICE_SUBPAGE_SLUGS = Object.keys(
