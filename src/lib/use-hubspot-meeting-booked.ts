@@ -24,11 +24,7 @@ export function useHubSpotMeetingBooked(email: string | undefined) {
       const data = (await response.json().catch(() => null)) as {
         triggered?: boolean;
       } | null;
-      if (data?.triggered) {
-        finished = true;
-        // Analytics: the visitor booked a call (no personal data).
-        (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "meeting_booked" });
-      }
+      if (data?.triggered) finished = true;
     }
 
     const onMessage = (event: MessageEvent) => {
