@@ -120,3 +120,50 @@ html.csd-brand .csd-root .csd-nav-link[aria-current] {
 html.csd-brand .csd-root .csd-nav-link-label {
   color: inherit;
 }
+
+/* ---- Contrast fixes after the dark theme (22 Dec 2026) ---- */
+
+/* Tags and badges on a translucent green fill: light green text instead of dark */
+html.csd-brand .csd-root [class*="bg-[#05FF85]/"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#05FF85]/"]:not([data-light], [data-light] *) [class*="text-[#0C1013]"] {
+  color: #b9ffdc;
+}
+
+/* The dark wordmark becomes the light one wherever it sits on a dark surface */
+html.csd-brand .csd-root img[src*="logo-mark.png"] {
+  content: url("/custom-software/logo-mark-light.png");
+}
+
+/* Client logos drawn for a white tile keep their white tile */
+html.csd-brand .csd-root [class*="bg-white"]:has(> img[src*="client-logos"]),
+html.csd-brand .csd-root [class*="bg-white"]:has(> span > img[src*="client-logos"]) {
+  background-color: #fff;
+}
+
+/* Secondary pill buttons were dark on dark: give them an outline */
+html.csd-brand .csd-root :is(button, a)[class*="bg-white"][class*="rounded-full"]:not([data-light] *) {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+html.csd-brand .csd-root :is(button, a)[class*="bg-white"][class*="rounded-full"]:not([data-light] *):hover {
+  background-color: #05ff85;
+  border-color: #05ff85;
+  color: #0c1013;
+}
+
+/* Selected FAQ tab pill */
+html.csd-brand .csd-root #faqs :is(span, div)[class*="bg-[#0C1013]"] {
+  background-color: rgba(5, 255, 133, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(5, 255, 133, 0.55);
+}
+
+/* Step icons in "How it works" were tuned for a white card */
+html.csd-brand .csd-root #how-it-works svg {
+  filter: brightness(1.45) saturate(1.1);
+}
+
+/* Small supporting text: one step brighter for readability on dark */
+html.csd-brand .csd-root [class*="text-[#555555]"]:not([data-light], [data-light] *) {
+  color: #b4b4bd;
+}
