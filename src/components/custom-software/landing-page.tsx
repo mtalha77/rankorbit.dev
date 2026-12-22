@@ -107,23 +107,10 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
                       : "Free 30 minute meeting dedicated to your project scope."}
                   </p>
 
-                  <h3 className="font-heading mt-5 text-[14px] font-bold tracking-[-0.01em] text-[#0C1013] sm:text-[18px]">
-                    {variant === "industries"
-                      ? "Which industry is this for?"
-                      : "What do you want to build?"}
-                  </h3>
-
-                  {variant === "industries" ? <IndustryOptions /> : <BuildOptions />}
-
-                  <p className="mt-3.5 inline-flex items-center justify-center gap-2 text-[13px] font-medium text-[#555555]">
-                    <span className="size-1.5 rounded-full bg-[#05FF85]" />
-                    Takes under a minute
-                  </p>
-
                   {variant === "industries" ? (
                     <ul
                       aria-label="Good to know before you book"
-                      className="mt-3 flex flex-wrap items-center justify-center gap-2 border-t border-[#0C1013]/10 pt-3"
+                      className="mt-3 flex flex-wrap items-center justify-center gap-2"
                     >
                       {[
                         "ISO 27001 certified",
@@ -141,6 +128,20 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
                       ))}
                     </ul>
                   ) : null}
+
+                  <h3 className="font-heading mt-5 text-[14px] font-bold tracking-[-0.01em] text-[#0C1013] sm:text-[18px]">
+                    {variant === "industries"
+                      ? "Which industry is this for?"
+                      : "What do you want to build?"}
+                  </h3>
+
+                  {variant === "industries" ? <IndustryOptions /> : <BuildOptions />}
+
+                  <p className="mt-3.5 inline-flex items-center justify-center gap-2 text-[13px] font-medium text-[#555555]">
+                    <span className="size-1.5 rounded-full bg-[#05FF85]" />
+                    Takes under a minute
+                  </p>
+
                 </div>
               </section>
             </div>
