@@ -1,5 +1,6 @@
 import { FooterCta } from "@/components/Footer/FooterCta";
 import { FooterNav } from "@/components/Footer/FooterNav";
+import { FooterSocials } from "@/components/Footer/FooterSocials";
 import { sectionPaddingX } from "@/lib/design";
 
 /**
@@ -24,6 +25,10 @@ export function Footer() {
 
         <div className="mt-16 w-full sm:mt-20 md:mt-24 lg:mt-[6.5rem]">
           <FooterNav />
+        </div>
+
+        <div className="mt-8 w-full sm:mt-10">
+          <FooterSocials />
         </div>
       </div>
     </footer>
