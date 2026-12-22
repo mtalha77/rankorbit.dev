@@ -1,6 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { DeviceShowcase } from "@/components/CaseStudyStory/DeviceShowcase";
+import { ProductPreview } from "@/components/custom-software/product-preview";
+import { getCaseStudy } from "@/lib/case-studies";
+import { builderFor } from "@/lib/industry-builder";
 import { OpenScopeButton, useScopeForm } from "@/components/custom-software/scope-form";
 import {
   ScrollReveal,
@@ -55,20 +58,42 @@ function Copy({ children }: { children: React.ReactNode }) {
   return <p className="mt-2 text-[15px] leading-[1.5] text-[#555555]">{children}</p>;
 }
 
-function CardImage({
-  src,
-  alt,
+/** A real shipped project, shown as device mockups. */
+function ProjectMock({
+  slug,
+  name,
   className = "",
 }: {
-  src: string;
-  alt: string;
+  slug: string;
+  name: string;
   className?: string;
 }) {
+  const study = getCaseStudy(slug);
+  if (!study) return null;
   return (
-    <div
-      className={`relative min-h-[220px] flex-1 overflow-hidden rounded-[18px] bg-white shadow-[0_10px_28px_-20px_rgba(12,16,19,0.35)] ring-1 ring-[#0C1013]/6 ${className}`}
-    >
-      <Image src={src} alt={alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+    <div className={`flex flex-1 flex-col items-center justify-end ${className}`}>
+      <div className="w-full max-w-[34rem]">
+        <DeviceShowcase desktop={study.showcase[0]} phones={study.phones} variant="card" />
+      </div>
+      <p className="mt-3 text-[13px] text-[#555555]">Shown: {name}, a platform we built</p>
+    </div>
+  );
+}
+
+/** An example scope sketch for industries where we show the kind of product, not a client build. */
+function ScopeMock({ industry, className = "" }: { industry: string; className?: string }) {
+  const builder = builderFor(industry);
+  if (!builder) return null;
+  const ids = builder.products[0]?.defaults ?? [];
+  const features = builder.features.filter((feature) => ids.includes(feature.id));
+  return (
+    <div className={`flex flex-1 flex-col justify-end ${className}`}>
+      <div className="rounded-[18px] bg-[#0C1013] px-4 pt-4 pb-7">
+        <ProductPreview appName={builder.appName} features={features} emptyText="" />
+      </div>
+      <p className="mt-3 text-center text-[13px] text-[#555555]">
+        Example scope: {builder.products[0]?.label}
+      </p>
     </div>
   );
 }
@@ -86,7 +111,7 @@ export function IndustriesSection() {
         <ScrollReveal>
           <p className="flex items-center justify-center gap-2 text-[12px] font-semibold tracking-[0.18em] text-[#0C1013] uppercase">
             <span className="size-1.5 rounded-full bg-[#05FF85]" />
-            Industries We Served
+            Industries we serve
           </p>
         </ScrollReveal>
         <ScrollReveal delay={0.08}>
@@ -126,7 +151,7 @@ export function IndustriesSection() {
                   </Copy>
                   <ul className="mt-4 space-y-2.5">
                     {[
-                      "HIPAA compliant with encrypted data security",
+                      "Built for HIPAA requirements, with encrypted data",
                       "Eliminates fragmented tools & record errors",
                       "Complete software ownership with zero recurring fees",
                     ].map((item) => (
@@ -142,11 +167,7 @@ export function IndustriesSection() {
                     ))}
                   </ul>
                 </div>
-                <CardImage
-                  src="/custom-software/industries/healthcare.jpg"
-                  alt="Doctor for healthcare and telehealth"
-                  className="lg:min-h-[360px]"
-                />
+                <ProjectMock slug="brello-health" name="Brello Health" className="lg:min-h-[360px]" />
               </div>
             </Card>
           </ScrollRevealItem>
@@ -162,11 +183,7 @@ export function IndustriesSection() {
                 Private platforms combining automated work-order dispatch, lease
                 tracking, and direct payments with zero recurring software fees.
               </Copy>
-              <CardImage
-                src="/custom-software/industries/hospitality-real-estate.jpg"
-                alt="Property manager using hospitality and real estate software"
-                className="mt-5"
-              />
+              <ScopeMock industry="Hospitality & Real estate" className="mt-5" />
             </Card>
           </ScrollRevealItem>
 
@@ -184,11 +201,7 @@ export function IndustriesSection() {
                   experience app you own.
                 </Copy>
               </div>
-              <CardImage
-                src="/custom-software/industries/coaching-fitness.jpg"
-                alt="Fitness coach and client using a coaching app"
-                className="mt-5 min-h-[180px]"
-              />
+              <ScopeMock industry="Coaching Web & Apps" className="mt-5" />
             </Card>
           </ScrollRevealItem>
 
@@ -206,11 +219,7 @@ export function IndustriesSection() {
                   rich features.
                 </Copy>
               </div>
-              <CardImage
-                src="/custom-software/industries/platforms.jpg"
-                alt="Custom platforms and marketplaces"
-                className="mt-5 min-h-[180px]"
-              />
+              <ProjectMock slug="task" name="TASK" className="mt-5" />
             </Card>
           </ScrollRevealItem>
 
@@ -232,18 +241,14 @@ export function IndustriesSection() {
                   </span>
                 </Copy>
               </div>
-              <CardImage
-                src="/custom-software/industries/unique-idea.jpg"
-                alt="Founder turning a unique idea into software"
-                className="mt-5 min-h-[180px]"
-              />
+              <ProjectMock slug="alter-house" name="ALTR House" className="mt-5" />
             </Card>
           </ScrollRevealItem>
         </ScrollRevealStagger>
 
         <ScrollReveal delay={0.1} className="mt-8 flex justify-center">
           <OpenScopeButton className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#0C1013] px-6 text-[15px] font-medium text-white transition hover:bg-[#05FF85] hover:text-[#0C1013]">
-            Talk through your industry
+            Book a call
             <svg viewBox="0 0 20 20" className="size-4" aria-hidden>
               <path
                 d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"

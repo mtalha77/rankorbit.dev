@@ -9,8 +9,8 @@ const defaultTabs = [
     label: "Before you start",
     items: [
       {
-        q: "What does it cost to build custom software with RankOrbit?",
-        a: "Discovery is a fixed price, so you know what the plan, prototype, and scope cost before you commit to the build. The build then runs month to month with a senior squad. We share real numbers on the first call, once we understand what you are building.",
+        q: "What does it cost to build custom software with Rank Orbit Dev?",
+        a: "Projects typically start at $5,000. Discovery is a fixed price, so you know what the plan, prototype, and scope cost before you commit to the build. The build then runs month to month with a senior squad. We share exact numbers on the first call, once we understand what you are building.",
       },
       {
         q: "Do I need to commit long-term?",
@@ -167,8 +167,8 @@ export function Faqs({ variant = "default" }: { variant?: "default" | "rescue" }
   const [open, setOpen] = useState(0);
   const intro =
     variant === "rescue"
-      ? "Straight answers on rescues, AI-built apps, ownership, and what working with RankOrbit looks like."
-      : "Straight answers on pricing, timelines, ownership and what it’s actually like to work with RankOrbit.";
+      ? "Straight answers on rescues, AI-built apps, ownership, and what working with Rank Orbit Dev looks like."
+      : "Straight answers on pricing, timelines, ownership and what it’s actually like to work with Rank Orbit Dev.";
 
   return (
     <section id="faqs" className="relative z-10 px-4 py-16 sm:px-8 sm:py-20">
