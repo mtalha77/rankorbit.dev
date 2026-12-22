@@ -94,10 +94,6 @@ export function TeamMemberCard({ member, className = "" }: TeamMemberCardProps) 
             priority={member.featured}
           />
 
-          <p className="pointer-events-none absolute inset-x-2 bottom-2 z-10 rounded-full bg-[#0C1013]/85 px-3 py-1.5 text-center font-sans text-[0.6875rem] font-medium leading-tight tracking-[-0.01em] text-white backdrop-blur-sm sm:text-[0.75rem]">
-            {member.role}
-          </p>
-
           {!reduceMotion ? (
             <motion.div
               aria-hidden
@@ -107,6 +103,36 @@ export function TeamMemberCard({ member, className = "" }: TeamMemberCardProps) 
           ) : null}
         </div>
       </motion.article>
+
+      {/* Desk nameplate: a tilted engraved plate standing on a base in front of the portrait. */}
+      <div
+        className="pointer-events-none relative z-10 mx-auto -mt-5 w-[96%] [perspective:520px] sm:-mt-6"
+      >
+        <div
+          className="relative origin-bottom rounded-[0.55rem] border border-white/15 bg-gradient-to-b from-[#343A40] via-[#15191C] to-[#07090A] px-2.5 py-2 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-10px_18px_-10px_rgba(5,255,133,0.35),0_10px_18px_-8px_rgba(0,0,0,0.75)] [transform:rotateX(24deg)] sm:px-3 sm:py-2.5"
+        >
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-[0.55rem] bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.14)_45%,transparent_58%)]"
+          />
+          <span className="relative block text-balance font-sans text-[0.6rem] leading-[1.25] font-bold tracking-[0.14em] text-[#EAFBF2] uppercase [text-shadow:0_1px_0_rgba(0,0,0,0.9),0_0_10px_rgba(5,255,133,0.35)] sm:text-[0.68rem]">
+            {member.role}
+          </span>
+          <span
+            aria-hidden
+            className="relative mx-auto mt-1.5 block h-[2px] w-8 rounded-full bg-[#05FF85] shadow-[0_0_8px_rgba(5,255,133,0.9)]"
+          />
+        </div>
+        {/* base the plate stands on */}
+        <div
+          aria-hidden
+          className="mx-auto -mt-[3px] h-[7px] w-[92%] rounded-b-[0.5rem] rounded-t-[2px] bg-gradient-to-b from-[#2A2F33] to-[#050607] shadow-[0_14px_16px_-6px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.18)]"
+        />
+      </div>
     </div>
   );
 }
