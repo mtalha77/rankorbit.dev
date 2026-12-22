@@ -16,10 +16,11 @@ import { ScrollReveal } from "@/components/custom-software/scroll-reveal";
 import { WhyRankOrbit } from "@/components/custom-software/why-rankorbit";
 
 const SHIPPED_LOGOS = [
-  { name: "Brello Health", src: "/client-logos/brello.png", width: 924, height: 271, className: "h-6 sm:h-7" },
-  { name: "Snatched", src: "/client-logos/snatched.png", width: 400, height: 70, className: "h-5 sm:h-6" },
+  { name: "Brello Health", src: "/client-logos/brello.png", width: 924, height: 271, className: "h-7 sm:h-8", tile: "bg-white" },
+  { name: "Snatched", src: "/client-logos/snatched.png", width: 400, height: 70, className: "h-6 sm:h-7", tile: "bg-white" },
+  { name: "Teledental", src: "/client-logos/teledental-full.png", width: 1200, height: 287, className: "h-7 sm:h-8", tile: "bg-white" },
+  { name: "Quatta", src: "/client-logos/quatta-white.webp", width: 330, height: 93, className: "h-6 sm:h-7", tile: "bg-[#0C1013]" },
 ] as const;
-const SHIPPED_FOR = ["Teledental", "Caro Health", "Quatta"] as const;
 const TRUST_FACTS = [
   "ISO 27001 certified",
   "BAA signed on request",
@@ -56,29 +57,25 @@ function IndustriesHero() {
 
           <ul
             aria-label="Platforms we have shipped"
-            className="mx-auto mt-5 flex max-w-[920px] flex-wrap items-center justify-center gap-x-6 gap-y-1.5"
+            className="mx-auto mt-5 flex max-w-[920px] flex-wrap items-center justify-center gap-x-3 gap-y-2.5 sm:gap-x-4"
           >
-            <li className="text-[12px] font-semibold tracking-[0.16em] text-[#555555] uppercase">
+            <li className="w-full text-[12px] font-semibold tracking-[0.16em] text-[#555555] uppercase sm:w-auto sm:pr-1">
               Shipped for
             </li>
             {SHIPPED_LOGOS.map((logo) => (
               <li
                 key={logo.name}
                 data-light
-                className="flex items-center rounded-xl bg-white px-3.5 py-2 shadow-[0_6px_18px_-12px_rgba(12,16,19,0.5)] ring-1 ring-[#0C1013]/10"
+                className={`flex h-12 items-center rounded-xl px-4 shadow-[0_6px_18px_-12px_rgba(12,16,19,0.5)] ring-1 ring-[#0C1013]/10 sm:h-14 sm:px-5 ${logo.tile}`}
               >
                 <Image
                   src={logo.src}
                   alt={logo.name}
                   width={logo.width}
                   height={logo.height}
+                  unoptimized
                   className={`w-auto ${logo.className}`}
                 />
-              </li>
-            ))}
-            {SHIPPED_FOR.map((name) => (
-              <li key={name} className="font-heading text-[17px] font-bold text-[#0C1013] sm:text-[20px]">
-                {name}
               </li>
             ))}
           </ul>

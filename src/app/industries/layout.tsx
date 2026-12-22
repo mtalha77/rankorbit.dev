@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LandingShell } from "@/components/custom-software/landing-shell";
 import "../custom-software-development/landing.css";
 import "./brand.css";
+import { IndustriesThemeBoot, industriesThemeScript } from "@/components/custom-software/industries-theme";
 
 export const metadata: Metadata = {
   title: "Industries | Rank Orbit Dev",
@@ -16,6 +17,8 @@ export default function IndustriesLayout({
 }) {
   return (
     <LandingShell bookPath="/industries/book" className="antialiased csd-brand">
+      <script dangerouslySetInnerHTML={{ __html: industriesThemeScript }} />
+      <IndustriesThemeBoot />
       {children}
     </LandingShell>
   );
