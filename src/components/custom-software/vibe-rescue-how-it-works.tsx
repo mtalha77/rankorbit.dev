@@ -110,7 +110,7 @@ export function VibeRescueHowItWorks({ className }: { className?: string } = {})
         </ScrollReveal>
         <ScrollReveal delay={0.08}>
           <h2 className="mx-auto mt-3 max-w-3xl text-center font-heading text-[26px] leading-[1.28] font-black tracking-[-0.02em] [word-spacing:0.07em] text-[#0C1013] sm:text-[44px] sm:leading-[1.22]">
-            From vibe chaos to software you can run.
+            Four steps from stuck to shipped.
           </h2>
         </ScrollReveal>
         <ScrollReveal delay={0.14}>

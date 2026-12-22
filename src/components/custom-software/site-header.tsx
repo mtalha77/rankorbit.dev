@@ -150,7 +150,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1">
-        {pathname.startsWith("/industries") ? <IndustriesThemeToggle /> : null}
+        {pathname.startsWith("/industries") || pathname.startsWith("/vibe-code-rescue") ? <IndustriesThemeToggle /> : null}
         <span className="csd-call-ring relative inline-flex shrink-0 rounded-full p-[2px]">
           <button
             type="button"

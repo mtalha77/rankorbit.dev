@@ -1,79 +1,12 @@
 "use client";
 
-import { LANDING_FAQ_TABS, STARTING_PRICE_LINE } from "@/lib/landing-faqs";
+import { LANDING_FAQ_TABS, RESCUE_FAQ_TABS, STARTING_PRICE_LINE } from "@/lib/landing-faqs";
 import { ScrollReveal } from "@/components/custom-software/scroll-reveal";
 import { useState } from "react";
 
 const defaultTabs = LANDING_FAQ_TABS;
 
-const rescueTabs = [
-  {
-    id: "before",
-    label: "Before you start",
-    items: [
-      {
-        q: "Can you rescue Cursor, Lovable, Bolt, or other AI-built apps?",
-        a: "Yes. Bring the repo, the deploy, or even just the demo that breaks. We triage what you have and tell you what is salvageable versus what should be rewritten.",
-      },
-      {
-        q: "Do you rewrite everything or repair what exists?",
-        a: "We salvage what works and rewrite only what blocks production. The goal is shippable software, not a vanity rebuild.",
-      },
-      {
-        q: "What does a rescue assessment cost and how long does it take?",
-        a: "The first call is free and about 30 minutes. If we move into a formal audit, we price that as a fixed engagement so you know the cost before a larger rescue build.",
-      },
-      {
-        q: "How quickly can a rescue start?",
-        a: "Often within a week of the assessment, once we have access to the repo and environments.",
-      },
-    ],
-  },
-  {
-    id: "together",
-    label: "Working together",
-    items: [
-      {
-        q: "How much of my time will this take each week?",
-        a: "Around 1–2 hours a week for decisions, access, and reviews. The squad handles the day-to-day engineering.",
-      },
-      {
-        q: "Do I need the original AI chat history or prompts?",
-        a: "Helpful but not required. The live codebase, deploy setup, and failure modes matter more than the prompts that generated them.",
-      },
-      {
-        q: "Can you work inside our existing repo and cloud?",
-        a: "Yes. We work in your repositories and cloud accounts whenever possible so ownership never leaves your org.",
-      },
-      {
-        q: "What if we only want triage and then pause?",
-        a: "That’s fine. After triage or audit you can pause. You keep the findings, and any code already delivered stays yours.",
-      },
-    ],
-  },
-  {
-    id: "ownership",
-    label: "Ownership & security",
-    items: [
-      {
-        q: "Who owns the fixed code?",
-        a: "You do, from day one. Rescued and new code lands in your repos with clear IP ownership.",
-      },
-      {
-        q: "What if security is the main risk?",
-        a: "We prioritize auth, secrets, access control, and data paths first. Stabilizing insecure software before shipping new features is part of the rescue.",
-      },
-      {
-        q: "Can another team continue after the rescue?",
-        a: "Yes. You hold the code and environments, so another team can pick up from a cleaner baseline.",
-      },
-      {
-        q: "What happens if we stop working together?",
-        a: "You can pause or stop. The code, IP, and cloud accounts stay with you.",
-      },
-    ],
-  },
-];
+const rescueTabs = RESCUE_FAQ_TABS;
 
 
 export function Faqs({

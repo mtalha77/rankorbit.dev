@@ -126,10 +126,14 @@ export function ScopeFormProvider({
   const [tried, setTried] = useState(false);
   const isIndustries = pathname.startsWith("/industries");
   const isRescue = pathname.startsWith("/vibe-code-rescue");
-  const totalSteps = 3;
+  /** Short form: role question, optional budget and notes on the details step. */
+  const simple = isIndustries || isRescue;
+  const totalSteps = isRescue ? 2 : 3;
   const stepKind: StepKind = isIndustries
     ? (["industry", "service", "contact"] as const)[step - 1] ?? "industry"
-    : (["service", "budget", "contact"] as const)[step - 1] ?? "service";
+    : isRescue
+      ? (["service", "contact"] as const)[step - 1] ?? "service"
+      : (["service", "budget", "contact"] as const)[step - 1] ?? "service";
   const serviceOptions = isIndustries
     ? servicesForIndustry(industry)
     : isRescue
@@ -244,7 +248,7 @@ export function ScopeFormProvider({
     email: !form.email.trim(),
     phone: !form.phone.trim(),
     // On /industries the notes are optional: the picks already describe the project.
-    project: !isIndustries && !form.project.trim(),
+    project: !simple && !form.project.trim(),
   };
 
   const bookCall = () => {
@@ -263,7 +267,7 @@ export function ScopeFormProvider({
       project: [
         form.project.trim(),
         isIndustries ? featureSummary(industry, features) : "",
-        isIndustries && role ? `Role: ${role}.` : "",
+        simple && role ? `Role: ${role}.` : "",
       ]
         .filter(Boolean)
         .join("\n\n"),
@@ -612,7 +616,7 @@ export function ScopeFormProvider({
                           ) : null}
                         </p>
                       ) : null}
-                      {isIndustries ? (
+                      {simple ? (
                         <fieldset className="mb-4">
                           <legend className="text-[13px] font-medium text-[#0C1013] sm:text-[15px]">
                             Who decides on this project?
@@ -693,7 +697,7 @@ export function ScopeFormProvider({
                         </label>
                       </div>
 
-                      {isIndustries ? (
+                      {simple ? (
                         <label className="mt-4 block text-[13px] font-medium text-[#0C1013] sm:text-[15px]">
                           Budget{" "}
                           <span className="font-normal text-[#555555]">optional</span>
@@ -729,7 +733,7 @@ export function ScopeFormProvider({
                       )}
 
                       <label className="mt-4 block text-[13px] font-medium text-[#0C1013] sm:text-[15px]">
-                        {isIndustries ? (
+                        {simple ? (
                           <>
                             Anything we should know?{" "}
                             <span className="font-normal text-[#555555]">optional</span>
@@ -743,8 +747,8 @@ export function ScopeFormProvider({
                             update("project", event.target.value)
                           }
                           placeholder={projectPlaceholder}
-                          rows={isIndustries ? 2 : 4}
-                          className={`${fieldClass} mt-2 h-auto resize-y py-3 ${isIndustries ? "min-h-[72px]" : "min-h-[120px]"} ${invalid("project")}`}
+                          rows={simple ? 2 : 4}
+                          className={`${fieldClass} mt-2 h-auto resize-y py-3 ${simple ? "min-h-[72px]" : "min-h-[120px]"} ${invalid("project")}`}
                         />
                       </label>
 

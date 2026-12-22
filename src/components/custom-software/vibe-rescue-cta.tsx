@@ -30,7 +30,7 @@ export function VibeRescueCta() {
         </ScrollReveal>
         <ScrollReveal delay={0.18}>
           <OpenConnectButton className="mt-5 inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-white px-5 text-[15px] font-medium text-[#0C1013] transition hover:bg-[#05FF85]">
-            Book a rescue call
+            Book a call
             <svg viewBox="0 0 20 20" className="size-4" aria-hidden>
               <path
                 d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"
