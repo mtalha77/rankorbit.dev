@@ -11,10 +11,10 @@ const landingIndustryImg = (url: string) =>
 export const INDUSTRIES_BADGE = "Industries We Serve";
 
 export const INDUSTRIES_HEADING =
-  "Turn Your Ideas Into Powerful Software Solutions";
+  "Software for the industries we know best";
 
 export const INDUSTRIES_DESCRIPTION =
-  "You shouldn’t have to spend weeks teaching developers how your business works. We bring proven industry experience and turn your ideas into private software you own.";
+  "You should not have to spend weeks teaching developers how your business works. These are the four areas where we have shipped the most products.";
 
 export type IndustryRow = {
   id: string;
@@ -69,5 +69,71 @@ export const INDUSTRY_ROWS: readonly IndustryRow[] = [
     ),
     imageAlt:
       "Education: E-learning platforms, course management, and student dashboards",
+  },
+] as const;
+
+
+/** Homepage grid: the four industries we ship most in, each shown with a real project. */
+export type HomeIndustry = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  builds: readonly string[];
+  /** Case study whose device mockup is shown on the card. */
+  projectSlug: string;
+  projectName: string;
+  href: string;
+  cta: string;
+};
+
+export const HOME_INDUSTRIES: readonly HomeIndustry[] = [
+  {
+    id: "healthcare",
+    eyebrow: "Healthcare & telehealth",
+    title: "Telehealth and clinic software",
+    description:
+      "Online clinics, patient portals and practice systems, built for HIPAA requirements from the first sprint.",
+    builds: ["Online clinics", "Video visits", "Patient portals", "Clinic operations"],
+    projectSlug: "brello-health",
+    projectName: "Brello Health",
+    href: "/industries/healthcare-software-development",
+    cta: "Healthcare software",
+  },
+  {
+    id: "marketplaces",
+    eyebrow: "Marketplaces",
+    title: "Two-sided marketplaces",
+    description:
+      "Listings, onboarding, checkout, payouts and reviews for platforms that connect buyers with sellers or providers.",
+    builds: ["Listings & search", "Payments & payouts", "Messaging", "Admin tools"],
+    projectSlug: "task",
+    projectName: "TASK",
+    href: "/projects",
+    cta: "Marketplace projects",
+  },
+  {
+    id: "fintech",
+    eyebrow: "Fintech",
+    title: "Finance apps and trading platforms",
+    description:
+      "Mobile finance apps, trading platforms and dashboards where accuracy, security and speed matter.",
+    builds: ["Mobile apps", "Subscriptions", "Dashboards", "AI assistants"],
+    projectSlug: "quatta",
+    projectName: "Quatta",
+    href: "/projects/quatta",
+    cta: "Quatta case study",
+  },
+  {
+    id: "saas-ai",
+    eyebrow: "SaaS & AI products",
+    title: "SaaS platforms and AI products",
+    description:
+      "Subscription products and AI features with accounts, billing and admin tools, ready for paying users.",
+    builds: ["Multi-tenant SaaS", "AI features", "Billing", "Analytics"],
+    projectSlug: "alter-house",
+    projectName: "ALTR HOUSE",
+    href: "/mvp-development",
+    cta: "MVP development",
   },
 ] as const;
