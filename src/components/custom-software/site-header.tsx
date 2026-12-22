@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,11 +40,10 @@ function scrollToSection(event: React.MouseEvent<HTMLAnchorElement>, href: strin
 }
 
 function Logo({ className }: { className?: string }) {
-  const pathname = usePathname();
-  const onDark = pathname.startsWith("/industries");
+  // On /industries the dark theme swaps this for the light wordmark in brand.css.
   return (
     <Image
-      src={onDark ? "/custom-software/logo-mark-light.png" : "/custom-software/logo-mark.png"}
+      src="/custom-software/logo-mark.png"
       alt="rankorbit.dev"
       width={3580}
       height={420}
@@ -149,6 +149,8 @@ export function SiteHeader() {
           })}
         </nav>
 
+        <div className="flex shrink-0 items-center gap-1">
+        {pathname.startsWith("/industries") ? <ThemeToggle /> : null}
         <span className="csd-call-ring relative inline-flex shrink-0 rounded-full p-[2px]">
           <button
             type="button"
@@ -158,6 +160,7 @@ export function SiteHeader() {
             Book a call
           </button>
         </span>
+        </div>
       </div>
     </header>,
     document.querySelector(".csd-root") ?? document.body,

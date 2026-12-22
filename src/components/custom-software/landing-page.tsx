@@ -15,9 +15,97 @@ import { LandingScroll } from "@/components/custom-software/landing-scroll";
 import { ScrollReveal } from "@/components/custom-software/scroll-reveal";
 import { WhyRankOrbit } from "@/components/custom-software/why-rankorbit";
 
+const SHIPPED_FOR = ["Brello Health", "Snatched", "Teledental", "Caro Health", "Quatta"] as const;
+const TRUST_FACTS = [
+  "ISO 27001 certified",
+  "BAA signed on request",
+  "Scoped in 1 to 2 weeks",
+  "Projects typically start at $5,000",
+] as const;
+
+/** /industries hero: no photo, one short promise, proof names and the booking card. Follows the site theme. */
+function IndustriesHero() {
+  return (
+    <div className="relative overflow-x-clip">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(ellipse_at_top,rgba(5,255,133,0.16),transparent_62%)]"
+      />
+      <SiteHeader />
+
+      <main className="relative z-10">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-stretch px-4 pt-28 pb-10 text-center sm:px-8 sm:pt-36 sm:pb-14">
+          <p className="mb-4 flex items-center justify-center gap-2 text-[13px] font-semibold tracking-[0.18em] text-[#0C1013] uppercase">
+            <span className="size-1.5 rounded-full bg-[#05FF85]" />
+            Software for industries
+          </p>
+
+          <h1 className="font-heading text-[32px] leading-[1.2] font-black tracking-[-0.02em] text-[#0C1013] sm:text-[60px] sm:leading-[1.12]">
+            Telehealth, marketplace and SaaS platforms
+            <br className="hidden sm:block" /> built by{" "}
+            <span className="text-[#049B56]">one senior team</span>.
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-[760px] text-[18px] leading-[1.5] font-medium text-[#555555] sm:text-[21px]">
+            A clickable prototype before the build, senior engineers throughout, and code you own.
+          </p>
+
+          <ul
+            aria-label="Platforms we have shipped"
+            className="mx-auto mt-5 flex max-w-[920px] flex-wrap items-center justify-center gap-x-6 gap-y-1.5"
+          >
+            <li className="text-[12px] font-semibold tracking-[0.16em] text-[#555555] uppercase">
+              Shipped for
+            </li>
+            {SHIPPED_FOR.map((name) => (
+              <li key={name} className="font-heading text-[17px] font-bold text-[#0C1013] sm:text-[20px]">
+                {name}
+              </li>
+            ))}
+          </ul>
+
+          <section
+            id="book"
+            className="relative z-10 mx-auto mt-8 w-full max-w-[780px] overflow-hidden rounded-[28px] border border-[#0C1013]/10 bg-white px-4 py-6 text-center shadow-[0_30px_70px_-40px_rgba(12,16,19,0.45)] sm:px-8 sm:py-8"
+          >
+            <h2 className="font-heading text-[22px] font-bold text-[#0C1013] sm:text-[30px]">
+              Book a free 30-minute call
+            </h2>
+            <ul
+              aria-label="Good to know before you book"
+              className="mt-4 flex flex-wrap items-center justify-center gap-2"
+            >
+              {TRUST_FACTS.map((fact) => (
+                <li
+                  key={fact}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#05FF85]/15 px-3 py-1 text-[13px] font-semibold text-[#0C1013]"
+                >
+                  <span aria-hidden>✓</span>
+                  {fact}
+                </li>
+              ))}
+            </ul>
+            <h3 className="font-heading mt-6 text-[16px] font-bold text-[#0C1013] sm:text-[19px]">
+              Which industry is this for?
+            </h3>
+            <IndustryOptions />
+            <p className="mt-4 text-[14px] text-[#555555]">
+              Pick an industry, then plan your product or skip straight to booking with your details.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+  );
+}
+
 export function LandingPage({ variant = "services" }: { variant?: "services" | "industries" }) {
+  const isIndustries: boolean = false; // the services hero below never renders for industries
   return (
     <LandingScroll>
+      {variant === "industries" ? (
+        <IndustriesHero />
+      ) : (
       <div className="relative min-h-dvh overflow-x-clip">
         <Image
           src="/Collaborative Tech Team Meeting.png"
@@ -34,14 +122,14 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
         <SiteHeader />
 
         <main className="relative z-10">
-          <FitFrame className={variant === "industries" ? "pt-20 pb-6 sm:pt-24 sm:pb-10" : undefined}>
-            <p className={`flex items-center justify-center gap-2 text-[13px] font-semibold tracking-[0.18em] text-white uppercase ${variant === "industries" ? "mb-2.5" : "mb-5 sm:mb-6"}`}>
+          <FitFrame className={isIndustries ? "pt-20 pb-6 sm:pt-24 sm:pb-10" : undefined}>
+            <p className={`flex items-center justify-center gap-2 text-[13px] font-semibold tracking-[0.18em] text-white uppercase ${isIndustries ? "mb-2.5" : "mb-5 sm:mb-6"}`}>
               <span className="size-1.5 rounded-full bg-[#05FF85]" />
-              {variant === "industries" ? "Software For Industries" : "Custom software development"}
+              {isIndustries ? "Software For Industries" : "Custom software development"}
             </p>
 
             <h1 className="font-heading text-[30px] leading-[1.28] font-black tracking-[-0.02em] [word-spacing:0.07em] text-white sm:text-[56px] sm:leading-[1.22]">
-              {variant === "industries" ? (
+              {isIndustries ? (
                 <>
                   Telehealth, marketplace and SaaS platforms
                   <br className="hidden sm:block" /> built by{" "}
@@ -56,8 +144,8 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
               )}
             </h1>
 
-            <p className={`mx-auto max-w-[920px] text-[16px] leading-[1.5] font-medium text-white/85 sm:text-[20px] ${variant === "industries" ? "mt-3" : "mt-5 sm:mt-6"}`}>
-              {variant === "industries" ? (
+            <p className={`mx-auto max-w-[920px] text-[16px] leading-[1.5] font-medium text-white/85 sm:text-[20px] ${isIndustries ? "mt-3" : "mt-5 sm:mt-6"}`}>
+              {isIndustries ? (
                 <>
                   We have shipped live platforms for Brello, Snatched and Teledental.
                   <br className="hidden sm:block" /> You get the same senior engineers, a
@@ -72,7 +160,7 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
               )}
             </p>
 
-            {variant === "industries" ? (
+            {isIndustries ? (
               <ul
                 aria-label="Platforms we have shipped"
                 className="mx-auto mt-3 flex max-w-[920px] flex-wrap items-center justify-center gap-x-5 gap-y-1.5"
@@ -91,23 +179,23 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
               </ul>
             ) : null}
 
-            <div className={`relative z-0 w-full overflow-x-clip sm:mx-auto sm:max-w-[760px] ${variant === "industries" ? "mt-4" : "mt-6 sm:mt-8"}`}>
+            <div className={`relative z-0 w-full overflow-x-clip sm:mx-auto sm:max-w-[760px] ${isIndustries ? "mt-4" : "mt-6 sm:mt-8"}`}>
               <div
                 aria-hidden
                 className="pointer-events-none absolute -inset-x-24 -bottom-20 -top-12 z-0 bg-[radial-gradient(ellipse_at_center,rgba(5,255,133,0.08),transparent_68%)] blur-3xl"
               />
               <section id="book" className="relative z-10 w-full overflow-hidden rounded-[26px] border border-white bg-white text-center shadow-[0_24px_50px_-28px_rgba(12,16,19,0.4)] sm:rounded-[28px]">
-                <div className={`sm:px-8 sm:py-7 ${variant === "industries" ? "px-4 py-4" : "px-5 py-6"}`}>
+                <div className={`sm:px-8 sm:py-7 ${isIndustries ? "px-4 py-4" : "px-5 py-6"}`}>
                   <h2 className="font-heading text-[18px] font-bold tracking-[-0.03em] text-[#0C1013] sm:text-[30px]">
-                    {variant === "industries" ? "Book a call with our Tech Lead" : "Talk to our Tech Lead"}
+                    {isIndustries ? "Book a call with our Tech Lead" : "Talk to our Tech Lead"}
                   </h2>
                   <p className="mt-1.5 text-[13px] text-[#555555] sm:text-[16px]">
-                    {variant === "industries"
+                    {isIndustries
                       ? "Free 30-minute call dedicated to your idea."
                       : "Free 30 minute meeting dedicated to your project scope."}
                   </p>
 
-                  {variant === "industries" ? (
+                  {isIndustries ? (
                     <ul
                       aria-label="Good to know before you book"
                       className="mt-3 flex flex-wrap items-center justify-center gap-2"
@@ -130,12 +218,12 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
                   ) : null}
 
                   <h3 className="font-heading mt-5 text-[14px] font-bold tracking-[-0.01em] text-[#0C1013] sm:text-[18px]">
-                    {variant === "industries"
+                    {isIndustries
                       ? "Which industry is this for?"
                       : "What do you want to build?"}
                   </h3>
 
-                  {variant === "industries" ? <IndustryOptions /> : <BuildOptions />}
+                  {isIndustries ? <IndustryOptions /> : <BuildOptions />}
 
                   <p className="mt-3.5 inline-flex items-center justify-center gap-2 text-[13px] font-medium text-[#555555]">
                     <span className="size-1.5 rounded-full bg-[#05FF85]" />
@@ -146,7 +234,7 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
               </section>
             </div>
 
-            <figure className={`mx-auto flex w-full max-w-[520px] flex-col items-center ${variant === "industries" ? "mt-3" : "mt-5"}`}>
+            <figure className={`mx-auto flex w-full max-w-[520px] flex-col items-center ${isIndustries ? "mt-3" : "mt-5"}`}>
               <Image
                 src="/custom-software/avatars/avatar-1.jpg"
                 alt="Rickey Jasper"
@@ -165,6 +253,7 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
           </FitFrame>
         </main>
       </div>
+      )}
 
       <section id="brands" className="relative z-10 px-4 py-6 sm:px-8">
         <ScrollReveal y={24} className="mx-auto max-w-7xl overflow-hidden bg-white shadow-[0_12px_32px_-20px_rgba(12,16,19,0.35)]">
@@ -248,21 +337,27 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
         </ScrollReveal>
       </section>
 
-      {variant === "industries" ? <CaseStudies className="bg-white" /> : null}
-
-      {variant === "industries" ? <IndustriesSection /> : <SoftwareSection />}
-
-      <HowItWorks className="bg-white" detailed={variant === "industries"} />
-
-      <BuildCta />
-
-      {variant === "industries" ? null : <CaseStudies className="bg-white" />}
-
-      <OurWork path={variant === "industries" ? "/industries" : "/custom-software-development"} />
-
-      <WhyRankOrbit className="bg-[#E9EEF3]" />
-
-      <Faqs startingPrice={variant === "industries"} />
+      {variant === "industries" ? (
+        <>
+          <CaseStudies className="bg-white" />
+          <IndustriesSection />
+          <HowItWorks className="bg-white" detailed />
+          <OurWork path="/industries" limit={3} />
+          <WhyRankOrbit className="bg-[#E9EEF3]" />
+          <Faqs startingPrice />
+          <BuildCta />
+        </>
+      ) : (
+        <>
+          <SoftwareSection />
+          <HowItWorks className="bg-white" />
+          <BuildCta />
+          <CaseStudies className="bg-white" />
+          <OurWork path="/custom-software-development" />
+          <WhyRankOrbit className="bg-[#E9EEF3]" />
+          <Faqs />
+        </>
+      )}
 
       <SiteFooter />
     </LandingScroll>

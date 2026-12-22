@@ -381,7 +381,20 @@ export function ScopeFormProvider({
                     </>
                   ) : stepKind === "service" && builder ? (
                     <>
-                      <p className="mt-6 text-[12px] font-semibold tracking-[0.14em] text-[#049B56] uppercase">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#05C46C]/40 bg-[#05FF85]/15 px-4 py-3">
+                        <p className="text-[14px] font-medium text-[#0C1013]">
+                          Short on time? Skip the questions.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => changeStep(totalSteps as Step)}
+                          className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#0C1013] px-4 text-[14px] font-semibold text-white transition hover:bg-[#05FF85] hover:text-[#0C1013]"
+                        >
+                          Just book my call
+                          <ArrowRight />
+                        </button>
+                      </div>
+                      <p className="mt-5 text-[12px] font-semibold tracking-[0.14em] text-[#049B56] uppercase">
                         {industry}
                       </p>
                       <h3 className="font-heading mt-1 text-[16px] font-bold tracking-[-0.01em] text-[#0C1013] sm:text-[19px]">

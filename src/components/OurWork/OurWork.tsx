@@ -5,8 +5,8 @@ import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { itemListSchema } from "@/lib/seo/schema";
 
 /** "Our work" section on a service page: links to the case studies that fit the service. */
-export function OurWork({ path }: { path: string }) {
-  const slugs = SERVICE_PAGE_WORK[path] ?? [];
+export function OurWork({ path, limit }: { path: string; limit?: number }) {
+  const slugs = (SERVICE_PAGE_WORK[path] ?? []).slice(0, limit);
   const projects = slugs.map((s) => PROJECTS.find((p) => p.slug === s)).filter((p): p is (typeof PROJECTS)[number] => Boolean(p));
   if (projects.length === 0) return null;
   return (
