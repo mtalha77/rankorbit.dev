@@ -379,7 +379,7 @@ export function CaseStudies({ className }: { className?: string } = {}) {
 
         <ScrollReveal delay={0.1} className="mt-8 flex justify-center">
           <OpenConnectButton className="inline-flex h-12 w-full max-w-sm cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0C1013] px-5 text-[14px] font-medium text-white transition hover:bg-[#05FF85] hover:text-[#0C1013] sm:w-auto sm:max-w-none sm:px-6 sm:text-[15px]">
-            Talk to us about your project
+            Book a call
             <svg viewBox="0 0 20 20" className="size-4 shrink-0" aria-hidden>
               <path
                 d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"

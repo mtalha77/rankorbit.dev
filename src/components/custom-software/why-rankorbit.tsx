@@ -106,7 +106,7 @@ export function WhyRankOrbit({ className }: { className?: string } = {}) {
               <p className="font-heading text-[18px] font-bold tracking-[-0.03em] text-[#0C1013]">
                 Typical dev shop
               </p>
-              <p className="mt-1 text-[13px] text-[#555555]">Agency or offshore team</p>
+              <p className="mt-1 text-[13px] text-[#555555]">Agency or contract team</p>
             </div>
           </div>
           <div className="relative z-10 col-start-4 row-start-1 flex items-end border-b border-[#0C1013]/10 pt-7 pb-4">
@@ -184,7 +184,7 @@ export function WhyRankOrbit({ className }: { className?: string } = {}) {
             </article>
           </ScrollRevealItem>
           {[
-            { title: "Typical dev shop", detail: "Agency or offshore team", key: "shop" as const },
+            { title: "Typical dev shop", detail: "Agency or contract team", key: "shop" as const },
             { title: "Hiring in-house", detail: "Build your own team", key: "house" as const },
           ].map((column) => (
             <ScrollRevealItem key={column.title}>

@@ -7,7 +7,6 @@ import { BuildCta } from "@/components/custom-software/build-cta";
 import { CaseStudies } from "@/components/custom-software/case-studies";
 import { OurWork } from "@/components/OurWork/OurWork";
 import { HowItWorks } from "@/components/custom-software/how-it-works";
-import { ServiceCards } from "@/components/custom-software/service-cards";
 import { IndustriesSection } from "@/components/custom-software/industries-section";
 import { SoftwareSection } from "@/components/custom-software/software-section";
 import { Faqs } from "@/components/custom-software/faqs";
@@ -44,8 +43,8 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
             <h1 className="font-heading text-[30px] leading-[1.28] font-black tracking-[-0.02em] [word-spacing:0.07em] text-white sm:text-[56px] sm:leading-[1.22]">
               {variant === "industries" ? (
                 <>
-                  Get custom software built for your industry
-                  <br className="hidden sm:block" /> by{" "}
+                  Telehealth, marketplace and SaaS platforms
+                  <br className="hidden sm:block" /> built by{" "}
                   <span className="text-[#05FF85]">one senior team</span>.
                 </>
               ) : (
@@ -60,9 +59,9 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
             <p className={`mx-auto max-w-[920px] text-[16px] leading-[1.5] font-medium text-white/85 sm:text-[20px] ${variant === "industries" ? "mt-3" : "mt-5 sm:mt-6"}`}>
               {variant === "industries" ? (
                 <>
-                  Subscription softwares force you into manual workarounds. We build
-                  custom software, platforms, client portals, and automated workflows
-                  <br className="hidden sm:block" /> engineered around your operations.
+                  We have shipped live platforms for Brello, Snatched and Teledental.
+                  <br className="hidden sm:block" /> You get the same senior engineers, a
+                  clickable prototype before the build, and code you own.
                 </>
               ) : (
                 <>
@@ -73,6 +72,25 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
               )}
             </p>
 
+            {variant === "industries" ? (
+              <ul
+                aria-label="Platforms we have shipped"
+                className="mx-auto mt-3 flex max-w-[920px] flex-wrap items-center justify-center gap-x-5 gap-y-1.5"
+              >
+                <li className="text-[12px] font-semibold tracking-[0.16em] text-white/60 uppercase">
+                  Shipped for
+                </li>
+                {["Brello Health", "Snatched", "Teledental", "Caro Health", "Quatta"].map((name) => (
+                  <li
+                    key={name}
+                    className="font-heading text-[16px] font-bold tracking-[-0.01em] text-white sm:text-[19px]"
+                  >
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
             <div className={`relative z-0 w-full overflow-x-clip sm:mx-auto sm:max-w-[760px] ${variant === "industries" ? "mt-4" : "mt-6 sm:mt-8"}`}>
               <div
                 aria-hidden
@@ -81,13 +99,35 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
               <section id="book" className="relative z-10 w-full overflow-hidden rounded-[26px] border border-white bg-white text-center shadow-[0_24px_50px_-28px_rgba(12,16,19,0.4)] sm:rounded-[28px]">
                 <div className={`sm:px-8 sm:py-7 ${variant === "industries" ? "px-4 py-4" : "px-5 py-6"}`}>
                   <h2 className="font-heading text-[18px] font-bold tracking-[-0.03em] text-[#0C1013] sm:text-[30px]">
-                    Talk to our Tech Lead
+                    {variant === "industries" ? "Book a call with our Tech Lead" : "Talk to our Tech Lead"}
                   </h2>
                   <p className="mt-1.5 text-[13px] text-[#555555] sm:text-[16px]">
                     {variant === "industries"
                       ? "Free 30-minute call dedicated to your idea."
                       : "Free 30 minute meeting dedicated to your project scope."}
                   </p>
+
+                  {variant === "industries" ? (
+                    <ul
+                      aria-label="Good to know before you book"
+                      className="mt-3 flex flex-wrap items-center justify-center gap-2"
+                    >
+                      {[
+                        "ISO 27001 certified",
+                        "BAA signed on request",
+                        "Scoped in 1 to 2 weeks",
+                        "Projects typically start at $5,000",
+                      ].map((fact) => (
+                        <li
+                          key={fact}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#05FF85]/15 px-3 py-1 text-[13px] font-semibold text-[#0C1013]"
+                        >
+                          <span aria-hidden>✓</span>
+                          {fact}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
 
                   <h3 className="font-heading mt-5 text-[14px] font-bold tracking-[-0.01em] text-[#0C1013] sm:text-[18px]">
                     {variant === "industries"
@@ -101,6 +141,7 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
                     <span className="size-1.5 rounded-full bg-[#05FF85]" />
                     Takes under a minute
                   </p>
+
                 </div>
               </section>
             </div>
@@ -207,15 +248,15 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
         </ScrollReveal>
       </section>
 
+      {variant === "industries" ? <CaseStudies className="bg-white" /> : null}
+
       {variant === "industries" ? <IndustriesSection /> : <SoftwareSection />}
 
-      <HowItWorks className="bg-white" />
-
-      {variant === "industries" ? <ServiceCards /> : null}
+      <HowItWorks className="bg-white" detailed={variant === "industries"} />
 
       <BuildCta />
 
-      <CaseStudies className="bg-white" />
+      {variant === "industries" ? null : <CaseStudies className="bg-white" />}
 
       <OurWork path={variant === "industries" ? "/industries" : "/custom-software-development"} />
 

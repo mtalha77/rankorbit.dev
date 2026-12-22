@@ -120,3 +120,83 @@ html.csd-brand .csd-root .csd-nav-link[aria-current] {
 html.csd-brand .csd-root .csd-nav-link-label {
   color: inherit;
 }
+
+/* ---- Contrast fixes after the dark theme (22 Dec 2026) ---- */
+
+/* Tags and badges on a translucent green fill: light green text instead of dark */
+html.csd-brand .csd-root [class*="bg-[#05FF85]/"]:not([data-light], [data-light] *),
+html.csd-brand .csd-root [class*="bg-[#05FF85]/"]:not([data-light], [data-light] *) [class*="text-[#0C1013]"] {
+  color: #b9ffdc;
+}
+
+/* The dark wordmark becomes the light one wherever it sits on a dark surface */
+html.csd-brand .csd-root img[src*="logo-mark.png"] {
+  content: url("/custom-software/logo-mark-light.png");
+}
+
+/* Client logos drawn for a white tile keep their white tile */
+html.csd-brand .csd-root span[class*="bg-white"][class*="rounded-lg"]:has(> img) {
+  background-color: #fff;
+}
+
+/* Secondary pill buttons were dark on dark: give them an outline */
+html.csd-brand .csd-root :is(button, a)[class*="bg-white"][class*="rounded-full"]:not([data-light] *) {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+html.csd-brand .csd-root :is(button, a)[class*="bg-white"][class*="rounded-full"]:not([data-light] *):hover {
+  background-color: #05ff85;
+  border-color: #05ff85;
+  color: #0c1013;
+}
+
+/* Selected FAQ tab pill */
+html.csd-brand .csd-root #faqs :is(span, div)[class*="bg-[#0C1013]"] {
+  background-color: rgba(5, 255, 133, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(5, 255, 133, 0.55);
+}
+
+
+/* Small supporting text: one step brighter for readability on dark */
+html.csd-brand .csd-root [class*="text-[#555555]"]:not([data-light], [data-light] *) {
+  color: #b4b4bd;
+}
+
+/* Text-only client logos in dark brand colours */
+html.csd-brand .csd-root [class*="text-[#266069]"]:not([data-light], [data-light] *) {
+  color: #7fd6e0;
+}
+
+/* ---- Readability pass (22 Dec 2026): larger body text on the dark theme ---- */
+html.csd-brand .csd-root [class*="text-[10px]"]:not([class*="sm:text-["], [data-light], [data-light] *) { font-size: 12px; }
+html.csd-brand .csd-root [class*="text-[11px]"]:not([class*="sm:text-["], [data-light], [data-light] *) { font-size: 13px; }
+html.csd-brand .csd-root [class*="text-[12px]"]:not([class*="sm:text-["], [data-light], [data-light] *) { font-size: 14px; }
+html.csd-brand .csd-root [class*="text-[13px]"]:not([class*="sm:text-["], [data-light], [data-light] *) { font-size: 15.5px; }
+html.csd-brand .csd-root [class*="text-[14px]"]:not([class*="sm:text-["], [data-light], [data-light] *) { font-size: 16.5px; }
+html.csd-brand .csd-root [class*="text-[15px]"]:not([class*="sm:text-["], [data-light], [data-light] *) { font-size: 17.5px; }
+html.csd-brand .csd-root [class*="text-[16px]"]:not([class*="sm:text-["], [data-light], [data-light] *) { font-size: 18px; }
+@media (min-width: 640px) {
+  html.csd-brand .csd-root [class*="sm:text-[11px]"]:not([data-light] *) { font-size: 13px; }
+  html.csd-brand .csd-root [class*="sm:text-[14px]"]:not([data-light] *) { font-size: 16px; }
+  html.csd-brand .csd-root [class*="sm:text-[15px]"]:not([data-light] *) { font-size: 17px; }
+  html.csd-brand .csd-root [class*="sm:text-[16px]"]:not([data-light] *) { font-size: 18px; }
+  html.csd-brand .csd-root [class*="sm:text-[17px]"]:not([data-light] *) { font-size: 19px; }
+}
+/* Grey supporting text reads as near-white on the dark canvas */
+html.csd-brand .csd-root [class*="text-[#555555]"]:not([data-light], [data-light] *) {
+  color: #d1d1d8;
+}
+
+/* Credential badges (ISO, BBB, Chamber, Upwork) sit on a white tile so dark artwork stays readable */
+html.csd-brand .csd-root #brands img {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 6px;
+  box-sizing: content-box;
+}
+
+/* Trust facts by the booking form */
+html.csd-brand .csd-root #book [class*="bg-[#05FF85]/15"] {
+  color: #d6ffe9;
+}
