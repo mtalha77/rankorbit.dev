@@ -15,7 +15,11 @@ import { LandingScroll } from "@/components/custom-software/landing-scroll";
 import { ScrollReveal } from "@/components/custom-software/scroll-reveal";
 import { WhyRankOrbit } from "@/components/custom-software/why-rankorbit";
 
-const SHIPPED_FOR = ["Brello Health", "Snatched", "Teledental", "Caro Health", "Quatta"] as const;
+const SHIPPED_LOGOS = [
+  { name: "Brello Health", src: "/client-logos/brello.png", width: 924, height: 271, className: "h-6 sm:h-7" },
+  { name: "Snatched", src: "/client-logos/snatched.png", width: 400, height: 70, className: "h-5 sm:h-6" },
+] as const;
+const SHIPPED_FOR = ["Teledental", "Caro Health", "Quatta"] as const;
 const TRUST_FACTS = [
   "ISO 27001 certified",
   "BAA signed on request",
@@ -57,6 +61,21 @@ function IndustriesHero() {
             <li className="text-[12px] font-semibold tracking-[0.16em] text-[#555555] uppercase">
               Shipped for
             </li>
+            {SHIPPED_LOGOS.map((logo) => (
+              <li
+                key={logo.name}
+                data-light
+                className="flex items-center rounded-xl bg-white px-3.5 py-2 shadow-[0_6px_18px_-12px_rgba(12,16,19,0.5)] ring-1 ring-[#0C1013]/10"
+              >
+                <Image
+                  src={logo.src}
+                  alt={logo.name}
+                  width={logo.width}
+                  height={logo.height}
+                  className={`w-auto ${logo.className}`}
+                />
+              </li>
+            ))}
             {SHIPPED_FOR.map((name) => (
               <li key={name} className="font-heading text-[17px] font-bold text-[#0C1013] sm:text-[20px]">
                 {name}

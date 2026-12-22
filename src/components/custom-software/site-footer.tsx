@@ -46,7 +46,7 @@ export function SiteFooter() {
           <Link href="/privacy" className="text-white/50 transition hover:text-[#05FF85]">Privacy</Link>
           <Link href="/terms" className="text-white/50 transition hover:text-[#05FF85]">Terms</Link>
         </p>
-        <p className="mt-8 text-[13px] text-white/50">© {year} RankOrbit. All rights reserved.</p>
+        <p className="mt-8 text-[13px] text-white/50">© {year} Rank Orbit Dev. All rights reserved.</p>
       </ScrollReveal>
     </footer>
   );
