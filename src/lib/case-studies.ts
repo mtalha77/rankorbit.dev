@@ -33,7 +33,7 @@ export type CaseStudy = {
   phones?: CaseStudyImage[];
   glance: { label: string; value: string; href?: string }[];
   sections: CaseStudySection[];
-  quote?: { text: string; name: string; role: string; href?: string };
+  quote?: { text: string; name: string; role: string; href?: string; logo?: { src: string; alt: string; width: number; height: number } };
   sources?: CaseStudyLink[];
 };
 
@@ -257,6 +257,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       text: "It went beyond basic telehealth. Referrals, analytics, and payments all sit in one product our team can actually use.",
       name: "Kevin",
       role: "Caro Health",
+      logo: { src: "/client-logos/caro-health.png", alt: "Caro Health", width: 338, height: 74 },
     },
     sources: [{ label: "mycarohealth.com", href: "https://mycarohealth.com" }],
   },
