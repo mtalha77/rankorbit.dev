@@ -116,16 +116,8 @@ export function IndustriesSection() {
         </ScrollReveal>
         <ScrollReveal delay={0.08}>
           <h2 className="mx-auto mt-3 max-w-5xl text-center font-heading text-[26px] leading-[1.28] font-black tracking-[-0.02em] [word-spacing:0.07em] text-[#0C1013] sm:text-[44px] sm:leading-[1.22]">
-            Turn your ideas into real software built by engineers who already know
-            your industry.
+            Software for the industry you work in.
           </h2>
-        </ScrollReveal>
-        <ScrollReveal delay={0.14}>
-          <p className="mx-auto mt-5 max-w-2xl text-center text-[16px] leading-[1.55] text-[#555555] sm:text-[17px]">
-            You shouldn&apos;t have to spend weeks teaching developers how your
-            business works. We bring proven experience and turn your ideas into
-            private software you own.
-          </p>
         </ScrollReveal>
 
         <ScrollRevealStagger
@@ -136,7 +128,7 @@ export function IndustriesSection() {
           <ScrollRevealItem className="min-w-0 lg:col-span-7" y={40} scale={0.96}>
             <Card
               tone="bg-[#F5F7F6]"
-              className="h-full min-w-0 overflow-hidden lg:min-h-[520px]"
+              className="h-full min-w-0 overflow-hidden lg:min-h-[440px]"
               onClick={() => startIndustry("Healthcare & Telehealth")}
             >
               <div className="grid h-full min-w-0 gap-6 lg:grid-cols-[minmax(210px,250px)_minmax(0,1fr)]">
@@ -146,14 +138,12 @@ export function IndustriesSection() {
                     <br /> Telehealth
                   </Title>
                   <Copy>
-                    Custom, private healthcare platforms that unify your
-                    operations into one secure system.
+                    Telehealth brands, patient portals and clinic systems.
                   </Copy>
                   <ul className="mt-4 space-y-2.5">
                     {[
                       "Built for HIPAA requirements, with encrypted data",
-                      "Eliminates fragmented tools & record errors",
-                      "Complete software ownership with zero recurring fees",
+                      "You own the software, with no recurring licence fees",
                     ].map((item) => (
                       <li
                         key={item}
@@ -175,13 +165,12 @@ export function IndustriesSection() {
           <ScrollRevealItem className="lg:col-span-5" y={40} scale={0.96}>
             <Card
               tone="bg-[#F5F7F6]"
-              className="h-full lg:min-h-[520px]"
+              className="h-full lg:min-h-[440px]"
               onClick={() => startIndustry("Hospitality & Real estate")}
             >
               <Title>Hospitality &amp; Real estate</Title>
               <Copy>
-                Private platforms combining automated work-order dispatch, lease
-                tracking, and direct payments with zero recurring software fees.
+                Booking, work orders, leases and direct payments in one platform.
               </Copy>
               <ScopeMock industry="Hospitality & Real estate" className="mt-5" />
             </Card>
@@ -193,12 +182,10 @@ export function IndustriesSection() {
               className="h-full"
               onClick={() => startIndustry("Coaching Web & Apps")}
             >
-              <div className="lg:min-h-[120px]">
+              <div className="lg:min-h-[84px]">
                 <Title>Coaching Web &amp; Apps</Title>
                 <Copy>
-                  Branded web &amp; mobile coaching platforms that replace 4–5
-                  disconnected SaaS subscriptions with one premium client
-                  experience app you own.
+                  One branded web and mobile app in place of 4 to 5 separate subscriptions.
                 </Copy>
               </div>
               <ScopeMock industry="Coaching Web & Apps" className="mt-5" />
@@ -211,12 +198,10 @@ export function IndustriesSection() {
               className="h-full"
               onClick={() => startIndustry("Custom Platforms & Marketplaces")}
             >
-              <div className="lg:min-h-[120px]">
+              <div className="lg:min-h-[84px]">
                 <Title>Custom Platforms &amp; Marketplaces</Title>
                 <Copy>
-                  Custom multi-sided marketplaces and custom platforms built
-                  around your idea with seamless user experience matching and
-                  rich features.
+                  Multi-sided marketplaces and custom platforms built around your idea.
                 </Copy>
               </div>
               <ProjectMock slug="task" name="TASK" className="mt-5" />
@@ -229,15 +214,13 @@ export function IndustriesSection() {
               className="h-full text-white"
               onClick={() => startIndustry("Something Else")}
             >
-              <div className="lg:min-h-[120px]">
+              <div className="lg:min-h-[84px]">
                 <Title>
                   <span className="text-white">Have a Unique Idea?</span>
                 </Title>
                 <Copy>
                   <span className="text-white/70">
-                    Stop letting your great ideas stay stuck in a notebook. We
-                    turn your concept into real software with 100% IP ownership
-                    in your repository from day one.
+                    We turn your concept into working software, with the code in your repository from day one.
                   </span>
                 </Copy>
               </div>

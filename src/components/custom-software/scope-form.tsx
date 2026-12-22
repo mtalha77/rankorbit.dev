@@ -27,6 +27,8 @@ import { csdScopeFieldClass as fieldClass } from "@/lib/design/classes";
 import { builderFor, featureSummary, INDUSTRY_BUILDER } from "@/lib/industry-builder";
 import { ProductPreview } from "@/components/custom-software/product-preview";
 
+const ROLE_OPTIONS = ["I am the decision maker", "Someone else decides"] as const;
+
 const emptyForm = {
   firstName: "",
   lastName: "",
@@ -118,14 +120,15 @@ export function ScopeFormProvider({
   const [industry, setIndustry] = useState("");
   const [service, setService] = useState("");
   const [budget, setBudget] = useState("");
+  const [role, setRole] = useState("");
   /** Feature ids picked in the industries builder, newest first. */
   const [features, setFeatures] = useState<string[]>([]);
   const [tried, setTried] = useState(false);
   const isIndustries = pathname.startsWith("/industries");
   const isRescue = pathname.startsWith("/vibe-code-rescue");
-  const totalSteps = isIndustries ? 4 : 3;
+  const totalSteps = 3;
   const stepKind: StepKind = isIndustries
-    ? (["industry", "service", "budget", "contact"] as const)[step - 1] ?? "industry"
+    ? (["industry", "service", "contact"] as const)[step - 1] ?? "industry"
     : (["service", "budget", "contact"] as const)[step - 1] ?? "service";
   const serviceOptions = isIndustries
     ? servicesForIndustry(industry)
@@ -209,6 +212,7 @@ export function ScopeFormProvider({
     setIndustry(normalizeIndustry(opts.industry || ""));
     setService(opts.service?.trim() || "");
     setBudget("");
+    setRole("");
     setFeatures([]);
     setTried(false);
     setOpen(true);
@@ -239,7 +243,8 @@ export function ScopeFormProvider({
     lastName: !form.lastName.trim(),
     email: !form.email.trim(),
     phone: !form.phone.trim(),
-    project: !form.project.trim(),
+    // On /industries the notes are optional: the picks already describe the project.
+    project: !isIndustries && !form.project.trim(),
   };
 
   const bookCall = () => {
@@ -255,7 +260,11 @@ export function ScopeFormProvider({
       email: form.email.trim(),
       phone: form.phone.trim(),
       company: form.company.trim(),
-      project: [form.project.trim(), isIndustries ? featureSummary(industry, features) : ""]
+      project: [
+        form.project.trim(),
+        isIndustries ? featureSummary(industry, features) : "",
+        isIndustries && role ? `Role: ${role}.` : "",
+      ]
         .filter(Boolean)
         .join("\n\n"),
       source: leadSource,
@@ -381,7 +390,20 @@ export function ScopeFormProvider({
                     </>
                   ) : stepKind === "service" && builder ? (
                     <>
-                      <p className="mt-6 text-[12px] font-semibold tracking-[0.14em] text-[#049B56] uppercase">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#05C46C]/40 bg-[#05FF85]/15 px-4 py-3">
+                        <p className="text-[14px] font-medium text-[#0C1013]">
+                          Short on time? Skip the questions.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => changeStep(totalSteps as Step)}
+                          className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#0C1013] px-4 text-[14px] font-semibold text-white transition hover:bg-[#05FF85] hover:text-[#0C1013]"
+                        >
+                          Just book my call
+                          <ArrowRight />
+                        </button>
+                      </div>
+                      <p className="mt-5 text-[12px] font-semibold tracking-[0.14em] text-[#049B56] uppercase">
                         {industry}
                       </p>
                       <h3 className="font-heading mt-1 text-[16px] font-bold tracking-[-0.01em] text-[#0C1013] sm:text-[19px]">
@@ -590,6 +612,30 @@ export function ScopeFormProvider({
                           ) : null}
                         </p>
                       ) : null}
+                      {isIndustries ? (
+                        <fieldset className="mb-4">
+                          <legend className="text-[13px] font-medium text-[#0C1013] sm:text-[15px]">
+                            Who decides on this project?
+                          </legend>
+                          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {ROLE_OPTIONS.map((option) => (
+                              <button
+                                key={option}
+                                type="button"
+                                aria-pressed={role === option}
+                                onClick={() => setRole(option)}
+                                className={`cursor-pointer rounded-[12px] border px-3.5 py-2.5 text-left text-[14px] font-medium text-[#0C1013] transition ${
+                                  role === option
+                                    ? "border-[#05C46C] bg-[#05FF85]/15"
+                                    : "border-[#0C1013]/15 bg-white hover:border-[#0C1013]"
+                                }`}
+                              >
+                                {option}
+                              </button>
+                            ))}
+                          </div>
+                        </fieldset>
+                      ) : null}
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <label className="block text-[13px] font-medium text-[#0C1013] sm:text-[15px]">
                           First name
@@ -647,6 +693,24 @@ export function ScopeFormProvider({
                         </label>
                       </div>
 
+                      {isIndustries ? (
+                        <label className="mt-4 block text-[13px] font-medium text-[#0C1013] sm:text-[15px]">
+                          Budget{" "}
+                          <span className="font-normal text-[#555555]">optional</span>
+                          <select
+                            value={budget}
+                            onChange={(event) => setBudget(event.target.value)}
+                            className={`${fieldClass} mt-2`}
+                          >
+                            <option value="">Not sure yet</option>
+                            {SCOPE_BUDGET_OPTIONS.map((label) => (
+                              <option key={label} value={label}>
+                                {label}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      ) : (
                       <label className="mt-4 block text-[13px] font-medium text-[#0C1013] sm:text-[15px]">
                         Company name{" "}
                         <span className="font-normal text-[#555555]">
@@ -662,17 +726,25 @@ export function ScopeFormProvider({
                           className={`${fieldClass} mt-2`}
                         />
                       </label>
+                      )}
 
                       <label className="mt-4 block text-[13px] font-medium text-[#0C1013] sm:text-[15px]">
-                        {projectFieldLabel}
+                        {isIndustries ? (
+                          <>
+                            Anything we should know?{" "}
+                            <span className="font-normal text-[#555555]">optional</span>
+                          </>
+                        ) : (
+                          projectFieldLabel
+                        )}
                         <textarea
                           value={form.project}
                           onChange={(event) =>
                             update("project", event.target.value)
                           }
                           placeholder={projectPlaceholder}
-                          rows={4}
-                          className={`${fieldClass} mt-2 h-auto min-h-[120px] resize-y py-3 ${invalid("project")}`}
+                          rows={isIndustries ? 2 : 4}
+                          className={`${fieldClass} mt-2 h-auto resize-y py-3 ${isIndustries ? "min-h-[72px]" : "min-h-[120px]"} ${invalid("project")}`}
                         />
                       </label>
 

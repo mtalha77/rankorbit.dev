@@ -19,6 +19,8 @@ export type StackTestimonial = {
   initials: string;
   /** Avatar fill (Figma). */
   avatarColor: string;
+  /** Where the review is published, when it is a verified third-party review. */
+  source?: { label: string; href: string };
 };
 
 const AVATAR_COLORS = [
@@ -32,6 +34,18 @@ const AVATAR_COLORS = [
 
 /** Full deck — scroll flips front card through each entry. */
 export const TESTIMONIAL_STACK: readonly StackTestimonial[] = [
+  {
+    id: "rickey",
+    name: "Rickey Jasper II",
+    role: "Co-Founder, ALTR HOUSE",
+    quote: "Rank Orbit Dev's project management is amazing.",
+    initials: "RJ",
+    avatarColor: AVATAR_COLORS[5],
+    source: {
+      label: "Verified Clutch review, 5.0 overall",
+      href: "https://clutch.co/profile/rank-orbit-dev",
+    },
+  },
   {
     id: "ed",
     name: "Dr. Ed",

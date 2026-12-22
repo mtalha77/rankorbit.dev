@@ -42,6 +42,17 @@ export function TestimonialCard({ item, className = "" }: TestimonialCardProps) 
             <p className="mt-1 font-sans text-sm font-medium leading-snug text-[#757472] dark:text-zinc-400 sm:text-[0.9375rem]">
               {item.role}
             </p>
+            {item.source ? (
+              <a
+                href={item.source.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1.5 inline-flex items-center gap-1.5 font-sans text-[13px] font-semibold text-[#049B56] underline-offset-4 hover:underline dark:text-[#05FF85]"
+              >
+                <span aria-hidden>★</span>
+                {item.source.label}
+              </a>
+            ) : null}
           </div>
         </div>
       </div>
