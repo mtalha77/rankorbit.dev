@@ -135,8 +135,7 @@ html.csd-brand .csd-root img[src*="logo-mark.png"] {
 }
 
 /* Client logos drawn for a white tile keep their white tile */
-html.csd-brand .csd-root [class*="bg-white"]:has(> img[src*="client-logos"]),
-html.csd-brand .csd-root [class*="bg-white"]:has(> span > img[src*="client-logos"]) {
+html.csd-brand .csd-root span[class*="bg-white"][class*="rounded-lg"]:has(> img) {
   background-color: #fff;
 }
 
