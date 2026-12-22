@@ -93,6 +93,12 @@ export function ScopeBookClient({ schedulerUrl }: { schedulerUrl: string }) {
       writeScopeLeadToStorage(synced);
       setLead(synced);
       setStatus("sent");
+      // Analytics: one event per saved lead, with the landing page only (no personal data).
+      (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
+        event: "generate_lead",
+        lead_source: synced.source ?? "",
+        lead_industry: synced.industry ?? "",
+      });
     }
 
     void run();

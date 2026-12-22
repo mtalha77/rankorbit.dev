@@ -8,7 +8,8 @@ export type ServiceSubPageSlug =
   | "node-js-development"
   | "react-native-development"
   | "python-development"
-  | "healthcare-software-development";
+  | "healthcare-software-development"
+  | "telehealth-app-development";
 
 export type ServiceCardItem = {
   title: string;

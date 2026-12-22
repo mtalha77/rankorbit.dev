@@ -148,6 +148,16 @@ export const SEO_ROUTES: readonly SeoRoute[] = [
     summary: "Healthcare software development: telehealth platforms, patient portals and clinic software built for HIPAA requirements.",
   },
   {
+    path: "/industries/telehealth-app-development",
+    segment: "service",
+    index: true,
+    inSitemap: true,
+    priority: 0.8,
+    changeFrequency: "monthly",
+    primaryKeyword: "telehealth app development company",
+    summary: "Telehealth app development: video visits, online clinics with provider review, and subscription care, built for HIPAA requirements.",
+  },
+  {
     path: "/python-development",
     segment: "stack",
     index: true,
