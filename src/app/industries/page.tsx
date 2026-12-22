@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
-import { breadcrumbSchema, organizationSchema, serviceSchema } from "@/lib/seo/schema";
+import { breadcrumbSchema, faqSchema, organizationSchema, serviceSchema } from "@/lib/seo/schema";
+import { landingFaqItems } from "@/lib/landing-faqs";
 import { LandingPage } from "@/components/custom-software/landing-page";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ const schemas = [
     { name: "Home", path: "/" },
     { name: "Industries", path: "/industries" },
   ]),
+  faqSchema(landingFaqItems({ startingPrice: true })),
 ];
 
 export default function IndustriesPage() {
