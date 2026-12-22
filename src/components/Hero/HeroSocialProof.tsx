@@ -56,12 +56,12 @@ export function HeroSocialProof() {
       <div className="flex flex-col items-start gap-0.5">
         <div className="flex items-center gap-1.5">
           <span className="font-sans text-[16px] font-semibold tracking-[-0.01em] text-white sm:text-[18px]">
-            4.9/5
+            5.0
           </span>
           <Stars />
         </div>
         <p className="font-sans text-[14px] font-medium tracking-[-0.01em] text-white/75 sm:text-[15px] md:text-[16px]">
-          Trusted by 500+ Users
+          5-star rating on Clutch
         </p>
       </div>
     </div>
