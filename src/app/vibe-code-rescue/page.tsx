@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
-import { breadcrumbSchema, organizationSchema, serviceSchema } from "@/lib/seo/schema";
+import { breadcrumbSchema, faqSchema, organizationSchema, serviceSchema } from "@/lib/seo/schema";
+import { rescueFaqItems } from "@/lib/landing-faqs";
 import Image from "next/image";
 import { CaseStudies } from "@/components/custom-software/case-studies";
 import { Faqs } from "@/components/custom-software/faqs";
@@ -32,6 +33,7 @@ const schemas = [
     { name: "Home", path: "/" },
     { name: "Vibe Code Rescue", path: "/vibe-code-rescue" },
   ]),
+  faqSchema(rescueFaqItems()),
 ];
 
 export default function VibeCodeRescuePage() {
@@ -135,13 +137,13 @@ export default function VibeCodeRescuePage() {
 
       <VibeRescueHowItWorks className="bg-white" />
 
-      <VibeRescueCta />
-
       <CaseStudies className="bg-white" />
 
       <WhyRankOrbit className="bg-[#E9EEF3]" />
 
       <Faqs variant="rescue" />
+
+      <VibeRescueCta />
 
       <SiteFooter />
     </LandingScroll>

@@ -1,3 +1,4 @@
+import { ClutchProof } from "@/components/custom-software/clutch-proof";
 import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
@@ -73,14 +74,7 @@ export default function HireDevelopersPage() {
                 We provide you with experienced Software developers, exactly when
                 you need them. Highly responsive and in your timezone.
               </p>
-
-              <Image
-                src="/custom-software/clutch_section_1761763524.svg"
-                alt="Clutch 4.9 out of 5 from 62 client reviews"
-                width={276}
-                height={38}
-                className="mt-5 h-7 w-auto sm:mt-6 sm:h-9"
-              />
+              <ClutchProof onDark className="mt-6 border-l-2 border-[#05FF85] pl-4" />
             </div>
 
             <div className="relative w-full max-w-[440px] justify-self-center lg:max-w-none lg:justify-self-stretch">

@@ -334,7 +334,7 @@ export function VibeRescueServices() {
 
         <ScrollReveal delay={0.1} className="mt-8 flex justify-center">
           <OpenConnectButton className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#0C1013] px-6 text-[15px] font-medium text-white transition hover:bg-[#05FF85] hover:text-[#0C1013]">
-            Talk through what&apos;s broken
+            Book a call
             <svg viewBox="0 0 20 20" className="size-4" aria-hidden>
               <path
                 d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"
