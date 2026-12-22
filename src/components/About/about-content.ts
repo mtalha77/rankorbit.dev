@@ -29,7 +29,7 @@ export const ABOUT_CARDS: readonly AboutCard[] = [
     id: "products",
     variant: "surface",
     tags: ABOUT_PRODUCT_TAGS,
-    label: "Digital Products Delivered",
+    label: "Flagship Platforms Delivered",
     value: "25+",
     description: "Products designed to keep up as your business scales.",
   },
