@@ -154,6 +154,8 @@ export type FormEmailInput = {
   visitor: { name: string; email: string };
   /** Everything the visitor filled in, in the order to show it. */
   rows: DetailRow[];
+  /** Shown to the team only, after `rows` (e.g. technology choices). */
+  teamOnlyRows?: DetailRow[];
   visitorSubject: string;
   visitorHeading: string;
   visitorIntro: string;
@@ -167,6 +169,9 @@ export type FormEmailInput = {
 export function buildFormEmails(input: FormEmailInput) {
   const details = detailsTableHtml(input.rows);
   const detailsPlain = detailsText(input.rows);
+  const teamRows = [...input.rows, ...(input.teamOnlyRows || [])];
+  const teamDetails = detailsTableHtml(teamRows);
+  const teamDetailsPlain = detailsText(teamRows);
 
   const visitorHtml = emailShell({
     title: input.visitorSubject,
@@ -205,8 +210,8 @@ export function buildFormEmails(input: FormEmailInput) {
     ribbon: input.form,
     badge: "New submission",
     heading: input.visitor.name || input.visitor.email,
-    intro: `Submitted on rankorbit.dev${input.source}. The visitor received a confirmation with the same details.`,
-    blocks: [details, input.extraHtml || ""],
+    intro: `Submitted on rankorbit.dev${input.source}. The visitor received a confirmation of what they sent.`,
+    blocks: [teamDetails, input.extraHtml || ""],
     cta: {
       href: `mailto:${encodeURIComponent(input.visitor.email)}`,
       label: `Reply to ${input.visitor.name || "the visitor"}`,
@@ -216,7 +221,7 @@ export function buildFormEmails(input: FormEmailInput) {
   const teamText = [
     `New ${input.form} submission on rankorbit.dev${input.source}`,
     "",
-    detailsPlain,
+    teamDetailsPlain,
     input.extraText ? `\n${input.extraText}` : "",
   ].join("\n");
 

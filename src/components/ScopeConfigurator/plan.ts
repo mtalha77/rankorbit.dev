@@ -194,7 +194,8 @@ export function buildPlan(state: ConfigState) {
 }
 
 /** Plain-text version of the plan, used for copy, email and the CRM note. */
-export function planText(state: ConfigState) {
+/** `withStack: false` keeps the text about the product only (used in emails to visitors). */
+export function planText(state: ConfigState, withStack = true) {
   const plan = buildPlan(state);
   if (!plan) return "";
   const label = (f: Feature) => featureLabel(plan.type, f);
@@ -215,15 +216,17 @@ export function planText(state: ConfigState) {
   lines.push("");
   lines.push("Stages:");
   for (const phase of plan.timeline.phases) lines.push(`- ${phase.r}: ${PHASE_LABEL[phase.l] ?? phase.l}`);
-  lines.push("");
-  lines.push("Recommended tech stack:");
-  for (const key of Object.keys(plan.stack) as (keyof StackResult)[]) {
-    const item = plan.stack[key];
-    if (item) lines.push(`- ${STACK_CATS[key]}: ${item.v}`);
-  }
-  if (plan.arch.warnings[0]) {
+  if (withStack) {
     lines.push("");
-    lines.push(`Decide early: ${plan.arch.warnings[0]}`);
+    lines.push("Recommended tech stack:");
+    for (const key of Object.keys(plan.stack) as (keyof StackResult)[]) {
+      const item = plan.stack[key];
+      if (item) lines.push(`- ${STACK_CATS[key]}: ${item.v}`);
+    }
+    if (plan.arch.warnings[0]) {
+      lines.push("");
+      lines.push(`Decide early: ${plan.arch.warnings[0]}`);
+    }
   }
   return lines.join("\n");
 }

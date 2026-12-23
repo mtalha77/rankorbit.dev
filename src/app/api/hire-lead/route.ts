@@ -52,9 +52,9 @@ export async function POST(request: Request) {
           ["Team size", lead.headcount],
           ["Engagement length", lead.duration],
           ["Monthly budget", lead.budget],
-          ["Technologies", lead.technologies.join(", ")],
           ["How we can help", lead.message],
         ],
+        teamOnlyRows: [["Technologies", lead.technologies.join(", ")]],
         visitorSubject: "We received your request | Rank Orbit Dev",
         visitorHeading: `Thanks, ${lead.name.trim().split(/\s+/)[0]}`,
         visitorIntro:

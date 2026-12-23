@@ -106,8 +106,8 @@ function planHtml(
   ${section(plan.later.length ? `Launch first, about ${plan.firstWeeks} weeks` : "Launch scope", list(plan.first.map(label)))}
   ${plan.later.length ? section("Add after launch", list(plan.later.map(label))) : ""}
   ${section("How the weeks are spent", list(plan.timeline.phases.map((p) => `${p.r}: ${PHASE_LABEL[p.l] ?? p.l}`)))}
-  ${section("Recommended tech stack", `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${stackRows}</table>`)}
-  ${plan.arch.warnings[0] ? section("Decide this early", `<p style="margin:0;${FONT}font-size:14px;line-height:1.55;color:#0C1013;">${escapeHtml(plan.arch.warnings[0])}</p>`) : ""}
+  ${forVisitor ? "" : section("Recommended tech stack", `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${stackRows}</table>`)}
+  ${!forVisitor && plan.arch.warnings[0] ? section("Decide this early", `<p style="margin:0;${FONT}font-size:14px;line-height:1.55;color:#0C1013;">${escapeHtml(plan.arch.warnings[0])}</p>`) : ""}
   <tr><td style="padding:24px 28px 30px;">
     <a href="https://rankorbit.dev/book" style="display:inline-block;background:#04E885;color:#0C1013;${FONT}font-size:14px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;">Book a call about this plan</a>
   </td></tr>
@@ -147,7 +147,7 @@ export async function POST(request: Request) {
         replyTo: REPLY_TO,
         subject: `Your ${product} plan from Rank Orbit Dev`,
         html: planHtml(state, `${firstName}, here is your plan`, "This is the plan you built on our scope tool. Share it with your team, and book a call when you want it turned into a written scope.", { firstName, email }, true),
-        text: `${firstName}, here is the plan you built on rankorbit.dev/scope.\n\nYour details\nName: ${firstName}\nEmail: ${email}\n\n${text}\n\nBook a call: https://rankorbit.dev/book\n\n${contactBlockText()}\n\nRank Orbit Dev`,
+        text: `${firstName}, here is the plan you built on rankorbit.dev/scope.\n\nYour details\nName: ${firstName}\nEmail: ${email}\n\n${planText(state, false)}\n\nBook a call: https://rankorbit.dev/book\n\n${contactBlockText()}\n\nRank Orbit Dev`,
       }),
       resend.emails.send({
         from,
