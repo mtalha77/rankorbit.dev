@@ -444,7 +444,7 @@ export function ScopeConfigurator() {
                       ) : (
                         <Icon className="size-4 shrink-0 text-[#94928E]" strokeWidth={1.8} />
                       )}
-                      <span className="min-w-0 flex-1 truncate text-[13px]">{t}</span>
+                      <span className="min-w-0 flex-1 text-[13px] leading-[1.2]">{t}</span>
                       {add > 0 ? (
                         <span className="shrink-0 font-sans text-[11px] font-semibold text-[#94928E]">+{add} wk</span>
                       ) : null}

@@ -236,7 +236,7 @@ function MarketplaceSketch({ has }: { has: Has }) {
         </div>
         <div className="flex min-h-0 flex-1 gap-[0.7em] p-[0.8em]">
           <div className={`grid min-w-0 flex-1 content-start gap-[0.6em] ${map ? "grid-cols-2" : "grid-cols-3"}`}>
-            {(map ? [0, 1, 2, 3] : [0, 1, 2, 3, 4, 5]).map((i) => (
+            {[0, 1, 2, 3, 4, 5].map((i) => (
               <div key={i} className="overflow-hidden rounded-[0.6em] border border-zinc-200 bg-white">
                 <div className={`relative h-[3.2em] bg-gradient-to-br ${TILE[i]}`}>
                   {i === 0 && has("ai_feat") ? (
@@ -404,7 +404,7 @@ function MobileSketch({ has }: { has: Has }) {
   const main: Feature | "detail" =
     (["video", "chat", "booking", "maps"] as Feature[]).find((f) => has(f)) ?? "detail";
   return (
-    <div className="flex items-end justify-center gap-[1.4em]">
+    <div className="flex items-end justify-center gap-[1.4em]" style={{ fontSize: "0.86em" }}>
       <Show when={has("admin")} className="w-[36%] self-center">
         <Browser url="admin.yourapp.com">
           <div className="flex h-full flex-col gap-[0.5em] p-[0.7em]">
@@ -425,7 +425,7 @@ function MobileSketch({ has }: { has: Has }) {
       </Show>
 
       {/* Home */}
-      <Phone className="w-[21%]">
+      <Phone className="w-[23%]">
         <Show when={has("notifications")}>
           <div className="mb-[0.5em] rounded-[0.6em] bg-[#0C1013] px-[0.6em] py-[0.4em]">
             <span className="block text-[0.58em] font-semibold text-white">Your order is on the way</span>
@@ -454,7 +454,7 @@ function MobileSketch({ has }: { has: Has }) {
       </Phone>
 
       {/* Main feature screen */}
-      <Phone className="w-[24%]">
+      <Phone className="w-[26%]">
         {main === "video" ? (
           <div className="relative -mx-[0.8em] -mt-[1.9em] flex flex-1 flex-col justify-end bg-gradient-to-b from-[#1d3a2c] to-[#0C1013] p-[0.8em]">
             <span className="absolute top-[2.4em] right-[0.8em] block h-[3.6em] w-[2.6em] rounded-[0.5em] bg-white/20" />
@@ -522,7 +522,7 @@ function MobileSketch({ has }: { has: Has }) {
       </Phone>
 
       {/* Account */}
-      <Phone className="w-[21%]">
+      <Phone className="w-[23%]">
         {has("auth") ? (
           <div className="flex items-center gap-[0.5em]">
             <Avatar />
@@ -655,7 +655,7 @@ function AutomationSketch({ has }: { has: Has }) {
             <Avatar c="bg-[#FFCB8A]" />
           </Show>
         </div>
-        <div className="flex flex-wrap items-center gap-y-[0.6em]">
+        <div className="flex flex-1 flex-wrap content-center items-center gap-y-[0.8em]">
           {nodes.map((n, i) => (
             <motion.div key={n.t} layout className="flex items-center">
               {i > 0 ? <span className="block h-[0.12em] w-[1.2em] bg-[#0C1013]/40" /> : null}
@@ -666,7 +666,7 @@ function AutomationSketch({ has }: { has: Has }) {
             </motion.div>
           ))}
         </div>
-        <div className="mt-auto grid grid-cols-[1.6fr_1fr] gap-[0.6em]">
+        <div className="grid grid-cols-[1.6fr_1fr] gap-[0.6em]">
           <Card>
             <T>{has("admin") ? "Run history" : "Last run"}</T>
             {(has("admin") ? [0, 1, 2] : [0]).map((i) => (
@@ -799,6 +799,10 @@ function DesktopSketch({ has }: { has: Has }) {
             {[96, 90, 94, 60].map((w) => (
               <Line key={w} w={`${w}%`} />
             ))}
+            <T className="mt-[0.3em]">Highlights</T>
+            {[92, 85, 40].map((w) => (
+              <Line key={w} w={`${w}%`} />
+            ))}
             <Show when={has("analytics")}>
               <div className="w-[45%]">
                 <Bars />
@@ -863,12 +867,12 @@ function PortfolioSketch({ has }: { has: Has }) {
         </div>
         <div className="mt-[0.7em] flex min-h-0 flex-1 gap-[0.6em] px-[1.2em] pb-[0.9em]">
           <div className="grid min-w-0 flex-1 grid-cols-3 gap-[0.6em]">
-            {[0, 1, 3].map((i) => (
+            {[0, 1, 3].map((i, n) => (
               <div key={i} className={`relative overflow-hidden rounded-[0.6em] bg-gradient-to-br ${TILE[i]}`}>
                 <span className="absolute bottom-[0.5em] left-[0.5em] rounded-full bg-white/85 px-[0.6em] py-[0.15em] text-[0.58em] font-semibold text-[#0C1013]">
-                  {["Brand refresh", "Web launch", "Campaign"][i]}
+                  {["Brand refresh", "Web launch", "Campaign"][n]}
                 </span>
-                {i === 0 && has("payments") ? (
+                {n === 0 && has("payments") ? (
                   <span className="absolute top-[0.5em] right-[0.5em]">
                     <Pill tone="dark">Buy print · $40</Pill>
                   </span>
@@ -903,7 +907,7 @@ function PortfolioSketch({ has }: { has: Has }) {
 /** Small companion phone for web products that also get a mobile app. */
 function CompanionPhone({ type }: { type: BuildType }) {
   return (
-    <Phone className="w-full">
+    <Phone className="w-full [font-size:0.62em]">
       <T className="!text-[0.8em]">{type === "ecom" ? "YOURSTORE" : type === "ai" ? "✦ Your AI" : "Your app"}</T>
       <div className="mt-[0.5em] flex flex-col gap-[0.5em]">
         {[2, 4].map((i) => (
@@ -939,7 +943,7 @@ export function ScopeSketch({ type, feats }: { type: BuildType | null; feats: re
 
   return (
     <div data-light className="relative w-full" style={{ containerType: "inline-size" }} aria-hidden>
-      <div style={{ fontSize: "1.62cqw" }}>
+      <div style={{ fontSize: "2.3cqw" }}>
         {Sketch && type ? (
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
