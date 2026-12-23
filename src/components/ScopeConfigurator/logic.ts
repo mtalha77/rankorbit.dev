@@ -406,18 +406,41 @@ export function buildTimeline(S: ConfigState): { w: number; phases: Phase[] } {
   if (S.tl === "asap") w = Math.min(w, 7);
   w = Math.round(w);
 
-  const phases: Phase[] = [{ r: "Wk 1–2", l: "Architecture, design system, repo setup" }];
-  let c = 3;
-  if (f.includes("auth")) {
-    phases.push({ r: `Wk ${c}–${c + 1}`, l: "Auth, user management, onboarding flow" });
-    c += 2;
+  // Stages run back to back and always end on week `w`, so the stage list can
+  // never show a week beyond the estimate. Each stage has a preferred length;
+  // when the estimate is short, stages shrink (never below one week) and
+  // whatever is left over goes to the core build.
+  const stages: { l: string; len: number; flex?: boolean }[] = [
+    { l: "Architecture, design system, repo setup", len: 2 },
+  ];
+  if (f.includes("auth")) stages.push({ l: "Auth, user management, onboarding flow", len: 2 });
+  if (f.includes("payments")) stages.push({ l: "Stripe integration, webhook handlers", len: 1 });
+  stages.push({ l: "Core product feature build", len: 1, flex: true });
+  stages.push({ l: "QA, performance testing, deployment, handoff", len: 2 });
+
+  const total = () => stages.reduce((sum, stage) => sum + stage.len, 0);
+  // Too long for the estimate: trim sign-in first, then setup, then testing.
+  for (const label of [
+    "Auth, user management, onboarding flow",
+    "Architecture, design system, repo setup",
+    "QA, performance testing, deployment, handoff",
+  ]) {
+    const stage = stages.find((item) => item.l === label);
+    if (stage && total() > w && stage.len > 1) stage.len -= 1;
   }
-  if (f.includes("payments")) {
-    phases.push({ r: `Wk ${c}`, l: "Stripe integration, webhook handlers" });
-    c += 1;
+  // Still too long (only possible if the estimate is below one week per stage).
+  w = Math.max(w, total());
+  // Shorter than the estimate: the core build takes the remaining weeks.
+  const core = stages.find((item) => item.flex);
+  if (core) core.len += w - total();
+
+  const phases: Phase[] = [];
+  let start = 1;
+  for (const stage of stages) {
+    const end = start + stage.len - 1;
+    phases.push({ r: stage.len === 1 ? `Wk ${start}` : `Wk ${start}–${end}`, l: stage.l });
+    start = end + 1;
   }
-  phases.push({ r: `Wk ${c}–${Math.max(c + 1, w - 2)}`, l: "Core product feature build" });
-  phases.push({ r: `Wk ${w - 1}–${w}`, l: "QA, performance testing, deployment, handoff" });
   return { w, phases };
 }
 
