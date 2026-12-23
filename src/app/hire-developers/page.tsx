@@ -120,10 +120,10 @@ export default function HireDevelopersPage() {
               },
               {
                 src: "/upwork_logo.png",
-                alt: "Upwork agency",
+                alt: "Upwork Top Rated Plus",
                 width: 200,
                 height: 200,
-                title: "Agency profile",
+                title: "Top Rated Plus",
                 subtitle: "Upwork",
               },
             ].map((badge, index) => (
