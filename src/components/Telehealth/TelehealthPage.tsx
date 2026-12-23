@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { DeviceShowcase } from "@/components/CaseStudyStory/DeviceShowcase";
 import { ProductPreview } from "@/components/custom-software/product-preview";
+import { UpworkProof } from "@/components/custom-software/upwork-proof";
 import type { ServiceSubPageContent } from "@/components/DedicatedTeam/ServiceSubPage/types";
 import { Footer } from "@/components/Footer/Footer";
 import { getCaseStudy } from "@/lib/case-studies";
@@ -217,6 +218,7 @@ export function TelehealthPage({ content }: { content: ServiceSubPageContent }) 
                 </li>
               ))}
             </ul>
+            <UpworkProof onDark className="mt-6" />
           </div>
 
           <div className="relative mx-auto w-full max-w-[40rem]">

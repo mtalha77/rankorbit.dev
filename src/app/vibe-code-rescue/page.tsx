@@ -1,3 +1,4 @@
+import { UPWORK_AGENCY_URL, UPWORK_RANK_LINE, UPWORK_RANK_SOURCE } from "@/components/custom-software/upwork-proof";
 import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
@@ -85,7 +86,7 @@ export default function VibeCodeRescuePage() {
                 width: 200,
                 height: 200,
                 title: "Top Rated Plus",
-                subtitle: "Upwork",
+                subtitle: "Upwork · Top 1% in US",
               },
             ].map((badge, index) => (
               <div
@@ -95,10 +96,12 @@ export default function VibeCodeRescuePage() {
                 } ${index > 1 ? "border-t border-[#555555]/15 sm:border-t-0" : ""} sm:border-l-0`}
               >
                 {"title" in badge && badge.title ? (
-                  <div
-                    className="flex items-center gap-2.5"
-                    role="img"
-                    aria-label={badge.alt}
+                  <a
+                    href={UPWORK_AGENCY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${badge.alt}. ${UPWORK_RANK_LINE} (${UPWORK_RANK_SOURCE}). Opens our Upwork profile`}
+                    className="flex items-center gap-2.5 underline-offset-4 hover:underline"
                   >
                     <Image
                       src={badge.src}
@@ -115,7 +118,7 @@ export default function VibeCodeRescuePage() {
                         {badge.subtitle}
                       </p>
                     </div>
-                  </div>
+                  </a>
                 ) : (
                   <Image
                     src={badge.src}

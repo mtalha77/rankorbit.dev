@@ -1,3 +1,4 @@
+import { UPWORK_AGENCY_URL, UPWORK_RANK_LINE, UPWORK_RANK_SOURCE, UpworkProof } from "@/components/custom-software/upwork-proof";
 import { ClutchProof } from "@/components/custom-software/clutch-proof";
 import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
@@ -75,6 +76,7 @@ export default function HireDevelopersPage() {
                 you need them. Highly responsive, with working hours that overlap yours.
               </p>
               <ClutchProof onDark className="mt-6 border-l-2 border-[#05FF85] pl-4" />
+              <UpworkProof onDark className="mt-5" />
             </div>
 
             <div className="relative w-full max-w-[440px] justify-self-center lg:max-w-none lg:justify-self-stretch">
@@ -124,7 +126,7 @@ export default function HireDevelopersPage() {
                 width: 200,
                 height: 200,
                 title: "Top Rated Plus",
-                subtitle: "Upwork",
+                subtitle: "Upwork · Top 1% in US",
               },
             ].map((badge, index) => (
               <div
@@ -134,7 +136,13 @@ export default function HireDevelopersPage() {
                 } ${index > 1 ? "border-t border-[#555555]/15 sm:border-t-0" : ""} sm:border-l-0`}
               >
                 {"title" in badge && badge.title ? (
-                  <div className="flex items-center gap-2.5" role="img" aria-label={badge.alt}>
+                  <a
+                    href={UPWORK_AGENCY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${badge.alt}. ${UPWORK_RANK_LINE} (${UPWORK_RANK_SOURCE}). Opens our Upwork profile`}
+                    className="flex items-center gap-2.5 underline-offset-4 hover:underline"
+                  >
                     <Image
                       src={badge.src}
                       alt=""
@@ -150,7 +158,7 @@ export default function HireDevelopersPage() {
                         {badge.subtitle}
                       </p>
                     </div>
-                  </div>
+                  </a>
                 ) : (
                   <Image
                     src={badge.src}
