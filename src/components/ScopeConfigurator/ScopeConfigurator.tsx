@@ -261,8 +261,14 @@ export function ScopeConfigurator() {
       if (first.length >= 4) break;
       if (!first.includes(f)) first.push(f);
     }
-    const later = state.feats.filter((f) => !first.includes(f));
-    const firstWeeks = buildTimeline({ ...state, feats: first }).w;
+    let later = state.feats.filter((f) => !first.includes(f));
+    let firstWeeks = buildTimeline({ ...state, feats: first }).w;
+    // A split only helps when it saves real time. Otherwise everything ships in one launch.
+    if (timeline.w - firstWeeks < 2) {
+      first.push(...later);
+      later = [];
+      firstWeeks = timeline.w;
+    }
     const slug = closestSlug(state);
     const project = slug ? getProjectBySlug(slug) : null;
     const stat = slug ? CASE_STUDIES[slug]?.stats[0] : undefined;
@@ -452,7 +458,7 @@ export function ScopeConfigurator() {
                   </p>
                   <p className="mt-1 font-sans text-[13px] leading-snug text-[#52525C] dark:text-zinc-300">
                     {plan.later.length
-                      ? `Going live with the essentials first gets you real users ${plan.timeline.w - plan.firstWeeks > 0 ? `about ${plan.timeline.w - plan.firstWeeks} weeks sooner` : "sooner"}.`
+                      ? `Going live with the essentials first gets you real users about ${plan.timeline.w - plan.firstWeeks} weeks sooner.`
                       : "Nothing here needs to wait for a second phase."}
                   </p>
                   <p className="mt-3 font-sans text-[12px] font-semibold tracking-[0.1em] text-[#049B56] uppercase dark:text-[#05FF85]">
