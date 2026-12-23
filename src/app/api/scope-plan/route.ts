@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { REPLY_TO, contactBlockHtml, contactBlockText, detailsTableHtml, teamRecipients } from "@/lib/email/form-emails";
 import {
   PLATFORM_LABELS,
   STACK_CATS,
@@ -61,7 +62,13 @@ function list(items: string[]) {
     .join("")}</ul>`;
 }
 
-function planHtml(state: ConfigState, heading: string, intro: string) {
+function planHtml(
+  state: ConfigState,
+  heading: string,
+  intro: string,
+  who: { firstName: string; email: string },
+  forVisitor: boolean,
+) {
   const plan = buildPlan(state);
   if (!plan) return "";
   const label = (f: Feature) => featureLabel(plan.type, f);
@@ -94,15 +101,17 @@ function planHtml(state: ConfigState, heading: string, intro: string) {
     <p style="margin:0;${FONT}font-size:40px;line-height:1;font-weight:700;color:#0C1013;">${plan.timeline.w} <span style="font-size:16px;color:#6B7280;">weeks</span></p>
     <p style="margin:6px 0 0;${FONT}font-size:13px;color:#52525C;">Estimate for 2 dedicated developers. We confirm it in a written scope after one call.</p>
   </td></tr>
+  ${section(forVisitor ? "Your details" : "Requested by", detailsTableHtml([["Name", who.firstName], ["Email", who.email]]))}
   ${section("Your product", list(summary))}
   ${section(plan.later.length ? `Launch first, about ${plan.firstWeeks} weeks` : "Launch scope", list(plan.first.map(label)))}
   ${plan.later.length ? section("Add after launch", list(plan.later.map(label))) : ""}
   ${section("How the weeks are spent", list(plan.timeline.phases.map((p) => `${p.r}: ${PHASE_LABEL[p.l] ?? p.l}`)))}
-  ${section("Recommended tech stack", `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${stackRows}</table>`)}
-  ${plan.arch.warnings[0] ? section("Decide this early", `<p style="margin:0;${FONT}font-size:14px;line-height:1.55;color:#0C1013;">${escapeHtml(plan.arch.warnings[0])}</p>`) : ""}
+  ${forVisitor ? "" : section("Recommended tech stack", `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${stackRows}</table>`)}
+  ${!forVisitor && plan.arch.warnings[0] ? section("Decide this early", `<p style="margin:0;${FONT}font-size:14px;line-height:1.55;color:#0C1013;">${escapeHtml(plan.arch.warnings[0])}</p>`) : ""}
   <tr><td style="padding:24px 28px 30px;">
     <a href="https://rankorbit.dev/book" style="display:inline-block;background:#04E885;color:#0C1013;${FONT}font-size:14px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;">Book a call about this plan</a>
   </td></tr>
+  ${forVisitor ? `<tr><td style="padding:0 28px 28px;">${contactBlockHtml()}</td></tr>` : ""}
   <tr><td style="border-top:1px solid #E6E4DF;padding:16px 28px;background:#FAFAF8;${FONT}font-size:12px;line-height:1.5;color:#9CA3AF;">
     Rank Orbit Dev · You are receiving this because you asked for a copy of your plan on rankorbit.dev/scope. This is an estimate, not a quote.
   </td></tr>
@@ -123,8 +132,7 @@ export async function POST(request: Request) {
 
     const apiKey = process.env.RESEND_API_KEY?.trim();
     const from = process.env.RESEND_FROM_EMAIL?.trim();
-    const to = process.env.RESEND_TO_EMAIL?.trim();
-    if (!apiKey || !from || !to) {
+    if (!apiKey || !from) {
       return NextResponse.json({ error: "Email is not configured" }, { status: 500 });
     }
 
@@ -136,17 +144,17 @@ export async function POST(request: Request) {
       resend.emails.send({
         from,
         to: [email],
-        replyTo: "hello@rankorbit.dev",
+        replyTo: REPLY_TO,
         subject: `Your ${product} plan from Rank Orbit Dev`,
-        html: planHtml(state, `${firstName}, here is your plan`, "This is the plan you built on our scope tool. Share it with your team, and book a call when you want it turned into a written scope."),
-        text: `${firstName}, here is the plan you built on rankorbit.dev/scope.\n\n${text}\n\nBook a call: https://rankorbit.dev/book\n\nRank Orbit Dev`,
+        html: planHtml(state, `${firstName}, here is your plan`, "This is the plan you built on our scope tool. Share it with your team, and book a call when you want it turned into a written scope.", { firstName, email }, true),
+        text: `${firstName}, here is the plan you built on rankorbit.dev/scope.\n\nYour details\nName: ${firstName}\nEmail: ${email}\n\n${planText(state, false)}\n\nBook a call: https://rankorbit.dev/book\n\n${contactBlockText()}\n\nRank Orbit Dev`,
       }),
       resend.emails.send({
         from,
-        to: [to],
+        to: teamRecipients(),
         replyTo: email,
         subject: `Scope plan requested: ${firstName} (${product})`,
-        html: planHtml(state, `Scope plan sent to ${firstName}`, `${email} asked for a copy of this plan on /scope. They received the same content.`),
+        html: planHtml(state, `Scope plan sent to ${firstName}`, `${email} asked for a copy of this plan on /scope. They received the same content.`, { firstName, email }, false),
         text: `Scope plan requested by ${firstName} <${email}> on /scope.\n\n${text}`,
       }),
     ]);
