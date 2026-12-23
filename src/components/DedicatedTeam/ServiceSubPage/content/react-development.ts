@@ -284,26 +284,22 @@ export const reactDevelopmentContent: ServiceSubPageContent = {
   },
   caseStudies: {
     badge: "Case Studies",
-    title: "React projects we are proud of",
-    description: "Three examples of what structured React delivery can do.",
+    title: "React projects we have shipped",
+    description: "Two client products built in React by our team.",
     items: [
       {
-        title: "Fleet management console",
+        slug: "teledental",
+        title: "Teledental",
         summary:
-          "A logistics operator's legacy interface froze under large datasets. We rebuilt it in React with virtualized tables, WebSocket updates, and a map view. Screens were released gradually, so dispatchers kept working throughout the move.",
-        outcome: "",
+          "A virtual dental clinic built from scratch in React: patient and dentist onboarding, dashboards, on-demand video visits and payments.",
+        outcome: "Live in five months, delivered across ten approved milestones.",
       },
       {
-        title: "Design system for a lending platform",
+        slug: "maverickmotors",
+        title: "Maverick Motors",
         summary:
-          "Five product teams at a lender were releasing inconsistent interfaces. RankOrbit built a documented React component library with accessibility built in, then supported each team through adoption over two quarters.",
-        outcome: "",
-      },
-      {
-        title: "Insurance claims workspace",
-        summary:
-          "An insurer's claims tool was slow and hard to learn. RankOrbit rebuilt it in React with clearer workflows, autosave forms, and role-based views so adjusters could move cases faster.",
-        outcome: "",
+          "Full-stack polish across every page for an online-only car dealership in Texas, built with React and Tailwind CSS, followed by a four-page redesign from new Figma files.",
+        outcome: "Four key pages redesigned and polished for three screen sizes, leading to a second contract.",
       },
     ],
   },
@@ -311,26 +307,7 @@ export const reactDevelopmentContent: ServiceSubPageContent = {
     badge: "Testimonials",
     title: "What clients say about our React work",
     description: "Feedback from product and engineering leaders we have worked with.",
-    items: [
-      {
-        quote:
-          "The React developer we hired behaved like a founding engineer. He challenged our designs, improved our build pipeline, and never missed a demo.",
-        name: "Amelia Hartman",
-        role: "CTO, SaaS analytics company",
-      },
-      {
-        quote:
-          "We had tried two freelancers before RankOrbit. The difference was the lead who reviewed code and kept standards consistent across the whole project.",
-        name: "Daniel Okafor",
-        role: "Head of Product, logistics marketplace",
-      },
-      {
-        quote:
-          "Hiring took days instead of months, and the engineer was shipping to production in his second week. Communication was clear throughout.",
-        name: "Priya Raman",
-        role: "VP Engineering, fintech startup",
-      },
-    ],
+    items: [],
   },
   whyChooseUs: {
     badge: "Why RankOrbit",

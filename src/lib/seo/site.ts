@@ -50,11 +50,14 @@ export const BRAND = {
     {
       name: "Talha Arif",
       jobTitle: "Co-founder",
+      /** Shown on /about. M Talha has no location line, by Talha's decision (23 Dec 2026). */
+      location: "Based in the United States" as string | undefined,
       sameAs: ["https://www.linkedin.com/in/talha-arif-dev/"],
     },
     {
       name: "M Talha",
       jobTitle: "Co-founder",
+      location: undefined as string | undefined,
       sameAs: ["https://www.linkedin.com/in/mtalha77/"],
     },
   ],

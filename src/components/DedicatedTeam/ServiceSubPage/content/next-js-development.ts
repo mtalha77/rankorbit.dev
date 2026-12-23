@@ -285,26 +285,15 @@ export const nextJsDevelopmentContent: ServiceSubPageContent = {
   },
   caseStudies: {
     badge: "Case Studies",
-    title: "Next.js results in the field",
-    description: "Three projects where framework choices produced measurable gains.",
+    title: "Next.js in production",
+    description: "A client product our team built on Next.js and still runs.",
     items: [
       {
-        title: "Retail storefront replatform",
+        slug: "araya",
+        title: "Araya",
         summary:
-          "An online retailer was losing organic traffic because its client-rendered storefront crawled on mobile. RankOrbit moved product and category pages to Next.js with incremental regeneration, kept every URL alive through redirects, and linked a headless CMS for the merchandising team.",
-        outcome: "Mobile LCP improved from 4.8 to 1.9 seconds and organic revenue grew 31 percent.",
-      },
-      {
-        title: "Multilingual B2B platform",
-        summary:
-          "A software company needed documentation, marketing pages, and a customer portal in five languages. Our team delivered one Next.js platform with locale routing, structured data, and logged-in areas sharing a single design system.",
-        outcome: "Launch across five markets in fourteen weeks with a 40 percent rise in qualified leads.",
-      },
-      {
-        title: "Travel content hub rebuild",
-        summary:
-          "A hospitality brand wanted destination pages that ranked well and stayed fast in peak booking seasons. RankOrbit rebuilt the hub in Next.js using ISR, image optimization, and structured data for local search.",
-        outcome: "Organic bookings from content pages rose 24 percent in the first quarter after launch.",
+          "A working healthcare operations MVP built from scratch with Next.js, TypeScript and NestJS microservices on AWS: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
+        outcome: "The same team has kept shipping on it for more than a year.",
       },
     ],
   },
@@ -312,26 +301,7 @@ export const nextJsDevelopmentContent: ServiceSubPageContent = {
     badge: "Testimonials",
     title: "What clients say about our Next.js team",
     description: "Reflections from marketing and engineering leaders.",
-    items: [
-      {
-        quote:
-          "Our search traffic had plateaued for a year. After the Next.js migration the pages were faster, rankings recovered, and our editors finally had a pleasant workflow.",
-        name: "Laura Whitfield",
-        role: "Head of Digital, online retailer",
-      },
-      {
-        quote:
-          "The team explained rendering trade-offs in plain language and documented every decision. We now understand our own platform far better.",
-        name: "Rohan Mehta",
-        role: "CTO, B2B software company",
-      },
-      {
-        quote:
-          "They treated performance as a feature, not an afterthought. Lighthouse scores stayed high even as we added dozens of new pages.",
-        name: "Elena Petrova",
-        role: "Product Manager, travel platform",
-      },
-    ],
+    items: [],
   },
   whyChooseUs: {
     badge: "Why RankOrbit",

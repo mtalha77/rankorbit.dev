@@ -279,26 +279,29 @@ export const hireFullStackDevelopersContent: ServiceSubPageContent = {
   },
   caseStudies: {
     badge: "Case Studies",
-    title: "full-stack delivery examples",
-    description: "How end-to-end ownership changed outcomes for three clients.",
+    title: "Full-stack delivery examples",
+    description: "Three client products where one team owned frontend and backend.",
     items: [
       {
-        title: "Appointment platform MVP",
+        slug: "brello-health",
+        title: "Brello Health",
         summary:
-          "A healthcare startup needed a clinic booking platform before its pilot began. Two RankOrbit full-stack engineers designed the schema and built scheduling logic, reminder notifications, and a clinic dashboard, then deployed to a secure cloud environment with automated backups.",
-        outcome: "MVP live in eleven weeks and adopted by six pilot clinics.",
+          "A dedicated full-stack team working with Brello's CEO and CTO across backend, frontend, Stripe and marketing pages on a live telehealth platform.",
+        outcome: "Ten products moved to brand URLs with no broken links, and live issues answered in under three minutes.",
       },
       {
-        title: "Internal operations portal",
+        slug: "snatched",
+        title: "Snatched",
         summary:
-          "A manufacturing firm tracked orders across spreadsheets and email. One dedicated developer mapped the workflow, built an order tracking system with role-based access, and connected it to their accounting software without interrupting daily operations.",
-        outcome: "Order processing time fell by 60 percent and manual errors nearly disappeared.",
+          "A telehealth platform built from scratch for a LegitScript-certified brand: role-based admin, team invitations, audit logs and staging-first releases.",
+        outcome: "Ten treatments on one platform, and every release passes a HIPAA check.",
       },
       {
-        title: "Marketplace launch sprint",
+        slug: "araya",
+        title: "Araya",
         summary:
-          "A two-sided marketplace had listings, payments, and messaging scattered across separate prototypes. A RankOrbit product pod unified the stack, shipped a production MVP, and handed over documentation so the client team could own the next features.",
-        outcome: "First paying transactions within twelve weeks of kickoff.",
+          "A working healthcare operations MVP built from scratch with Next.js, TypeScript and NestJS microservices on AWS: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
+        outcome: "The same team has kept shipping on it for more than a year.",
       },
     ],
   },
@@ -306,26 +309,7 @@ export const hireFullStackDevelopersContent: ServiceSubPageContent = {
     badge: "Testimonials",
     title: "Clients on working with our full stack engineers",
     description: "Comments from founders and technical leaders.",
-    items: [
-      {
-        quote:
-          "Our RankOrbit engineer built the database, the API, and the whole admin interface. Having one person who understood everything saved us months.",
-        name: "Marcus Lindqvist",
-        role: "Founder, healthtech startup",
-      },
-      {
-        quote:
-          "They asked the right questions about our process before writing code, and the portal they delivered matched how our team actually works.",
-        name: "Sofia Alvarez",
-        role: "Operations Director, manufacturing company",
-      },
-      {
-        quote:
-          "Clear weekly updates, honest estimates, and clean code. It felt like hiring from our own team, without the recruiting headache.",
-        name: "Tomas Becker",
-        role: "CEO, marketplace platform",
-      },
-    ],
+    items: [],
   },
   whyChooseUs: {
     badge: "Why RankOrbit",

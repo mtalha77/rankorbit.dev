@@ -20,7 +20,7 @@ export function AboutFounders() {
               Founders
             </p>
             <h2 id="founders-heading" className="mt-2 font-sans text-2xl leading-tight font-bold text-[#0C1013] dark:text-white">
-              Rank Orbit Dev was founded in {BRAND.foundingYear} by Talha Arif and M Talha
+              Rank Orbit Dev is a US company, founded in {BRAND.foundingYear} by Talha Arif and M Talha
             </h2>
           </div>
           <ul className="flex flex-col gap-3 sm:flex-row sm:gap-4">
@@ -44,7 +44,11 @@ export function AboutFounders() {
                   <span>
                     <span className="block font-sans text-base font-bold text-[#0C1013] dark:text-white">{founder.name}</span>
                     <span className="block font-sans text-[14px] text-[#52525C] dark:text-zinc-300">
-                      {founder.jobTitle} · <span className="text-[#049B56] group-hover:underline dark:text-[#05FF85]">LinkedIn</span>
+                      {founder.jobTitle}
+                      {founder.location ? ` · ${founder.location}` : ""}
+                    </span>
+                    <span className="block font-sans text-[14px] font-semibold whitespace-nowrap text-[#049B56] group-hover:underline dark:text-[#05FF85]">
+                      LinkedIn profile
                     </span>
                   </span>
                 </a>

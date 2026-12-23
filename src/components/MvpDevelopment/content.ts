@@ -414,26 +414,7 @@ export const MVP_PAGE = {
     badge: "Testimonials",
     title: "From Vision to Reality, Told by Our Clients",
     description: "What founders say after launching with RankOrbit.",
-    items: [
-      {
-        quote:
-          "They challenged our scope in the best way. We cut half our features, launched in eight weeks and learned more in a month than in the previous six.",
-        name: "Amelia Hart",
-        role: "Founder, B2B SaaS startup",
-      },
-      {
-        quote:
-          "The engineering quality was far above what we expected from an MVP. Investors were impressed by the product and the codebase.",
-        name: "Daniel Okafor",
-        role: "CEO, Fintech startup",
-      },
-      {
-        quote:
-          "Clear communication, weekly demos and no surprises. It felt like having an in-house product team without the hiring delay.",
-        name: "Priya Nair",
-        role: "Co-founder, AI product company",
-      },
-    ],
+    items: [],
   },
   whyUs: {
     badge: "Why us",

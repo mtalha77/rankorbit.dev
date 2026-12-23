@@ -41,49 +41,24 @@ function logo(
   };
 }
 
-const TIKTOK = logo(TRUSTED_LOGO_IMAGES.tiktok, "TikTok", "tiktok", 1);
-const TIKTOK_ALT = logo(
-  TRUSTED_LOGO_IMAGES["tiktok-alt"],
-  "TikTok",
-  "tiktok-alt",
-  1.25,
-);
-
-/** Primary logos (TikTok kept separate so it can sit at the back). */
+/** Build tools and platforms only. Marketing tools are left out: this site does not sell marketing. */
 const TRUSTED_LOGOS_MAIN: readonly TrustedLogo[] = [
   logo(TRUSTED_LOGO_IMAGES.wordpress, "WordPress", "wordpress", 1.45),
   logo(TRUSTED_LOGO_IMAGES.woocommerce, "WooCommerce", "woocommerce", 1.4),
-  // Content sits high in the canvas
-  logo(TRUSTED_LOGO_IMAGES.highlevel, "HighLevel", "highlevel", 1.75, 5),
   // Content sits low in the canvas — keep nudged up
   logo(TRUSTED_LOGO_IMAGES.microsoft, "Microsoft", "microsoft", 1.2, -12),
-  logo(TRUSTED_LOGO_IMAGES.ahrefs, "Ahrefs", "ahrefs", 1.15),
   logo(TRUSTED_LOGO_IMAGES.shopify, "Shopify", "shopify", 1.2),
   logo(TRUSTED_LOGO_IMAGES.webflow, "Webflow", "webflow", 1.05),
   logo(TRUSTED_LOGO_IMAGES.godaddy, "GoDaddy", "godaddy", 2.15),
   logo(TRUSTED_LOGO_IMAGES.wix, "Wix", "wix", 1.1),
-  logo(TRUSTED_LOGO_IMAGES["google-ads"], "Google Ads", "google-ads", 1.55),
-  logo(TRUSTED_LOGO_IMAGES.meta, "Meta", "meta", 1.25),
   logo(TRUSTED_LOGO_IMAGES.hubspot, "HubSpot", "hubspot", 1),
   logo(TRUSTED_LOGO_IMAGES.salesforce, "Salesforce", "salesforce", 1.35),
-  logo(TRUSTED_LOGO_IMAGES.gsc, "Google Search Console", "gsc", 1.3, -1),
-  // Stacked mark reads slightly high
-  logo(TRUSTED_LOGO_IMAGES.semrush, "Semrush", "semrush", 1.7, 3),
 ] as const;
 
-/** Full set — TikTok assets last (“behind” the rest). */
-export const TRUSTED_LOGOS: readonly TrustedLogo[] = [
-  ...TRUSTED_LOGOS_MAIN,
-  TIKTOK,
-  TIKTOK_ALT,
-] as const;
+export const TRUSTED_LOGOS: readonly TrustedLogo[] = TRUSTED_LOGOS_MAIN;
 
-/** Top row — scrolls right → left; TikTok at the back. */
+/** Top row, scrolls right to left. */
 export const TRUSTED_LOGOS_ROW_A: readonly TrustedLogo[] = TRUSTED_LOGOS;
 
-/** Bottom row — reverse main set, TikTok still at the back. */
-export const TRUSTED_LOGOS_ROW_B: readonly TrustedLogo[] = [
-  ...[...TRUSTED_LOGOS_MAIN].reverse(),
-  TIKTOK,
-  TIKTOK_ALT,
-];
+/** Bottom row, the same set reversed. */
+export const TRUSTED_LOGOS_ROW_B: readonly TrustedLogo[] = [...TRUSTED_LOGOS_MAIN].reverse();

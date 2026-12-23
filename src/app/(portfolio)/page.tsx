@@ -14,7 +14,6 @@ import { Figma } from "@/components/Figma/Figma";
 import { HowItWorks } from "@/components/HowItWorks/HowItWorks";
 import { Team } from "@/components/Team/Team";
 import { Testimonials } from "@/components/Testimonials/Testimonials";
-import { FeaturedIn } from "@/components/FeaturedIn/FeaturedIn";
 import { FAQs } from "@/components/FAQs/FAQs";
 import { HERO_VIDEO_SRC } from "@/lib/media";
 import { preload } from "react-dom";
@@ -45,7 +44,6 @@ export default function Home() {
       <HowItWorks />
       <Team />
       <Testimonials />
-      <FeaturedIn />
       <FAQs />
       <FinalCTA />
       <Footer />

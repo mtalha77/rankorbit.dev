@@ -36,9 +36,9 @@ const people = [
 ] as const;
 
 const perks = [
-  "Hundreds of senior developers at your disposal.",
-  "Timezone-aligned for seamless collaboration.",
-  "Senior Software developers with 8+ years of experience.",
+  "A team of 80+ people behind every engagement.",
+  "Working hours that overlap with yours.",
+  "Senior software developers on every project.",
 ];
 
 function CheckIcon() {

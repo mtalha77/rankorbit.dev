@@ -241,7 +241,7 @@ export const SEO_ROUTES: readonly SeoRoute[] = [
     priority: 0.8,
     changeFrequency: "monthly",
     primaryKeyword: "hire software developers",
-    summary: "Hire senior software developers who join your team and work in your time zone.",
+    summary: "Hire senior software developers who join your team and overlap with your working hours.",
   },
   { path: "/vibe-code-rescue", segment: "landing", index: true, inSitemap: true, priority: 0.7, changeFrequency: "monthly" },
 

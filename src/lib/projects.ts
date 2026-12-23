@@ -162,7 +162,7 @@ export const PROJECTS = [
     title: "Quatta",
     metaTitle: "Quatta 4.9-Star Fintech App for iOS and Android | Rank Orbit Dev",
     metaDescription:
-      "How Rank Orbit Dev built Quatta in Flutter for iOS and Android: a Money Health Score, daily missions and an AI assistant, rated 4.9 from 124 App Store ratings.",
+      "How Rank Orbit Dev built Quatta in Flutter for iOS and Android: a Money Health Score, daily missions and an AI assistant, rated 4.9 on the App Store.",
     subtitle: "Fintech mobile app",
     description:
       "A Flutter app for iOS and Android that scores financial health and assigns daily missions, with an AI assistant, subscriptions and a coaching dashboard. Rated 4.9 on the App Store.",

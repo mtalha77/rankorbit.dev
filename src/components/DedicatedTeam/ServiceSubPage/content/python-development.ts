@@ -289,26 +289,29 @@ export const pythonDevelopmentContent: ServiceSubPageContent = {
   },
   caseStudies: {
     badge: "Case Studies",
-    title: "Python work in production",
-    description: "Three examples of what Python delivered for our clients.",
+    title: "Products our team has shipped",
+    description: "Three client products from our published case studies. Each case study lists the stack we used.",
     items: [
       {
-        title: "Demand forecasting platform",
+        slug: "araya",
+        title: "Araya",
         summary:
-          "A retail chain planned stock for hundreds of stores in spreadsheets. Our team built a Python pipeline on Airflow that pulled together sales, weather, and promotion data, trained forecasting models, and served results through a FastAPI service and a planner dashboard.",
-        outcome: "",
+          "A working healthcare operations MVP built from scratch with Next.js, TypeScript and NestJS microservices on AWS: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
+        outcome: "The same team has kept shipping on it for more than a year.",
       },
       {
-        title: "Document processing automation",
+        slug: "task",
+        title: "TASK",
         summary:
-          "A financial services firm keyed data by hand from thousands of loan documents. RankOrbit built a Django-based workflow with OCR, extraction models, human review queues, and audit logs, so staff only handle exceptions.",
-        outcome: "",
+          "Backend, admin dashboard and mobile app for a marketplace on iOS and Android, with AI campaign proposals and a two-way sync with a partner platform.",
+        outcome: "Live on both app stores, covered by 758 automated tests.",
       },
       {
-        title: "Research analytics portal",
+        slug: "alter-house",
+        title: "ALTR HOUSE",
         summary:
-          "A university research group needed a secure portal for experiment data, notebooks, and shared reports. RankOrbit built a Python stack with FastAPI services, access controls, and scheduled jobs for recurring analyses.",
-        outcome: "",
+          "The full ALTR HOUSE platform: a pattern generation engine, user accounts, the Design Studio and checkout.",
+        outcome: "Launched to paying subscribers, with a verified 5.0 Clutch rating.",
       },
     ],
   },
@@ -316,26 +319,7 @@ export const pythonDevelopmentContent: ServiceSubPageContent = {
     badge: "Testimonials",
     title: "What clients say about our Python work",
     description: "Feedback from product and engineering leaders we have worked with.",
-    items: [
-      {
-        quote:
-          "Our RankOrbit engineer built the database, the API, and the whole admin interface. Having one person who understood everything saved us months.",
-        name: "Marcus Lindqvist",
-        role: "Founder, healthtech startup",
-      },
-      {
-        quote:
-          "They asked the right questions about our process before writing code, and the portal they delivered matched how our team actually works.",
-        name: "Sofia Alvarez",
-        role: "Operations Director, manufacturing company",
-      },
-      {
-        quote:
-          "Clear weekly updates, honest estimates, and clean code. It felt like hiring from our own team, without the recruiting headache.",
-        name: "Tomas Becker",
-        role: "CEO, marketplace platform",
-      },
-    ],
+    items: [],
   },
   whyChooseUs: {
     badge: "Why RankOrbit",

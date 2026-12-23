@@ -51,7 +51,7 @@ export const healthcareSoftwareDevelopmentContent: ServiceSubPageContent = {
     title: "Healthcare products built so a compliance review can follow them",
     paragraphs: [
       "HIPAA has no official certification, so what matters is how a product is built and run. On healthcare projects we map where patient data goes before writing code: every screen, database, log and third-party service that sees it.",
-      "Our team works on live healthcare products that handle patient data every day, under documented data privacy and security procedures and an ISO 27001 certified information security program. The legal side stays yours: your privacy officer or healthcare lawyer decides on policies, risk assessments and patient notices, and we build the product so those decisions can be carried out.",
+      "Our team works on live healthcare products that handle patient data every day, under documented data privacy and security procedures. Our parent company, Rank Orbit LLC, holds ISO 27001 certification for information security. The legal side stays yours: your privacy officer or healthcare lawyer decides on policies, risk assessments and patient notices, and we build the product so those decisions can be carried out.",
     ],
     points: [
       "Patient data mapped before the first feature is built",
@@ -145,7 +145,7 @@ export const healthcareSoftwareDevelopmentContent: ServiceSubPageContent = {
       },
       {
         title: "Security",
-        items: ["Role-based access", "Audit logs", "Encryption", "ISO 27001 program"],
+        items: ["Role-based access", "Audit logs", "Encryption", "ISO 27001 (parent company)"],
       },
     ],
   },
@@ -279,24 +279,28 @@ export const healthcareSoftwareDevelopmentContent: ServiceSubPageContent = {
     description: "Four of the healthcare platforms our team has built or runs today.",
     items: [
       {
+        slug: "teledental",
         title: "Teledental",
         summary:
           "A virtual dental clinic built from scratch in React: patient and dentist onboarding, dashboards, on-demand video visits and payments.",
         outcome: "",
       },
       {
+        slug: "brello-health",
         title: "Brello Health",
         summary:
           "A dedicated full-stack team working with Brello's CEO and CTO across backend, frontend, payments and marketing pages on a live telehealth platform.",
         outcome: "",
       },
       {
+        slug: "caro-health",
         title: "Caro Health",
         summary:
           "One web platform for a nationwide healthcare membership: instant sign-up, care access by plan, virtual visits, referrals and an analytics dashboard.",
         outcome: "",
       },
       {
+        slug: "araya",
         title: "Araya",
         summary:
           "A multi-tenant healthcare operations MVP built from scratch: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
@@ -321,9 +325,9 @@ export const healthcareSoftwareDevelopmentContent: ServiceSubPageContent = {
           "Our engineers work on production telehealth and clinic platforms, not just prototypes.",
       },
       {
-        title: "ISO 27001 certified",
+        title: "ISO 27001 certified parent company",
         description:
-          "Our information security program is certified to ISO 27001, with documented data privacy and security procedures.",
+          "Our parent company, Rank Orbit LLC, holds ISO 27001 certification for information security, and we work under documented data privacy and security procedures.",
       },
       {
         title: "You own everything",

@@ -290,26 +290,22 @@ export const reactNativeDevelopmentContent: ServiceSubPageContent = {
   },
   caseStudies: {
     badge: "Case Studies",
-    title: "React Native projects delivered",
-    description: "Three apps where a shared codebase gave a real advantage.",
+    title: "Mobile apps our team has shipped",
+    description: "Two client apps live on the App Store and Google Play. Each case study lists the stack we used.",
     items: [
       {
-        title: "Wellness subscription app",
+        slug: "task",
+        title: "TASK",
         summary:
-          "A wellness brand wanted to launch on iOS and Android at the same time, with video content, reminders, and subscriptions. Our team built it in React Native with offline downloads, RevenueCat billing, and personalized notifications, then released it through staged store rollouts.",
-        outcome: "",
+          "Backend, admin dashboard and mobile app for a marketplace on iOS and Android, with AI campaign proposals and a two-way sync with a partner platform.",
+        outcome: "Live on both app stores, covered by 758 automated tests.",
       },
       {
-        title: "Field inspection tool",
+        slug: "quatta",
+        title: "Quatta",
         summary:
-          "An engineering services company needed inspectors to capture photos, notes, and signatures where there was no coverage. RankOrbit built an offline-first app with background sync, conflict resolution, and secure device management for the client's IT team.",
-        outcome: "",
-      },
-      {
-        title: "Retail loyalty companion",
-        summary:
-          "A retail chain wanted a loyalty and offers app for both stores, with barcode scanning, push campaigns, and secure account linking. RankOrbit shipped a React Native app with shared UI and platform-specific payment hooks.",
-        outcome: "",
+          "A fintech app for iOS and Android, built in Flutter, that scores financial health and assigns daily missions, with an AI assistant, subscriptions and a coaching dashboard.",
+        outcome: "Rated 4.9 on the App Store, with nine releases in 2026.",
       },
     ],
   },
@@ -317,26 +313,7 @@ export const reactNativeDevelopmentContent: ServiceSubPageContent = {
     badge: "Testimonials",
     title: "What clients say about our React Native work",
     description: "Feedback from product and engineering leaders we have worked with.",
-    items: [
-      {
-        quote:
-          "The React developer we hired behaved like a founding engineer. He challenged our designs, improved our build pipeline, and never missed a demo.",
-        name: "Amelia Hartman",
-        role: "CTO, SaaS analytics company",
-      },
-      {
-        quote:
-          "We had tried two freelancers before RankOrbit. The difference was the lead who reviewed code and kept standards consistent across the whole project.",
-        name: "Daniel Okafor",
-        role: "Head of Product, logistics marketplace",
-      },
-      {
-        quote:
-          "Hiring took days instead of months, and the engineer was shipping to production in his second week. Communication was clear throughout.",
-        name: "Priya Raman",
-        role: "VP Engineering, fintech startup",
-      },
-    ],
+    items: [],
   },
   whyChooseUs: {
     badge: "Why RankOrbit",

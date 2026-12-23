@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   alternates: canonical("/hire-developers"),
   title: "Hire Software Developers for Your Team | Rank Orbit Dev",
   description:
-    "Hire senior software developers who join your team, work in your time zone and start within 2 weeks on web, mobile, AI and SaaS products.",
+    "Hire senior software developers who join your team, overlap with your working hours and start within 2 weeks on web, mobile, AI and SaaS products.",
 };
 
 const schemas = [
@@ -28,7 +28,7 @@ const schemas = [
   serviceSchema({
     name: "Hire software developers",
     serviceType: "Software developer staffing",
-    description: "Hire senior software developers who join your team, work in your time zone and start within 2 weeks on web, mobile, AI and SaaS products.",
+    description: "Hire senior software developers who join your team, overlap with your working hours and start within 2 weeks on web, mobile, AI and SaaS products.",
     path: "/hire-developers",
   }),
   breadcrumbSchema([
@@ -62,17 +62,17 @@ export default function HireDevelopersPage() {
             <div className="text-left">
               <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-white uppercase sm:text-[13px]">
                 <span className="size-1.5 rounded-full bg-[#05FF85]" />
-                Top rated software developers
+                Senior software developers
               </p>
 
               <h1 className="font-heading mt-3 max-w-xl text-[28px] leading-[1.1] font-black tracking-[-0.035em] text-white sm:mt-4 sm:text-[48px] lg:text-[56px]">
-                Senior Software Developers. On your team. In your time zone
+                Senior Software Developers. On your team. On your hours
                 <span className="text-[#05FF85]">.</span>{" "}
               </h1>
 
               <p className="mt-4 max-w-lg text-[15px] leading-[1.55] font-medium text-white/85 sm:mt-5 sm:text-[18px]">
                 We provide you with experienced Software developers, exactly when
-                you need them. Highly responsive and in your timezone.
+                you need them. Highly responsive, with working hours that overlap yours.
               </p>
               <ClutchProof onDark className="mt-6 border-l-2 border-[#05FF85] pl-4" />
             </div>
@@ -114,16 +114,16 @@ export default function HireDevelopersPage() {
               },
               {
                 src: "/custom-software/Group-2085661036.png",
-                alt: "ISO 27001 certified",
+                alt: "ISO 27001 certificate held by parent company Rank Orbit LLC",
                 width: 269,
                 height: 258,
               },
               {
                 src: "/upwork_logo.png",
-                alt: "Upwork Top Rated Plus",
+                alt: "Upwork agency",
                 width: 200,
                 height: 200,
-                title: "Top Rated Plus",
+                title: "Agency profile",
                 subtitle: "Upwork",
               },
             ].map((badge, index) => (

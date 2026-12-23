@@ -23,7 +23,7 @@ const SHIPPED_LOGOS = [
   { name: "Quatta", src: "/client-logos/quatta-white.webp", width: 330, height: 93, className: "h-6 sm:h-7", tile: "bg-[#0C1013]" },
 ] as const;
 const TRUST_FACTS = [
-  "ISO 27001 certified",
+  "ISO 27001 certified parent company",
   "BAA signed on request",
   "Scoped in 1 to 2 weeks",
   "Projects typically start at $5,000",
@@ -218,7 +218,7 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
                       className="mt-3 flex flex-wrap items-center justify-center gap-2"
                     >
                       {[
-                        "ISO 27001 certified",
+                        "ISO 27001 certified parent company",
                         "BAA signed on request",
                         "Scoped in 1 to 2 weeks",
                         "Projects typically start at $5,000",
@@ -302,16 +302,16 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
               },
               {
                 src: "/custom-software/Group-2085661036.png",
-                alt: "ISO 27001 certified",
+                alt: "ISO 27001 certificate held by parent company Rank Orbit LLC",
                 width: 269,
                 height: 258,
               },
               {
                 src: "/upwork_logo.png",
-                alt: "Upwork Top Rated Plus",
+                alt: "Upwork agency",
                 width: 200,
                 height: 200,
-                title: "Top Rated Plus",
+                title: "Agency profile",
                 subtitle: "Upwork",
               },
             ].map((badge, index) => (

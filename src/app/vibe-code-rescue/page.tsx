@@ -75,16 +75,16 @@ export default function VibeCodeRescuePage() {
               },
               {
                 src: "/custom-software/Group-2085661036.png",
-                alt: "ISO 27001 certified",
+                alt: "ISO 27001 certificate held by parent company Rank Orbit LLC",
                 width: 269,
                 height: 258,
               },
               {
                 src: "/upwork_logo.png",
-                alt: "Upwork Top Rated Plus",
+                alt: "Upwork agency",
                 width: 200,
                 height: 200,
-                title: "Top Rated Plus",
+                title: "Agency profile",
                 subtitle: "Upwork",
               },
             ].map((badge, index) => (

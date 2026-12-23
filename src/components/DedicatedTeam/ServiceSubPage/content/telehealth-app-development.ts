@@ -284,24 +284,28 @@ export const telehealthAppDevelopmentContent: ServiceSubPageContent = {
     description: "Four of the virtual care platforms our team has built or runs today.",
     items: [
       {
+        slug: "teledental",
         title: "Teledental",
         summary:
           "A virtual dental clinic built from scratch in React: onboarding, dashboards, on-demand video visits and payments, live in five months across ten milestones.",
         outcome: "",
       },
       {
+        slug: "brello-health",
         title: "Brello Health",
         summary:
           "A dedicated full-stack team working with Brello's CEO and CTO across backend, frontend, payments and marketing pages on a live telehealth platform.",
         outcome: "",
       },
       {
+        slug: "snatched",
         title: "Snatched",
         summary:
           "A compliance-first telehealth platform for an online care brand.",
         outcome: "",
       },
       {
+        slug: "caro-health",
         title: "Caro Health",
         summary:
           "One web platform for a nationwide healthcare membership: instant sign-up, care access by plan, virtual visits, referrals and an analytics dashboard.",

@@ -72,7 +72,7 @@ export function SubCaseStudies() {
         <ul className="grid gap-10 sm:gap-8 lg:grid-cols-3 lg:items-start lg:gap-8 xl:gap-10">
           {data.items.map((item, index) => {
             const delayMs = 100 + index * 110;
-            const imageSrc = resolveIndustryImage(item.title, index);
+            const imageSrc = item.image ?? resolveIndustryImage(item.title, index);
             const offset = CARD_OFFSET[index] ?? "mt-0";
 
             return (
@@ -99,7 +99,13 @@ export function SubCaseStudies() {
                   </div>
 
                   <h3 className="mt-5 font-sans text-lg font-bold uppercase leading-snug tracking-[0.04em] text-[#0C1013] dark:text-white sm:mt-6 sm:text-xl">
-                    {item.title}
+                    {item.href !== "/projects" ? (
+                      <Link href={item.href} className="underline-offset-4 hover:underline">
+                        {item.title}
+                      </Link>
+                    ) : (
+                      item.title
+                    )}
                   </h3>
                   <p className="mt-2.5 max-w-sm font-sans text-sm leading-[1.65] tracking-[-0.01em] text-[#8A8780] dark:text-zinc-400 sm:text-base">
                     {item.summary}
