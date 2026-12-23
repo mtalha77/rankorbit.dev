@@ -32,11 +32,10 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
-import { ProductPreview } from "@/components/custom-software/product-preview";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { sectionPaddingX } from "@/lib/design";
-import type { BuilderFeature, WidgetKind } from "@/lib/industry-builder";
 import { getProjectBySlug } from "@/lib/projects";
+import { ScopeSketch } from "./ScopeSketch";
 import {
   STACK_CATS,
   TYPE_LABELS,
@@ -72,24 +71,138 @@ const TYPE_OPTS: Opt<BuildType>[] = [
   { v: "portfolio", title: "Portfolio site", Icon: Images },
 ];
 
-const FEAT_OPTS: Opt<Feature>[] = [
-  { v: "auth", title: "Sign-in & roles", Icon: ShieldCheck },
-  { v: "payments", title: "Payments", Icon: CreditCard },
-  { v: "admin", title: "Admin panel", Icon: Settings },
-  { v: "search", title: "Search & filters", Icon: Search },
-  { v: "booking", title: "Booking", Icon: Calendar },
-  { v: "chat", title: "Chat", Icon: MessageCircle },
-  { v: "video", title: "Video calls", Icon: Video },
-  { v: "notifications", title: "Notifications", Icon: Bell },
-  { v: "analytics", title: "Analytics", Icon: BarChart3 },
-  { v: "ai_feat", title: "AI features", Icon: Sparkles },
-  { v: "mobile_feat", title: "Mobile app", Icon: Smartphone },
-  { v: "files", title: "File uploads", Icon: Upload },
-  { v: "integrations", title: "Integrations", Icon: Plug },
-  { v: "realtime", title: "Live updates", Icon: Zap },
-  { v: "multitenant", title: "Multi-company", Icon: Building2 },
-  { v: "maps", title: "Maps", Icon: MapPin },
-];
+const FEAT_ICON: Record<Feature, IconType> = {
+  auth: ShieldCheck,
+  payments: CreditCard,
+  admin: Settings,
+  search: Search,
+  booking: Calendar,
+  chat: MessageCircle,
+  video: Video,
+  notifications: Bell,
+  analytics: BarChart3,
+  ai_feat: Sparkles,
+  mobile_feat: Smartphone,
+  files: Upload,
+  integrations: Plug,
+  realtime: Zap,
+  multitenant: Building2,
+  maps: MapPin,
+};
+
+/**
+ * The features that make sense for each product type, in that product's own words.
+ * Ids stay the shared ones from logic.ts, so the estimate and stack logic is unchanged.
+ */
+const FEATS_BY_TYPE: Record<BuildType, readonly (readonly [Feature, string])[]> = {
+  saas: [
+    ["auth", "Sign-in & roles"],
+    ["payments", "Subscriptions & billing"],
+    ["admin", "Admin panel"],
+    ["analytics", "Dashboards & reports"],
+    ["multitenant", "Team workspaces"],
+    ["integrations", "Integrations"],
+    ["notifications", "Notifications"],
+    ["search", "Search & filters"],
+    ["files", "File imports"],
+    ["chat", "In-app chat"],
+    ["ai_feat", "AI features"],
+    ["realtime", "Live updates"],
+    ["mobile_feat", "Mobile app"],
+  ],
+  marketplace: [
+    ["auth", "Buyer & seller accounts"],
+    ["search", "Search & filters"],
+    ["payments", "Payments & payouts"],
+    ["booking", "Booking & orders"],
+    ["chat", "Buyer-seller chat"],
+    ["maps", "Map search"],
+    ["admin", "Admin & moderation"],
+    ["notifications", "Notifications"],
+    ["analytics", "Seller dashboard"],
+    ["files", "Photo uploads"],
+    ["ai_feat", "AI matching"],
+    ["mobile_feat", "Mobile app"],
+  ],
+  ecom: [
+    ["payments", "Cart & checkout"],
+    ["search", "Catalog search"],
+    ["admin", "Orders & inventory"],
+    ["auth", "Customer accounts"],
+    ["notifications", "Order updates"],
+    ["analytics", "Sales analytics"],
+    ["integrations", "Shipping & tax tools"],
+    ["ai_feat", "AI recommendations"],
+    ["chat", "Support chat"],
+    ["mobile_feat", "Mobile app"],
+  ],
+  mobile: [
+    ["auth", "Sign-in & profiles"],
+    ["notifications", "Push notifications"],
+    ["payments", "In-app payments"],
+    ["chat", "Chat"],
+    ["booking", "Booking"],
+    ["maps", "Maps & location"],
+    ["video", "Video calls"],
+    ["search", "Search"],
+    ["files", "Camera & uploads"],
+    ["ai_feat", "AI assistant"],
+    ["realtime", "Live updates"],
+    ["analytics", "Usage analytics"],
+    ["admin", "Admin dashboard"],
+  ],
+  ai: [
+    ["auth", "Sign-in & accounts"],
+    ["files", "Document upload"],
+    ["search", "Answers with sources"],
+    ["realtime", "Streaming answers"],
+    ["integrations", "Connect your tools"],
+    ["analytics", "Usage analytics"],
+    ["payments", "Usage billing"],
+    ["multitenant", "Team workspaces"],
+    ["admin", "Admin & prompt controls"],
+    ["mobile_feat", "Mobile app"],
+  ],
+  automation: [
+    ["integrations", "Connect your systems"],
+    ["notifications", "Alerts"],
+    ["admin", "Run history"],
+    ["files", "File handling"],
+    ["ai_feat", "AI steps"],
+    ["realtime", "Instant triggers"],
+    ["analytics", "Reports"],
+    ["auth", "Team access"],
+  ],
+  api: [
+    ["auth", "API keys & auth"],
+    ["integrations", "Webhooks"],
+    ["analytics", "Usage analytics"],
+    ["payments", "Usage billing"],
+    ["admin", "Developer dashboard"],
+    ["realtime", "Live event stream"],
+    ["files", "File endpoints"],
+    ["search", "Search endpoint"],
+  ],
+  desktop: [
+    ["auth", "Sign-in & licensing"],
+    ["files", "Local files"],
+    ["search", "Find in files"],
+    ["integrations", "Cloud sync"],
+    ["notifications", "System notifications"],
+    ["ai_feat", "AI tools"],
+    ["analytics", "Charts & reports"],
+    ["payments", "Paid licenses"],
+  ],
+  portfolio: [
+    ["search", "Project filters"],
+    ["booking", "Book a call"],
+    ["admin", "Content editor"],
+    ["analytics", "Visitor analytics"],
+    ["chat", "Live chat"],
+    ["maps", "Location map"],
+    ["payments", "Sell online"],
+  ],
+};
 
 const SCALE_OPTS: Opt<Scale>[] = [
   { v: "pilot", title: "Private beta", sub: "Up to 100" },
@@ -106,37 +219,17 @@ const TL_OPTS: Opt<Timeline>[] = [
   { v: "flexible", title: "Flexible" },
 ];
 
-/** How each feature is drawn in the live product sketch. */
-const FEAT_WIDGET: Record<Feature, WidgetKind> = {
-  auth: "profile",
-  payments: "payments",
-  realtime: "chart",
-  ai_feat: "ai",
-  mobile_feat: "profile",
-  multitenant: "table",
-  files: "form",
-  search: "cards",
-  chat: "chat",
-  integrations: "table",
-  analytics: "chart",
-  admin: "table",
-  booking: "calendar",
-  video: "video",
-  notifications: "chat",
-  maps: "map",
-};
-
 /** Features a first release of each product type usually cannot ship without. */
 const CORE: Record<BuildType, readonly Feature[]> = {
   saas: ["auth", "payments", "admin"],
-  mobile: ["auth", "mobile_feat", "notifications"],
-  marketplace: ["auth", "payments", "search", "admin"],
-  ai: ["auth", "ai_feat"],
+  mobile: ["auth", "notifications"],
+  marketplace: ["auth", "search", "payments", "admin"],
+  ai: ["auth", "files", "search"],
   ecom: ["payments", "search", "admin"],
   automation: ["integrations", "admin", "notifications"],
   api: ["auth", "integrations"],
   desktop: ["auth", "files"],
-  portfolio: ["search"],
+  portfolio: ["search", "booking"],
 };
 
 /** Features switched on when a product type is picked, so the plan is useful after one click. */
@@ -282,12 +375,16 @@ export function ScopeConfigurator() {
   };
 
   const pickType = (type: BuildType) =>
-    setState((s) => ({
-      ...s,
-      type,
-      // First pick, or nothing chosen yet: start from the usual essentials for this type.
-      feats: s.feats.length === 0 || s.type === null ? [...STARTER[type]] : s.feats,
-    }));
+    setState((s) =>
+      s.type === type
+        ? s
+        : {
+            ...s,
+            type,
+            // Each product type has its own feature list, so start from that type's essentials.
+            feats: [...STARTER[type]],
+          },
+    );
 
   const toggleFeat = (feat: Feature) =>
     setState((s) => ({
@@ -295,13 +392,8 @@ export function ScopeConfigurator() {
       feats: s.feats.includes(feat) ? s.feats.filter((f) => f !== feat) : [...s.feats, feat],
     }));
 
-  const title = (feat: Feature) => FEAT_OPTS.find((o) => o.v === feat)?.title ?? feat;
-  const sketchFeatures: BuilderFeature[] = [...state.feats].reverse().map((feat) => ({
-    id: feat,
-    label: title(feat),
-    hint: "",
-    widget: FEAT_WIDGET[feat],
-  }));
+  const featOpts = state.type ? FEATS_BY_TYPE[state.type] : [];
+  const title = (feat: Feature) => featOpts.find(([id]) => id === feat)?.[1] ?? feat;
 
   return (
     <section
@@ -339,25 +431,32 @@ export function ScopeConfigurator() {
             </div>
 
             <p className={`${LABEL} mt-5`}>2. What should it do?</p>
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {FEAT_OPTS.map(({ v, title: t, Icon }) => {
-                const selected = state.feats.includes(v);
-                const add = addedWeeks(v);
-                return (
-                  <Chip key={v} selected={selected} onClick={() => toggleFeat(v)} className="!px-2.5">
-                    {selected ? (
-                      <Check className="size-4 shrink-0 text-[#049B56] dark:text-[#05FF85]" strokeWidth={2.4} />
-                    ) : Icon ? (
-                      <Icon className="size-4 shrink-0 text-[#94928E]" strokeWidth={1.8} />
-                    ) : null}
-                    <span className="min-w-0 flex-1 truncate text-[13px]">{t}</span>
-                    {add > 0 ? (
-                      <span className="shrink-0 font-sans text-[11px] font-semibold text-[#94928E]">+{add} wk</span>
-                    ) : null}
-                  </Chip>
-                );
-              })}
-            </div>
+            {state.type ? (
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                {featOpts.map(([v, t]) => {
+                  const Icon = FEAT_ICON[v];
+                  const selected = state.feats.includes(v);
+                  const add = addedWeeks(v);
+                  return (
+                    <Chip key={v} selected={selected} onClick={() => toggleFeat(v)} className="!px-2.5">
+                      {selected ? (
+                        <Check className="size-4 shrink-0 text-[#049B56] dark:text-[#05FF85]" strokeWidth={2.4} />
+                      ) : (
+                        <Icon className="size-4 shrink-0 text-[#94928E]" strokeWidth={1.8} />
+                      )}
+                      <span className="min-w-0 flex-1 truncate text-[13px]">{t}</span>
+                      {add > 0 ? (
+                        <span className="shrink-0 font-sans text-[11px] font-semibold text-[#94928E]">+{add} wk</span>
+                      ) : null}
+                    </Chip>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="mt-3 rounded-xl border border-dashed border-zinc-300 px-3 py-4 font-sans text-[14px] text-[#757472] dark:border-white/15 dark:text-zinc-400">
+                Pick a product type above. You will see only the features that fit it.
+              </p>
+            )}
 
             <p className={`${LABEL} mt-5`}>3. Users at launch</p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -396,11 +495,7 @@ export function ScopeConfigurator() {
                 </p>
               </div>
               <div className="mt-5">
-                <ProductPreview
-                  appName={state.type ? TYPE_LABELS[state.type] : "Your product"}
-                  features={sketchFeatures}
-                  emptyText="Your product takes shape here as you pick."
-                />
+<ScopeSketch type={state.type} feats={state.feats} />
               </div>
             </div>
 
