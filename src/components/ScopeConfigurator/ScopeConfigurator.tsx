@@ -167,6 +167,15 @@ function closestSlug(state: ConfigState): string | null {
   return CLOSEST[state.type];
 }
 
+/** Plain-language names for the build stages that logic.ts returns. */
+const PHASE_LABEL: Record<string, string> = {
+  "Architecture, design system, repo setup": "Scope, design and setup",
+  "Auth, user management, onboarding flow": "Sign-in, accounts and onboarding",
+  "Stripe integration, webhook handlers": "Payments",
+  "Core product feature build": "Core features",
+  "QA, performance testing, deployment, handoff": "Testing, launch and handover",
+};
+
 /** Parses "Wk 3–4" or "Wk 5" into [start, end]. */
 function weekRange(label: string): [number, number] {
   const nums = label.match(/\d+/g)?.map(Number) ?? [1];
@@ -367,7 +376,7 @@ export function ScopeConfigurator() {
           </div>
 
           {/* 2. Live sketch and timeline */}
-          <div className="flex min-w-0 flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-[1.35rem] bg-[#0C1013] p-5 sm:p-7">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <p className="flex items-center gap-2 font-sans text-[13px] font-semibold tracking-[0.14em] text-[#05FF85] uppercase">
@@ -402,8 +411,8 @@ export function ScopeConfigurator() {
                     const left = ((start - 1) / total) * 100;
                     const width = Math.max(((end - start + 1) / total) * 100, 6);
                     return (
-                      <li key={phase.r + phase.l} className="grid grid-cols-[minmax(0,1fr)] gap-1 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-center sm:gap-4">
-                        <span className="font-sans text-[14px] leading-snug text-[#0C1013] dark:text-zinc-100">{phase.l}</span>
+                      <li key={phase.r + phase.l} className="grid grid-cols-[minmax(0,1fr)] gap-1 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:items-center sm:gap-4">
+                        <span className="font-sans text-[14px] leading-snug text-[#0C1013] dark:text-zinc-100">{PHASE_LABEL[phase.l] ?? phase.l}</span>
                         <span className="relative block h-6 rounded-full bg-zinc-100 dark:bg-white/[0.06]">
                           <span
                             className="absolute inset-y-0 flex items-center justify-center rounded-full bg-[#05C46C] px-2 font-sans text-[11px] font-bold whitespace-nowrap text-[#0C1013]"
@@ -421,7 +430,7 @@ export function ScopeConfigurator() {
           </div>
 
           {/* 3. Live plan */}
-          <aside className={`${PANEL} flex flex-col p-5 sm:p-6 lg:col-span-2 xl:col-span-1`} aria-live="polite">
+          <aside className={`${PANEL} flex flex-col p-5 sm:p-6 lg:col-span-2 xl:sticky xl:top-24 xl:col-span-1 xl:self-start`} aria-live="polite">
             <p className={LABEL}>Your plan</p>
             {plan ? (
               <>
@@ -509,7 +518,7 @@ export function ScopeConfigurator() {
                   </Link>
                 ) : null}
 
-                <div className="mt-5 flex flex-col gap-2 pt-1 xl:mt-auto">
+                <div className="mt-5 flex flex-col gap-2 pt-1">
                   <Link
                     href="/book"
                     className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#05FF85] px-6 font-sans text-base font-semibold text-[#0C1013] transition hover:bg-[#0C1013] hover:text-white dark:hover:bg-white dark:hover:text-[#0C1013]"
