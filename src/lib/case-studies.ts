@@ -435,7 +435,6 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   quatta: {
     stats: [
       { value: "4.9", label: "App Store rating" },
-      { value: "124", label: "Ratings" },
       { value: "9", label: "Releases in 2026" },
     ],
     showcase: [
@@ -447,11 +446,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { src: "/projects/case-studies/quatta-screen-4.webp", label: "Onboarding", alt: "Quatta agent onboarding screen" },
     ],
     lead:
-      "Quatta scores your financial health, then hands you small daily missions to close the gaps. We built it in Flutter for iOS and Android from the founder's Figma design, with an AI assistant and a coaching dashboard, and we have kept shipping updates since launch. It holds a 4.9 out of 5 rating from 124 App Store ratings.",
+      "Quatta scores your financial health, then hands you small daily missions to close the gaps. We built it in Flutter for iOS and Android from the founder's Figma design, with an AI assistant and a coaching dashboard, and we have kept shipping updates since launch. It holds a 4.9 out of 5 rating on the App Store.",
     glance: [
       { label: "Client", value: "Quatta, founder Anna Palomino", href: "https://apps.apple.com/app/id6755897717" },
       { label: "Platforms", value: "iOS and Android apps, web admin dashboard" },
-      { label: "App Store rating", value: "4.9 out of 5 from 124 ratings" },
+      { label: "App Store rating", value: "4.9 out of 5" },
       { label: "Releases", value: "9 App Store versions in 2026" },
     ],
     sections: [
@@ -475,7 +474,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         heading: "The result",
         paragraphs: [
-          "Quatta launched publicly in March 2026 and holds a 4.9 out of 5 App Store rating from 124 ratings, with 9 releases since. PostHog analytics give the founder monthly reports on how users move through the app.",
+          "Quatta launched publicly in March 2026 and holds a 4.9 out of 5 App Store rating, with 9 releases since. PostHog analytics give the founder monthly reports on how users move through the app.",
         ],
       },
     ],

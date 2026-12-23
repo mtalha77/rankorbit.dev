@@ -278,29 +278,22 @@ export const hireReactDevelopersContent: ServiceSubPageContent = {
   },
   caseStudies: {
     badge: "Case Studies",
-    title: "React engagements in practice",
-    description:
-      "Three examples of how dedicated React engineers moved work forward.",
+    title: "React work our engineers have shipped",
+    description: "Two client products our React engineers built.",
     items: [
       {
-        title: "SaaS analytics dashboard rebuild",
+        slug: "teledental",
+        title: "Teledental",
         summary:
-          "A growing analytics company was stuck with a slow dashboard that had taken five years to build and was hard to change. Two RankOrbit engineers introduced a typed component library, moved data fetching to TanStack Query, and rebuilt screens incrementally behind feature flags. Customers saw no downtime.",
-        outcome: "Page load time cut by 48 percent and release frequency doubled.",
+          "A virtual dental clinic built from scratch in React: patient and dentist onboarding, dashboards, on-demand video visits and payments.",
+        outcome: "Live in five months, delivered across ten approved milestones.",
       },
       {
-        title: "Marketplace seller portal",
+        slug: "maverickmotors",
+        title: "Maverick Motors",
         summary:
-          "A logistics marketplace needed a seller portal before a funding milestone but had no frontend capacity. A dedicated React pod delivered onboarding, inventory tools, and reporting in four months, working closely with the client's backend team.",
-        outcome:
-          "Portal launched on schedule with 92 percent seller adoption in the first quarter.",
-      },
-      {
-        title: "Fintech account experience refresh",
-        summary:
-          "A digital bank wanted faster, clearer account and transfer screens without disrupting compliance reviews. One embedded React engineer modernised the design system, tightened form validation, and shipped accessibility fixes through staged rollouts.",
-        outcome:
-          "Task completion time dropped 27 percent and support tickets related to transfers fell sharply.",
+          "Full-stack polish across every page for an online-only car dealership in Texas, built with React and Tailwind CSS, followed by a four-page redesign from new Figma files.",
+        outcome: "Four key pages redesigned and polished for three screen sizes, leading to a second contract.",
       },
     ],
   },
@@ -308,29 +301,10 @@ export const hireReactDevelopersContent: ServiceSubPageContent = {
     badge: "Testimonials",
     title: "What clients say about our React engineers",
     description: "Feedback from product and engineering leaders we have worked with.",
-    items: [
-      {
-        quote:
-          "The React developer we hired behaved like a founding engineer. He challenged our designs, improved our build pipeline, and never missed a demo.",
-        name: "Amelia Hartman",
-        role: "CTO, SaaS analytics company",
-      },
-      {
-        quote:
-          "We had tried two freelancers before RankOrbit. The difference was the lead who reviewed code and kept standards consistent across the whole project.",
-        name: "Daniel Okafor",
-        role: "Head of Product, logistics marketplace",
-      },
-      {
-        quote:
-          "Hiring took days instead of months, and the engineer was shipping to production in his second week. Communication was clear throughout.",
-        name: "Priya Raman",
-        role: "VP Engineering, fintech startup",
-      },
-    ],
+    items: [],
   },
   whyChooseUs: {
-    badge: "Why RankOrbit",
+    badge: "Why Rank Orbit Dev",
     title: "Why companies hire dedicated React developers through us",
     description: "Experience, accountability, and flexibility in one partnership.",
     items: [
@@ -377,7 +351,7 @@ export const hireReactDevelopersContent: ServiceSubPageContent = {
         id: "react-hire-management",
         question: "Who manages the developers day to day?",
         answer:
-          "You do. Engineers follow your priorities, join your standups, and use your tools. RankOrbit assigns a delivery lead who monitors quality, handles administration, and steps in if anything needs escalating.",
+          "You do. Engineers follow your priorities, join your standups, and use your tools. Rank Orbit Dev assigns a delivery lead who monitors quality, handles administration, and steps in if anything needs escalating.",
       },
       {
         id: "react-hire-ip",

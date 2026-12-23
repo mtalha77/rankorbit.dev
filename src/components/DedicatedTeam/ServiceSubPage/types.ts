@@ -34,6 +34,8 @@ export type ServicePricingModel = {
 };
 
 export type ServiceCaseStudy = {
+  /** Published case study slug. When set, the card links to it and uses its cover image. */
+  slug?: string;
   title: string;
   summary: string;
   outcome: string;

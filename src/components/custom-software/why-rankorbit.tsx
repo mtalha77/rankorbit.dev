@@ -70,7 +70,7 @@ export function WhyRankOrbit({ className }: { className?: string } = {}) {
         <ScrollReveal>
           <p className="flex items-center justify-center gap-2 text-[12px] font-semibold tracking-[0.18em] text-[#0C1013] uppercase">
             <span className="size-1.5 rounded-full bg-[#05FF85]" />
-            Why RankOrbit
+            Why Rank Orbit Dev
           </p>
         </ScrollReveal>
         <ScrollReveal delay={0.08}>

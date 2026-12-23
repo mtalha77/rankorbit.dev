@@ -1,5 +1,6 @@
 import { About } from "@/components/About/About";
 import { AboutBeliefs } from "@/components/AboutPage/AboutBeliefs";
+import { AboutFounders } from "@/components/AboutPage/AboutFounders";
 import { AboutFeaturedWork } from "@/components/AboutPage/AboutFeaturedWork";
 import { AboutHero } from "@/components/AboutPage/AboutHero";
 import { AboutStoryline } from "@/components/AboutPage/AboutStoryline";
@@ -30,6 +31,7 @@ export function AboutPage() {
         spacing="standalone"
         description={ABOUT_PAGE.team.description}
       />
+      <AboutFounders />
       <TrustedCompanies />
       <AboutFeaturedWork />
       <AboutBeliefs />

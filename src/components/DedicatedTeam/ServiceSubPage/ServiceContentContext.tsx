@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
+import { getProjectBySlug } from "@/lib/projects";
 import type { ServiceSubPageContent } from "@/components/DedicatedTeam/ServiceSubPage/types";
 
 const ServiceContentContext = createContext<ServiceSubPageContent | null>(null);
@@ -114,11 +115,16 @@ export function useServiceSectionData() {
       title: c.caseStudies.title,
       description: c.caseStudies.description,
       cta: { label: "See Our Work", href: "/projects" },
-      items: c.caseStudies.items.map((item) => ({
-        title: item.title,
-        summary: item.summary,
-        href: "/projects",
-      })),
+      items: c.caseStudies.items.map((item) => {
+        const project = item.slug ? getProjectBySlug(item.slug) : undefined;
+        return {
+          title: item.title,
+          // Real outcome from the published case study, shown after the summary.
+          summary: item.outcome ? `${item.summary} ${item.outcome}` : item.summary,
+          href: project ? `/projects/${project.slug}` : "/projects",
+          image: project?.heroSrc as string | undefined,
+        };
+      }),
     },
     whyUs: {
       badge: c.whyChooseUs.badge,

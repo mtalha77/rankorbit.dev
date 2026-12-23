@@ -128,7 +128,7 @@ function buildVisitorEmail(payload: BookConfirmPayload, when: string) {
 
   const html = emailShell({
     title: "Your call is booked",
-    preheader: `You're booked with RankOrbit${when ? ` — ${when}` : ""}.`,
+    preheader: `You're booked with Rank Orbit Dev${when ? ` — ${when}` : ""}.`,
     badge: "Confirmed",
     heading: `You're booked, ${name}`,
     intro:
@@ -147,7 +147,7 @@ function buildVisitorEmail(payload: BookConfirmPayload, when: string) {
   const text = [
     `You're booked, ${payload.name}`,
     "",
-    "Thanks for scheduling a call with RankOrbit.",
+    "Thanks for scheduling a call with Rank Orbit Dev.",
     when ? `When: ${when}` : "",
     `Meeting: ${payload.title || "Discovery call"}`,
     "",

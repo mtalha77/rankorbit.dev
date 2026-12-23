@@ -1,3 +1,4 @@
+import { UPWORK_AGENCY_URL, UPWORK_RANK_LINE, UPWORK_RANK_SOURCE, UpworkProof } from "@/components/custom-software/upwork-proof";
 import { ClutchProof } from "@/components/custom-software/clutch-proof";
 import type { Metadata } from "next";
 import { canonical } from "@/lib/seo/metadata";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   alternates: canonical("/hire-developers"),
   title: "Hire Software Developers for Your Team | Rank Orbit Dev",
   description:
-    "Hire senior software developers who join your team, work in your time zone and start within 2 weeks on web, mobile, AI and SaaS products.",
+    "Hire senior software developers who join your team, overlap with your working hours and start within 2 weeks on web, mobile, AI and SaaS products.",
 };
 
 const schemas = [
@@ -28,7 +29,7 @@ const schemas = [
   serviceSchema({
     name: "Hire software developers",
     serviceType: "Software developer staffing",
-    description: "Hire senior software developers who join your team, work in your time zone and start within 2 weeks on web, mobile, AI and SaaS products.",
+    description: "Hire senior software developers who join your team, overlap with your working hours and start within 2 weeks on web, mobile, AI and SaaS products.",
     path: "/hire-developers",
   }),
   breadcrumbSchema([
@@ -62,19 +63,20 @@ export default function HireDevelopersPage() {
             <div className="text-left">
               <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-white uppercase sm:text-[13px]">
                 <span className="size-1.5 rounded-full bg-[#05FF85]" />
-                Top rated software developers
+                Senior software developers
               </p>
 
               <h1 className="font-heading mt-3 max-w-xl text-[28px] leading-[1.1] font-black tracking-[-0.035em] text-white sm:mt-4 sm:text-[48px] lg:text-[56px]">
-                Senior Software Developers. On your team. In your time zone
+                Senior Software Developers. On your team. On your hours
                 <span className="text-[#05FF85]">.</span>{" "}
               </h1>
 
               <p className="mt-4 max-w-lg text-[15px] leading-[1.55] font-medium text-white/85 sm:mt-5 sm:text-[18px]">
                 We provide you with experienced Software developers, exactly when
-                you need them. Highly responsive and in your timezone.
+                you need them. Highly responsive, with working hours that overlap yours.
               </p>
               <ClutchProof onDark className="mt-6 border-l-2 border-[#05FF85] pl-4" />
+              <UpworkProof onDark className="mt-5" />
             </div>
 
             <div className="relative w-full max-w-[440px] justify-self-center lg:max-w-none lg:justify-self-stretch">
@@ -124,7 +126,7 @@ export default function HireDevelopersPage() {
                 width: 200,
                 height: 200,
                 title: "Top Rated Plus",
-                subtitle: "Upwork",
+                subtitle: "Upwork · Top 1% in US",
               },
             ].map((badge, index) => (
               <div
@@ -134,7 +136,13 @@ export default function HireDevelopersPage() {
                 } ${index > 1 ? "border-t border-[#555555]/15 sm:border-t-0" : ""} sm:border-l-0`}
               >
                 {"title" in badge && badge.title ? (
-                  <div className="flex items-center gap-2.5" role="img" aria-label={badge.alt}>
+                  <a
+                    href={UPWORK_AGENCY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${badge.alt}. ${UPWORK_RANK_LINE} (${UPWORK_RANK_SOURCE}). Opens our Upwork profile`}
+                    className="flex items-center gap-2.5 underline-offset-4 hover:underline"
+                  >
                     <Image
                       src={badge.src}
                       alt=""
@@ -150,7 +158,7 @@ export default function HireDevelopersPage() {
                         {badge.subtitle}
                       </p>
                     </div>
-                  </div>
+                  </a>
                 ) : (
                   <Image
                     src={badge.src}

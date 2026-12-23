@@ -1,6 +1,7 @@
 "use client";
 
 import { ClutchProof } from "@/components/custom-software/clutch-proof";
+import { UpworkProof } from "@/components/custom-software/upwork-proof";
 import { SiteHeader } from "@/components/custom-software/site-header";
 import { useScopeForm } from "@/components/custom-software/scope-form";
 import { RESCUE_PROBLEM_OPTIONS } from "@/lib/scope-form-options";
@@ -61,6 +62,7 @@ export function VibeRescueHero() {
             </p>
 
             <ClutchProof className="mt-7 border-l-2 border-[#05C46C] pl-4" />
+            <UpworkProof className="mt-5" />
           </div>
 
           <section

@@ -3,7 +3,7 @@
 export const ABOUT_HEADING = "About us";
 
 export const ABOUT_DESCRIPTION =
-  "At RankOrbit, we turn ambitious ideas into digital products that matter. Our team brings together creative thinking, strategic planning, and technical expertise to design and build scalable solutions that help businesses innovate, work smarter, and grow with confidence.";
+  "At Rank Orbit Dev, we turn ambitious ideas into digital products that matter. Our team brings together creative thinking, strategic planning, and technical expertise to design and build scalable solutions that help businesses innovate, work smarter, and grow with confidence.";
 
 export const ABOUT_PRODUCT_TAGS = [
   "Web Development",

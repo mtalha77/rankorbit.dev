@@ -48,7 +48,7 @@ export const PROJECTS = [
     year: "2026",
     role: "Full-Stack Team",
     client: "Brello Health",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: "/projects/covers/brello.webp",
   },
   {
@@ -65,7 +65,7 @@ export const PROJECTS = [
     year: "2026",
     role: "Full-Stack Engineering",
     client: "Snatched",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: "/projects/covers/snatched.webp",
   },
   {
@@ -82,7 +82,7 @@ export const PROJECTS = [
     year: "2025",
     role: "Design + Development",
     client: "Teledental",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209447/teledental_qvt5r3.png",
     ),
@@ -101,7 +101,7 @@ export const PROJECTS = [
     year: "2026",
     role: "Design + Development",
     client: "Caro Health",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: "/projects/covers/caro-health.webp",
   },
   {
@@ -118,7 +118,7 @@ export const PROJECTS = [
     year: "2025",
     role: "Full-Stack Development",
     client: "SapientLogic",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: "/projects/covers/araya.webp",
   },
   {
@@ -135,7 +135,7 @@ export const PROJECTS = [
     year: "2026",
     role: "Full Platform Build",
     client: "ALTR HOUSE",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: "/projects/covers/altr-house.webp",
   },
   {
@@ -152,7 +152,7 @@ export const PROJECTS = [
     year: "2026",
     role: "Full-Stack Development",
     client: "TASK",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: "/projects/covers/task.webp",
   },
   {
@@ -162,14 +162,14 @@ export const PROJECTS = [
     title: "Quatta",
     metaTitle: "Quatta 4.9-Star Fintech App for iOS and Android | Rank Orbit Dev",
     metaDescription:
-      "How Rank Orbit Dev built Quatta in Flutter for iOS and Android: a Money Health Score, daily missions and an AI assistant, rated 4.9 from 124 App Store ratings.",
+      "How Rank Orbit Dev built Quatta in Flutter for iOS and Android: a Money Health Score, daily missions and an AI assistant, rated 4.9 on the App Store.",
     subtitle: "Fintech mobile app",
     description:
       "A Flutter app for iOS and Android that scores financial health and assigns daily missions, with an AI assistant, subscriptions and a coaching dashboard. Rated 4.9 on the App Store.",
     year: "2026",
     role: "Mobile + Web Development",
     client: "Quatta",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: "/projects/covers/quatta.webp",
   },
   {
@@ -186,7 +186,7 @@ export const PROJECTS = [
     year: "2025",
     role: "Full-Stack Polish + Redesign",
     client: "Maverick Motors",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209251/maverik_cqgyux.png",
     ),
@@ -205,7 +205,7 @@ export const PROJECTS = [
     year: "2024",
     role: "Design + Development",
     client: "BoxyPack",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209218/boxypack_bpsr2l.png",
     ),
@@ -224,7 +224,7 @@ export const PROJECTS = [
     year: "2025",
     role: "Design + Development",
     client: "VillageRithm",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209268/village_etrjmz.png",
     ),
@@ -234,7 +234,7 @@ export const PROJECTS = [
     slug: "webookguides",
     categories: ["marketplaces", "websites"] as ProjectCategory[],
     title: "WeBookGuides",
-    metaTitle: "Top-Rated Travel Booking Platform Development Project",
+    metaTitle: "WeBookGuides Guide Booking Marketplace Design | Rank Orbit Dev",
     metaDescription:
       "Explore a travel booking platform designed for seamless reservations, improved user experiences, and scalable performance. Contact Us Today",
     subtitle: "Booking & marketplace UI",
@@ -243,7 +243,7 @@ export const PROJECTS = [
     year: "2025",
     role: "Design + Development",
     client: "WeBookGuides",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209282/webook_a4hxak.png",
     ),
@@ -262,7 +262,7 @@ export const PROJECTS = [
     year: "2025",
     role: "Design + Development",
     client: "RockStarColorVisualizer",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209320/rockstar_bmagkb.png",
     ),
@@ -281,7 +281,7 @@ export const PROJECTS = [
     year: "2026",
     role: "Design + Development",
     client: "Islero Capital",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209324/islero_jekn97.png",
     ),
@@ -300,7 +300,7 @@ export const PROJECTS = [
     year: "2025",
     role: "Design + Development",
     client: "Convera Hub",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209395/convera_jwrycw.png",
     ),
@@ -319,7 +319,7 @@ export const PROJECTS = [
     year: "2025",
     role: "Design + Development",
     client: "ExecutiveRoofCoach",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209400/executiveroof_rj40ol.png",
     ),
@@ -338,7 +338,7 @@ export const PROJECTS = [
     year: "2026",
     role: "Design + Development",
     client: "Franck",
-    agency: "RankOrbit",
+    agency: "Rank Orbit Dev",
     heroSrc: heroImg(
       "https://res.cloudinary.com/dlctskgzf/image/upload/v1795209431/frank_ofsp3b.png",
     ),

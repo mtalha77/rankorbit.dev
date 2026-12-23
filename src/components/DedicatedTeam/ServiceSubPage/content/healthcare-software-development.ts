@@ -279,24 +279,28 @@ export const healthcareSoftwareDevelopmentContent: ServiceSubPageContent = {
     description: "Four of the healthcare platforms our team has built or runs today.",
     items: [
       {
+        slug: "teledental",
         title: "Teledental",
         summary:
           "A virtual dental clinic built from scratch in React: patient and dentist onboarding, dashboards, on-demand video visits and payments.",
         outcome: "",
       },
       {
+        slug: "brello-health",
         title: "Brello Health",
         summary:
           "A dedicated full-stack team working with Brello's CEO and CTO across backend, frontend, payments and marketing pages on a live telehealth platform.",
         outcome: "",
       },
       {
+        slug: "caro-health",
         title: "Caro Health",
         summary:
           "One web platform for a nationwide healthcare membership: instant sign-up, care access by plan, virtual visits, referrals and an analytics dashboard.",
         outcome: "",
       },
       {
+        slug: "araya",
         title: "Araya",
         summary:
           "A multi-tenant healthcare operations MVP built from scratch: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",

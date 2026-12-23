@@ -278,26 +278,15 @@ export const nodeJsDevelopmentContent: ServiceSubPageContent = {
   },
   caseStudies: {
     badge: "Case Studies",
-    title: "Node.js systems in production",
-    description: "Three examples of backends we designed and delivered.",
+    title: "Node.js in production",
+    description: "A client product our team built on NestJS (Node.js) microservices and still runs.",
     items: [
       {
-        title: "Ride dispatch platform",
+        slug: "araya",
+        title: "Araya",
         summary:
-          "A mobility startup needed a dispatch backend to match drivers and riders in real time across several cities. Our team built event-driven Node.js services with Redis geospatial queries and WebSocket updates, then load tested at ten times the expected volume before launch.",
-        outcome: "",
-      },
-      {
-        title: "Payments integration layer",
-        summary:
-          "A commerce company ran five payment providers through fragile custom code. RankOrbit introduced one payments API with idempotent requests, webhook verification, retry queues, and a reconciliation dashboard for the finance team.",
-        outcome: "",
-      },
-      {
-        title: "SaaS notification service",
-        summary:
-          "A B2B platform needed dependable email, SMS, and in-app alerts that did not hold up product teams. RankOrbit built a Node.js notification service with templates, retry queues, and delivery analytics shared across products.",
-        outcome: "",
+          "A working healthcare operations MVP built from scratch with Next.js, TypeScript and NestJS microservices on AWS: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
+        outcome: "The same team has kept shipping on it for more than a year.",
       },
     ],
   },
@@ -305,30 +294,11 @@ export const nodeJsDevelopmentContent: ServiceSubPageContent = {
     badge: "Testimonials",
     title: "What clients say about our Node.js work",
     description: "Feedback from product and engineering leaders we have worked with.",
-    items: [
-      {
-        quote:
-          "Our RankOrbit engineer built the database, the API, and the whole admin interface. Having one person who understood everything saved us months.",
-        name: "Marcus Lindqvist",
-        role: "Founder, healthtech startup",
-      },
-      {
-        quote:
-          "They asked the right questions about our process before writing code, and the portal they delivered matched how our team actually works.",
-        name: "Sofia Alvarez",
-        role: "Operations Director, manufacturing company",
-      },
-      {
-        quote:
-          "Clear weekly updates, honest estimates, and clean code. It felt like hiring from our own team, without the recruiting headache.",
-        name: "Tomas Becker",
-        role: "CEO, marketplace platform",
-      },
-    ],
+    items: [],
   },
   whyChooseUs: {
-    badge: "Why RankOrbit",
-    title: "Why choose RankOrbit as your Node JS development company",
+    badge: "Why Rank Orbit Dev",
+    title: "Why choose Rank Orbit Dev as your Node JS development company",
     description: "Experience, accountability, and flexibility in one partnership.",
     items: [
       {

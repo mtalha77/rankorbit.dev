@@ -42,11 +42,22 @@ export const BRAND = {
   foundingYear: "2023",
   /** Public team size, confirmed by Talha 17 Dec 2026. */
   minEmployees: 80,
-  /** Co-founder and blog author, confirmed by Talha 17 Dec 2026. */
+  /**
+   * The two co-founders, confirmed by Talha 23 Dec 2026. M Talha is also the blog author.
+   * Shown on /about only (not the home page), and in the Organization schema.
+   */
   founders: [
+    {
+      name: "Talha Arif",
+      jobTitle: "Co-founder",
+      /** Shown on /about. M Talha has no location line, by Talha's decision (23 Dec 2026). */
+      location: "Based in the United States" as string | undefined,
+      sameAs: ["https://www.linkedin.com/in/talha-arif-dev/"],
+    },
     {
       name: "M Talha",
       jobTitle: "Co-founder",
+      location: undefined as string | undefined,
       sameAs: ["https://www.linkedin.com/in/mtalha77/"],
     },
   ],
@@ -60,6 +71,7 @@ export const BRAND = {
    */
   sameAs: [
     "https://www.linkedin.com/company/rankorbitdev/",
+    "https://www.upwork.com/agencies/rankorbitdev/",
     "https://www.facebook.com/rankorbitdev/",
     "https://www.instagram.com/rankorbit.dev/",
     "https://x.com/rankorbitdev",
