@@ -42,8 +42,16 @@ export const BRAND = {
   foundingYear: "2023",
   /** Public team size, confirmed by Talha 17 Dec 2026. */
   minEmployees: 80,
-  /** Co-founder and blog author, confirmed by Talha 17 Dec 2026. */
+  /**
+   * The two co-founders, confirmed by Talha 23 Dec 2026. M Talha is also the blog author.
+   * Shown on /about only (not the home page), and in the Organization schema.
+   */
   founders: [
+    {
+      name: "Talha Arif",
+      jobTitle: "Co-founder",
+      sameAs: ["https://www.linkedin.com/in/talha-arif-dev/"],
+    },
     {
       name: "M Talha",
       jobTitle: "Co-founder",

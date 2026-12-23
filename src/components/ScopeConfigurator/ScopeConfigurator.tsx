@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ComponentType } from "react";
+import { useMemo, useState, type ComponentType, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -35,12 +35,11 @@ import {
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { sectionPaddingX } from "@/lib/design";
 import { getProjectBySlug } from "@/lib/projects";
+import { CORE, FEATS_BY_TYPE, PHASE_LABEL, buildPlan, planText } from "./plan";
 import { ScopeSketch } from "./ScopeSketch";
 import {
   STACK_CATS,
   TYPE_LABELS,
-  buildArchNotes,
-  buildStack,
   buildTimeline,
   type BuildType,
   type ConfigState,
@@ -48,6 +47,9 @@ import {
   type Scale,
   type StackResult,
   type Timeline,
+  PLATFORM_LABELS,
+  hasMobileApp,
+  type Platform,
 } from "./logic";
 
 /**
@@ -90,120 +92,6 @@ const FEAT_ICON: Record<Feature, IconType> = {
   maps: MapPin,
 };
 
-/**
- * The features that make sense for each product type, in that product's own words.
- * Ids stay the shared ones from logic.ts, so the estimate and stack logic is unchanged.
- */
-const FEATS_BY_TYPE: Record<BuildType, readonly (readonly [Feature, string])[]> = {
-  saas: [
-    ["auth", "Sign-in & roles"],
-    ["payments", "Subscriptions & billing"],
-    ["admin", "Admin panel"],
-    ["analytics", "Dashboards & reports"],
-    ["multitenant", "Team workspaces"],
-    ["integrations", "Integrations"],
-    ["notifications", "Notifications"],
-    ["search", "Search & filters"],
-    ["files", "File imports"],
-    ["chat", "In-app chat"],
-    ["ai_feat", "AI features"],
-    ["realtime", "Live updates"],
-    ["mobile_feat", "Mobile app"],
-  ],
-  marketplace: [
-    ["auth", "Buyer & seller accounts"],
-    ["search", "Search & filters"],
-    ["payments", "Payments & payouts"],
-    ["booking", "Booking & orders"],
-    ["chat", "Buyer-seller chat"],
-    ["maps", "Map search"],
-    ["admin", "Admin & moderation"],
-    ["notifications", "Notifications"],
-    ["analytics", "Seller dashboard"],
-    ["files", "Photo uploads"],
-    ["ai_feat", "AI matching"],
-    ["mobile_feat", "Mobile app"],
-  ],
-  ecom: [
-    ["payments", "Cart & checkout"],
-    ["search", "Catalog search"],
-    ["admin", "Orders & inventory"],
-    ["auth", "Customer accounts"],
-    ["notifications", "Order updates"],
-    ["analytics", "Sales analytics"],
-    ["integrations", "Shipping & tax tools"],
-    ["ai_feat", "AI recommendations"],
-    ["chat", "Support chat"],
-    ["mobile_feat", "Mobile app"],
-  ],
-  mobile: [
-    ["auth", "Sign-in & profiles"],
-    ["notifications", "Push notifications"],
-    ["payments", "In-app payments"],
-    ["chat", "Chat"],
-    ["booking", "Booking"],
-    ["maps", "Maps & location"],
-    ["video", "Video calls"],
-    ["search", "Search"],
-    ["files", "Camera & uploads"],
-    ["ai_feat", "AI assistant"],
-    ["realtime", "Live updates"],
-    ["analytics", "Usage analytics"],
-    ["admin", "Admin dashboard"],
-  ],
-  ai: [
-    ["auth", "Sign-in & accounts"],
-    ["files", "Document upload"],
-    ["search", "Answers with sources"],
-    ["realtime", "Streaming answers"],
-    ["integrations", "Connect your tools"],
-    ["analytics", "Usage analytics"],
-    ["payments", "Usage billing"],
-    ["multitenant", "Team workspaces"],
-    ["admin", "Admin & prompt controls"],
-    ["mobile_feat", "Mobile app"],
-  ],
-  automation: [
-    ["integrations", "Connect your systems"],
-    ["notifications", "Alerts"],
-    ["admin", "Run history"],
-    ["files", "File handling"],
-    ["ai_feat", "AI steps"],
-    ["realtime", "Instant triggers"],
-    ["analytics", "Reports"],
-    ["auth", "Team access"],
-  ],
-  api: [
-    ["auth", "API keys & auth"],
-    ["integrations", "Webhooks"],
-    ["analytics", "Usage analytics"],
-    ["payments", "Usage billing"],
-    ["admin", "Developer dashboard"],
-    ["realtime", "Live event stream"],
-    ["files", "File endpoints"],
-    ["search", "Search endpoint"],
-  ],
-  desktop: [
-    ["auth", "Sign-in & licensing"],
-    ["files", "Local files"],
-    ["search", "Find in files"],
-    ["integrations", "Cloud sync"],
-    ["notifications", "System notifications"],
-    ["ai_feat", "AI tools"],
-    ["analytics", "Charts & reports"],
-    ["payments", "Paid licenses"],
-  ],
-  portfolio: [
-    ["search", "Project filters"],
-    ["booking", "Book a call"],
-    ["admin", "Content editor"],
-    ["analytics", "Visitor analytics"],
-    ["chat", "Live chat"],
-    ["maps", "Location map"],
-    ["payments", "Sell online"],
-  ],
-};
-
 const SCALE_OPTS: Opt<Scale>[] = [
   { v: "pilot", title: "Private beta", sub: "Up to 100" },
   { v: "mvp", title: "MVP", sub: "Up to 500" },
@@ -218,19 +106,6 @@ const TL_OPTS: Opt<Timeline>[] = [
   { v: "comfortable", title: "3 to 6 months" },
   { v: "flexible", title: "Flexible" },
 ];
-
-/** Features a first release of each product type usually cannot ship without. */
-const CORE: Record<BuildType, readonly Feature[]> = {
-  saas: ["auth", "payments", "admin"],
-  mobile: ["auth", "notifications"],
-  marketplace: ["auth", "search", "payments", "admin"],
-  ai: ["auth", "files", "search"],
-  ecom: ["payments", "search", "admin"],
-  automation: ["integrations", "admin", "notifications"],
-  api: ["auth", "integrations"],
-  desktop: ["auth", "files"],
-  portfolio: ["search", "booking"],
-};
 
 /** Features switched on when a product type is picked, so the plan is useful after one click. */
 const STARTER: Record<BuildType, readonly Feature[]> = CORE;
@@ -259,15 +134,6 @@ function closestSlug(state: ConfigState): string | null {
   if (state.feats.includes("multitenant")) return "araya";
   return CLOSEST[state.type];
 }
-
-/** Plain-language names for the build stages that logic.ts returns. */
-const PHASE_LABEL: Record<string, string> = {
-  "Architecture, design system, repo setup": "Scope, design and setup",
-  "Auth, user management, onboarding flow": "Sign-in, accounts and onboarding",
-  "Stripe integration, webhook handlers": "Payments",
-  "Core product feature build": "Core features",
-  "QA, performance testing, deployment, handoff": "Testing, launch and handover",
-};
 
 /** Parses "Wk 3–4" or "Wk 5" into [start, end]. */
 function weekRange(label: string): [number, number] {
@@ -305,37 +171,45 @@ function Chip({
 function StackDetails({ stack, notes }: { stack: StackResult; notes: string[] }) {
   const keys = Object.keys(stack) as (keyof StackResult)[];
   return (
-    <details className={`${PANEL} group mt-4 px-5 py-4 sm:px-6`}>
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-sans text-base font-bold text-[#0C1013] dark:text-white [&::-webkit-details-marker]:hidden">
-        For your technical team: recommended stack and build notes
-        <span aria-hidden className="text-2xl leading-none text-[#049B56] transition-transform group-open:rotate-45 dark:text-[#05FF85]">
-          +
-        </span>
-      </summary>
-      <dl className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className={`${PANEL} mt-4 p-5 sm:p-6`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <p className={LABEL}>Recommended tech stack</p>
+        <p className="font-sans text-[13px] text-[#757472] dark:text-zinc-400">
+          Picked from your choices. Share it with your technical team.
+        </p>
+      </div>
+      <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {keys.map((k) => {
           const item = stack[k];
           if (!item) return null;
           return (
-            <div key={k}>
-              <dt className="font-sans text-[13px] text-[#757472] dark:text-zinc-400">{STACK_CATS[k]}</dt>
-              <dd className="mt-0.5 font-mono text-[14px] font-medium text-[#0C1013] dark:text-zinc-100">{item.v}</dd>
-              <dd className="mt-1 font-sans text-[13px] leading-relaxed text-[#757472] dark:text-zinc-400">{item.w}</dd>
+            <div key={k} className="rounded-2xl border border-zinc-200 p-4 dark:border-white/10">
+              <dt className="font-sans text-[12px] font-semibold tracking-[0.1em] text-[#757472] uppercase dark:text-zinc-400">{STACK_CATS[k]}</dt>
+              <dd className="mt-1 font-sans text-[15px] font-bold text-[#0C1013] dark:text-white">{item.v}</dd>
+              <dd className="mt-1.5 font-sans text-[13px] leading-relaxed text-[#52525C] dark:text-zinc-300">{item.w}</dd>
             </div>
           );
         })}
       </dl>
       {notes.length ? (
-        <ul className="mt-5 space-y-2 border-t border-zinc-200 pt-4 dark:border-white/10">
-          {notes.map((n) => (
-            <li key={n} className="flex gap-2.5 font-sans text-[14px] leading-relaxed text-[#52525C] dark:text-zinc-300">
-              <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-[#05C46C]" />
-              {n}
-            </li>
-          ))}
-        </ul>
+        <details className="group mt-4 border-t border-zinc-200 pt-4 dark:border-white/10">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-sans text-[14px] font-semibold text-[#0C1013] dark:text-white [&::-webkit-details-marker]:hidden">
+            Build notes for engineers
+            <span aria-hidden className="text-xl leading-none text-[#049B56] transition-transform group-open:rotate-45 dark:text-[#05FF85]">
+              +
+            </span>
+          </summary>
+          <ul className="mt-3 space-y-2">
+            {notes.map((n) => (
+              <li key={n} className="flex gap-2.5 font-sans text-[14px] leading-relaxed text-[#52525C] dark:text-zinc-300">
+                <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-[#05C46C]" />
+                {n}
+              </li>
+            ))}
+          </ul>
+        </details>
       ) : null}
-    </details>
+    </div>
   );
 }
 
@@ -343,30 +217,51 @@ export function ScopeConfigurator() {
   const [state, setState] = useState<ConfigState>(INITIAL);
 
   const plan = useMemo(() => {
-    if (!state.type) return null;
-    const type = state.type;
-    const timeline = buildTimeline(state);
-    const arch = buildArchNotes(state);
-    const core = CORE[type];
-    // Launch first: the essentials for this product type, topped up to four in the order picked.
-    const first = state.feats.filter((f) => core.includes(f));
-    for (const f of state.feats) {
-      if (first.length >= 4) break;
-      if (!first.includes(f)) first.push(f);
-    }
-    let later = state.feats.filter((f) => !first.includes(f));
-    let firstWeeks = buildTimeline({ ...state, feats: first }).w;
-    // A split only helps when it saves real time. Otherwise everything ships in one launch.
-    if (timeline.w - firstWeeks < 2) {
-      first.push(...later);
-      later = [];
-      firstWeeks = timeline.w;
-    }
+    const base = buildPlan(state);
+    if (!base) return null;
     const slug = closestSlug(state);
     const project = slug ? getProjectBySlug(slug) : null;
     const stat = slug ? CASE_STUDIES[slug]?.stats[0] : undefined;
-    return { type, timeline, arch, first, later, firstWeeks, project, stat, stack: buildStack(state) };
+    return { ...base, project, stat };
   }, [state]);
+
+  const mobileApp = hasMobileApp(state);
+  const platform: Platform = state.platform ?? "both";
+
+  // Sending the plan to the visitor (and to our team) by email.
+  const [send, setSend] = useState<{ status: "idle" | "sending" | "sent" | "error"; message?: string }>({ status: "idle" });
+  const [copied, setCopied] = useState(false);
+
+  const sendPlan = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    setSend({ status: "sending" });
+    try {
+      const res = await fetch("/api/scope-plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ firstName: data.get("firstName"), email: data.get("email"), state }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) throw new Error(json.error || "Could not send the plan");
+      setSend({ status: "sent" });
+      const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event: "generate_lead", lead_source: "/scope", lead_industry: state.type ?? "" });
+    } catch (error) {
+      setSend({ status: "error", message: error instanceof Error ? error.message : "Could not send the plan" });
+    }
+  };
+
+  const copyPlan = async () => {
+    try {
+      await navigator.clipboard.writeText(planText(state));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   /** Weeks a feature would add to the current plan. Shown on chips that are not picked yet. */
   const addedWeeks = (feat: Feature) => {
@@ -458,6 +353,19 @@ export function ScopeConfigurator() {
               </p>
             )}
 
+            {mobileApp ? (
+              <>
+                <p className="mt-4 font-sans text-[13px] font-semibold text-[#0C1013] dark:text-white">Which phones?</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {(Object.keys(PLATFORM_LABELS) as Platform[]).map((v) => (
+                    <Chip key={v} selected={platform === v} onClick={() => setState((s) => ({ ...s, platform: v }))} className="!py-1.5">
+                      <span className="text-[13px]">{PLATFORM_LABELS[v]}</span>
+                    </Chip>
+                  ))}
+                </div>
+              </>
+            ) : null}
+
             <p className={`${LABEL} mt-5`}>3. Users at launch</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {SCALE_OPTS.map(({ v, title: t, sub }) => (
@@ -495,7 +403,7 @@ export function ScopeConfigurator() {
                 </p>
               </div>
               <div className="mt-5">
-<ScopeSketch type={state.type} feats={state.feats} />
+<ScopeSketch type={state.type} feats={state.feats} platform={platform} />
               </div>
             </div>
 
@@ -627,13 +535,70 @@ export function ScopeConfigurator() {
                     Book a call about this plan
                     <ArrowRight className="size-4" />
                   </Link>
-                  <button
-                    type="button"
-                    onClick={() => setState(INITIAL)}
-                    className="h-10 font-sans text-[14px] font-medium text-[#757472] transition hover:text-[#0C1013] dark:text-zinc-400 dark:hover:text-white"
-                  >
-                    Start over
-                  </button>
+                </div>
+
+                <div className="mt-4 rounded-2xl border border-zinc-200 p-4 dark:border-white/10">
+                  <p className="font-sans text-[14px] font-bold text-[#0C1013] dark:text-white">Keep a copy of this plan</p>
+                  {send.status === "sent" ? (
+                    <p className="mt-2 flex items-start gap-2 font-sans text-[14px] text-[#049B56] dark:text-[#05FF85]" role="status">
+                      <Check className="mt-0.5 size-4 shrink-0" strokeWidth={2.4} />
+                      Sent. Check your inbox for the full plan and tech stack.
+                    </p>
+                  ) : (
+                    <form onSubmit={sendPlan} className="mt-2 flex flex-col gap-2">
+                      <p className="font-sans text-[13px] leading-snug text-[#52525C] dark:text-zinc-300">
+                        We email you the estimate, launch split and tech stack. Our team gets the same copy, so the call starts from it.
+                      </p>
+                      <input
+                        name="firstName"
+                        required
+                        autoComplete="given-name"
+                        placeholder="First name"
+                        aria-label="First name"
+                        className="h-10 rounded-lg border border-zinc-300 bg-white px-3 font-sans text-[14px] text-[#0C1013] outline-none focus:border-[#05C46C] dark:border-white/15 dark:bg-white/[0.04] dark:text-white"
+                      />
+                      <input
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        placeholder="Work email"
+                        aria-label="Work email"
+                        className="h-10 rounded-lg border border-zinc-300 bg-white px-3 font-sans text-[14px] text-[#0C1013] outline-none focus:border-[#05C46C] dark:border-white/15 dark:bg-white/[0.04] dark:text-white"
+                      />
+                      <button
+                        type="submit"
+                        disabled={send.status === "sending"}
+                        className="h-10 rounded-full bg-[#0C1013] font-sans text-[14px] font-semibold text-white transition hover:opacity-90 disabled:opacity-60 dark:bg-white dark:text-[#0C1013]"
+                      >
+                        {send.status === "sending" ? "Sending…" : "Email me this plan"}
+                      </button>
+                      {send.status === "error" ? (
+                        <p className="font-sans text-[13px] text-red-600 dark:text-red-400" role="alert">
+                          {send.message}. You can still copy the plan below.
+                        </p>
+                      ) : null}
+                    </form>
+                  )}
+                  <div className="mt-2 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={copyPlan}
+                      className="font-sans text-[13px] font-semibold text-[#049B56] underline-offset-2 hover:underline dark:text-[#05FF85]"
+                    >
+                      {copied ? "Copied" : "Copy plan as text"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setState(INITIAL);
+                        setSend({ status: "idle" });
+                      }}
+                      className="font-sans text-[13px] font-medium text-[#757472] transition hover:text-[#0C1013] dark:text-zinc-400 dark:hover:text-white"
+                    >
+                      Start over
+                    </button>
+                  </div>
                 </div>
               </>
             ) : (

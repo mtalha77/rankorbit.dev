@@ -28,17 +28,49 @@ export type Feature =
 export type Scale = "pilot" | "mvp" | "early" | "growth" | "scale";
 export type Timeline = "asap" | "normal" | "comfortable" | "flexible";
 
+/** Which phones a mobile app targets. Only read when the product includes a mobile app. */
+export type Platform = "both" | "ios" | "android";
+
 export type ConfigState = {
   type: BuildType | null;
   feats: Feature[];
   scale: Scale | null;
   tl: Timeline | null;
+  platform?: Platform;
 };
+
+export const PLATFORM_LABELS: Record<Platform, string> = {
+  both: "iOS and Android",
+  ios: "iOS only",
+  android: "Android only",
+};
+
+/** True when the plan includes a phone app, either as the product or as an add-on. */
+export function hasMobileApp(S: ConfigState) {
+  return S.type === "mobile" || S.feats.includes("mobile_feat");
+}
 
 export type StackItem = { v: string; w: string };
 export type StackResult = Partial<
   Record<
-    "frontend" | "backend" | "database" | "auth" | "payments" | "realtime" | "ai" | "storage" | "hosting",
+    | "frontend"
+    | "mobile"
+    | "backend"
+    | "database"
+    | "auth"
+    | "payments"
+    | "realtime"
+    | "ai"
+    | "search"
+    | "messaging"
+    | "video"
+    | "maps"
+    | "notifications"
+    | "storage"
+    | "analytics"
+    | "hosting"
+    | "release"
+    | "quality",
     StackItem
   >
 >;
@@ -67,15 +99,44 @@ export const SCALE_LABELS: Record<Scale, string> = {
 
 export const STACK_CATS: Record<keyof StackResult, string> = {
   frontend: "Frontend",
+  mobile: "Mobile app",
   backend: "Backend",
   database: "Database",
-  auth: "Auth",
+  auth: "Sign-in",
   payments: "Payments",
   realtime: "Real-time",
   ai: "AI layer",
-  storage: "Storage",
+  search: "Search",
+  messaging: "Chat",
+  video: "Video calls",
+  maps: "Maps",
+  notifications: "Notifications",
+  storage: "File storage",
+  analytics: "Analytics",
   hosting: "Hosting",
+  release: "App stores",
+  quality: "Testing and monitoring",
 };
+
+/** The phone app layer, picked from the platforms the visitor chose. */
+function mobileStack(platform: Platform): StackItem {
+  if (platform === "ios") {
+    return {
+      v: "Swift + SwiftUI",
+      w: "Apple's native tools. Best fit when the app is iPhone only and leans on Apple features such as HealthKit, Apple Pay or widgets.",
+    };
+  }
+  if (platform === "android") {
+    return {
+      v: "Kotlin + Jetpack Compose",
+      w: "Google's native tools. Best fit when the app is Android only and needs deep device access or runs on a wide range of phones.",
+    };
+  }
+  return {
+    v: "React Native (Expo) or Flutter",
+    w: "One codebase ships to both the App Store and Google Play, so both platforms launch together and stay in step. We pick between the two on the call, based on your team and the features you need.",
+  };
+}
 
 export function buildStack(S: ConfigState): StackResult {
   const t = S.type;
@@ -90,11 +151,16 @@ export function buildStack(S: ConfigState): StackResult {
   const isAutomation = t === "automation";
   const isPortfolio = t === "portfolio";
 
-  if (isMob) {
-    r.frontend = {
-      v: "React Native + Expo",
-      w: "Cross-platform iOS and Android from one codebase. Expo handles OTA updates and native modules without Xcode overhead.",
-    };
+  if (isMob) r.mobile = mobileStack(S.platform ?? "both");
+
+  if (t === "mobile") {
+    // A phone app has no web frontend unless the team needs an admin dashboard.
+    if (f.includes("admin")) {
+      r.frontend = {
+        v: "Next.js admin dashboard",
+        w: "A web dashboard for your team to manage users, content and orders. Customers only ever see the phone app.",
+      };
+    }
   } else if (isDesktop) {
     r.frontend = {
       v: "Electron + React",
@@ -112,7 +178,7 @@ export function buildStack(S: ConfigState): StackResult {
     };
   } else if (isAI) {
     r.frontend = {
-      v: "Next.js 14 (App Router)",
+      v: "Next.js (App Router)",
       w: "Server components handle streaming AI responses natively. Edge runtime keeps latency low for LLM calls.",
     };
   } else if (isEcom) {
@@ -122,7 +188,7 @@ export function buildStack(S: ConfigState): StackResult {
     };
   } else {
     r.frontend = {
-      v: "Next.js 14 (App Router)",
+      v: "Next.js (App Router)",
       w: "TypeScript-first, SSR built in, API routes co-located. Ships fast and scales to 100k+ without re-architecture.",
     };
   }
@@ -199,7 +265,7 @@ export function buildStack(S: ConfigState): StackResult {
     r.payments = {
       v: isMkt ? "Stripe Connect" : "Stripe Billing",
       w: isMkt
-        ? "Stripe Connect handles split payments, payouts to sellers, and platform fees. The only viable choice for marketplace payment flows."
+        ? "Stripe Connect handles split payments, payouts to sellers, and platform fees. The standard choice for marketplace payment flows."
         : "Handles subscriptions, proration, invoicing, and dunning automatically. Integrates with webhooks for lifecycle events.",
     };
   }
@@ -216,8 +282,8 @@ export function buildStack(S: ConfigState): StackResult {
 
   if (isAI) {
     r.ai = {
-      v: "OpenAI API + LangChain",
-      w: "OpenAI for foundation models, LangChain for chains, agents, and memory. LangSmith for tracing and eval in production.",
+      v: "LLM API (OpenAI or Anthropic) + LangChain",
+      w: "A hosted foundation model for answers, LangChain for retrieval, agents and memory, and tracing so answer quality can be measured in production.",
     };
   }
 
@@ -248,6 +314,71 @@ export function buildStack(S: ConfigState): StackResult {
         sc === "scale"
           ? "Container-based deployment with auto-scaling. RDS Multi-AZ for database HA."
           : "Zero-config deployments, preview environments, and managed Postgres. Right-sized for MVP through early traction.",
+    };
+  }
+
+  if (f.includes("search") && !isPortfolio) {
+    r.search = {
+      v: sc === "scale" || sc === "growth" ? "Typesense or Algolia" : "Postgres full-text search",
+      w:
+        sc === "scale" || sc === "growth"
+          ? "A dedicated search engine keeps results instant with typo tolerance and filters across large catalogs."
+          : "Built into the database you already run. Fast enough for early catalogs, with a clear upgrade path to a search engine later.",
+    };
+  }
+
+  if (f.includes("chat")) {
+    r.messaging = {
+      v: sc === "scale" ? "Stream Chat" : "Supabase Realtime chat",
+      w:
+        sc === "scale"
+          ? "A managed chat service with typing indicators, read receipts and moderation, built for very large audiences."
+          : "Messages stored in your own database with live delivery. No extra vendor until volume demands one.",
+    };
+  }
+
+  if (f.includes("video")) {
+    r.video = {
+      v: "Twilio Video or Daily",
+      w: "Managed video rooms with recording and waiting rooms. For healthcare visits we use a provider plan that includes a BAA.",
+    };
+  }
+
+  if (f.includes("maps")) {
+    r.maps = {
+      v: "Mapbox or Google Maps Platform",
+      w: "Map display, address search and distance calculations. We choose on pricing for your expected map loads.",
+    };
+  }
+
+  if (f.includes("notifications")) {
+    r.notifications = {
+      v: isMob ? "Push (APNs and FCM) + email + SMS" : "Email (Resend) + SMS (Twilio)",
+      w: isMob
+        ? "Native push through Apple and Google, with email and SMS as fallbacks so important alerts are not missed."
+        : "Transactional email and text messages with delivery tracking, sent from templates your team can edit.",
+    };
+  }
+
+  if (f.includes("analytics")) {
+    r.analytics = {
+      v: "PostHog",
+      w: "Product analytics, funnels and session replays in one tool, so you can see what users do after launch.",
+    };
+  }
+
+  if (isMob) {
+    const p = S.platform ?? "both";
+    r.release = {
+      v: p === "ios" ? "App Store + TestFlight" : p === "android" ? "Google Play + internal testing" : "App Store and Google Play",
+      w: "We prepare the listings, screenshots and review forms, run beta builds with your testers, and handle store review until the app is approved.",
+    };
+  }
+
+  if (t) {
+    r.quality = {
+      v: "Automated tests, CI and Sentry",
+      w: "Tests run on every change, each feature gets a preview build for your review, and error monitoring alerts us before users report a problem.",
     };
   }
 

@@ -234,7 +234,7 @@ export const PROJECTS = [
     slug: "webookguides",
     categories: ["marketplaces", "websites"] as ProjectCategory[],
     title: "WeBookGuides",
-    metaTitle: "Top-Rated Travel Booking Platform Development Project",
+    metaTitle: "WeBookGuides Guide Booking Marketplace Design | Rank Orbit Dev",
     metaDescription:
       "Explore a travel booking platform designed for seamless reservations, improved user experiences, and scalable performance. Contact Us Today",
     subtitle: "Booking & marketplace UI",

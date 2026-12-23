@@ -1,8 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import type { BuildType, Feature } from "./logic";
+import type { BuildType, Feature, Platform } from "./logic";
+
+/** Which phone shell to draw. "both" draws iPhone frames unless a phone asks for Android. */
+const PlatformContext = createContext<Platform>("both");
 
 /**
  * Live sketch for the scope studio. Each product type gets its own layout, so a marketplace
@@ -76,12 +79,21 @@ function Browser({ url, children, dark = false }: { url: string; children: React
   );
 }
 
-function Phone({ children, className = "" }: { children: ReactNode; className?: string }) {
+function Phone({ children, className = "", os }: { children: ReactNode; className?: string; os?: "ios" | "android" }) {
+  const platform = useContext(PlatformContext);
+  const android = (os ?? (platform === "android" ? "android" : "ios")) === "android";
   return (
-    <div className={`overflow-hidden rounded-[1.7em] border-[0.4em] border-[#22262A] bg-white shadow-[0_2em_3em_-1.5em_rgba(0,0,0,0.9)] ${className}`}>
+    <div
+      className={`overflow-hidden border-[0.4em] border-[#22262A] bg-white shadow-[0_2em_3em_-1.5em_rgba(0,0,0,0.9)] ${android ? "rounded-[1.1em]" : "rounded-[1.7em]"} ${className}`}
+    >
       <div className="relative flex aspect-[9/18.5] flex-col">
-        <span className="absolute top-[0.5em] left-1/2 h-[0.7em] w-[3.2em] -translate-x-1/2 rounded-full bg-[#22262A]" />
+        {android ? (
+          <span className="absolute top-[0.55em] left-1/2 size-[0.6em] -translate-x-1/2 rounded-full bg-[#22262A]" />
+        ) : (
+          <span className="absolute top-[0.5em] left-1/2 h-[0.7em] w-[3.2em] -translate-x-1/2 rounded-full bg-[#22262A]" />
+        )}
         <div className="flex min-h-0 flex-1 flex-col px-[0.8em] pt-[1.9em] pb-[0.6em]">{children}</div>
+        {android ? <span className="mx-auto mb-[0.35em] block h-[0.18em] w-[2.6em] rounded-full bg-zinc-300" /> : null}
       </div>
     </div>
   );
@@ -401,10 +413,12 @@ function EcomSketch({ has }: { has: Has }) {
 
 /* ---------- Mobile app: phones first, admin only if picked ---------- */
 function MobileSketch({ has }: { has: Has }) {
+  const platform = useContext(PlatformContext);
   const main: Feature | "detail" =
     (["video", "chat", "booking", "maps"] as Feature[]).find((f) => has(f)) ?? "detail";
   return (
-    <div className="flex items-end justify-center gap-[1.4em]" style={{ fontSize: "0.86em" }}>
+    <div style={{ fontSize: "0.86em" }}>
+    <div className="flex items-end justify-center gap-[1.4em]">
       <Show when={has("admin")} className="w-[36%] self-center">
         <Browser url="admin.yourapp.com">
           <div className="flex h-full flex-col gap-[0.5em] p-[0.7em]">
@@ -454,7 +468,7 @@ function MobileSketch({ has }: { has: Has }) {
       </Phone>
 
       {/* Main feature screen */}
-      <Phone className="w-[26%]">
+      <Phone className="w-[26%]" os={platform === "both" ? "android" : undefined}>
         {main === "video" ? (
           <div className="relative -mx-[0.8em] -mt-[1.9em] flex flex-1 flex-col justify-end bg-gradient-to-b from-[#1d3a2c] to-[#0C1013] p-[0.8em]">
             <span className="absolute top-[2.4em] right-[0.8em] block h-[3.6em] w-[2.6em] rounded-[0.5em] bg-white/20" />
@@ -558,6 +572,10 @@ function MobileSketch({ has }: { has: Has }) {
         </div>
         <TabBar active={3} />
       </Phone>
+    </div>
+      <p className="mt-[1em] text-center text-[0.78em] font-semibold text-white/70">
+        {platform === "ios" ? "Native iPhone app" : platform === "android" ? "Native Android app" : "One app for iPhone and Android"}
+      </p>
     </div>
   );
 }
@@ -936,12 +954,21 @@ const SKETCH: Record<BuildType, (props: { has: Has }) => ReactNode> = {
   portfolio: PortfolioSketch,
 };
 
-export function ScopeSketch({ type, feats }: { type: BuildType | null; feats: readonly Feature[] }) {
+export function ScopeSketch({
+  type,
+  feats,
+  platform = "both",
+}: {
+  type: BuildType | null;
+  feats: readonly Feature[];
+  platform?: Platform;
+}) {
   const has: Has = (f) => feats.includes(f);
   const Sketch = type ? SKETCH[type] : null;
   const companion = type !== null && type !== "mobile" && has("mobile_feat");
 
   return (
+    <PlatformContext.Provider value={platform}>
     <div data-light className="relative w-full" style={{ containerType: "inline-size" }} aria-hidden>
       <div style={{ fontSize: "2.3cqw" }}>
         {Sketch && type ? (
@@ -973,5 +1000,6 @@ export function ScopeSketch({ type, feats }: { type: BuildType | null; feats: re
         )}
       </div>
     </div>
+    </PlatformContext.Provider>
   );
 }
