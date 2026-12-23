@@ -67,17 +67,18 @@ function ContactDetailRow({
 const FORM_FIELDS = [
   { id: "name", num: "01", label: "Name", placeholder: "Your full name", type: "text" as const },
   { id: "email", num: "02", label: "Email", placeholder: "you@company.com", type: "email" as const },
-  { id: "company", num: "03", label: "Company", placeholder: "Company or organization", type: "text" as const },
+  { id: "company", num: "03", label: "Product or business name", placeholder: "Your product or business", type: "text" as const },
+  { id: "phone", num: "04", label: "Phone number (optional)", placeholder: "(555) 555-0100", type: "tel" as const },
   {
     id: "project",
-    num: "04",
+    num: "05",
     label: "One line describing the project",
     placeholder: "What are you building?",
     type: "text" as const,
   },
   {
     id: "budget",
-    num: "05",
+    num: "06",
     label: "Budget range",
     placeholder: "Choose a range",
     type: "select" as const,
@@ -85,7 +86,7 @@ const FORM_FIELDS = [
   },
   {
     id: "timeline",
-    num: "06",
+    num: "07",
     label: "Timeline",
     placeholder: "Choose a timeline",
     type: "select" as const,
@@ -128,6 +129,7 @@ export function ContactSection() {
           name: String(data.get("name") || name || "").trim(),
           email: String(data.get("email") || "").trim(),
           company: String(data.get("company") || "").trim(),
+          phone: String(data.get("phone") || "").trim(),
           project: String(data.get("project") || "").trim(),
           budget: String(data.get("budget") || "").trim(),
           timeline: String(data.get("timeline") || "").trim(),
@@ -217,8 +219,8 @@ export function ContactSection() {
                     id={field.id}
                     name={field.id}
                     type={field.type}
-                    required
-                    autoComplete={field.id === "email" ? "email" : field.id === "company" ? "organization" : undefined}
+                    required={field.id !== "phone"}
+                    autoComplete={field.id === "email" ? "email" : field.id === "company" ? "organization" : field.id === "phone" ? "tel" : undefined}
                     placeholder={field.placeholder}
                     className={inputClassName}
                   />
