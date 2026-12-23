@@ -280,7 +280,7 @@ export const FEATURED_OUTLETS: readonly FeaturedOutlet[] = [
 export const FEATURED_IN_BADGE = "Featured In";
 export const FEATURED_IN_HEADING = "Press Releases";
 export const FEATURED_IN_DESCRIPTION =
-  "Where the press release from our parent company, Rank Orbit, was published.";
+  "Where our press release was published.";
 
 export function outletsForFilter(
   filter: FeaturedFilterId,

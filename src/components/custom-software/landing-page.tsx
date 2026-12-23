@@ -24,7 +24,7 @@ const SHIPPED_LOGOS = [
   { name: "Quatta", src: "/client-logos/quatta-white.webp", width: 330, height: 93, className: "h-6 sm:h-7", tile: "bg-[#0C1013]" },
 ] as const;
 const TRUST_FACTS = [
-  "ISO 27001 certified parent company",
+  "ISO 27001 certified",
   "BAA signed on request",
   "Scoped in 1 to 2 weeks",
   "Projects typically start at $5,000",
@@ -219,7 +219,7 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
                       className="mt-3 flex flex-wrap items-center justify-center gap-2"
                     >
                       {[
-                        "ISO 27001 certified parent company",
+                        "ISO 27001 certified",
                         "BAA signed on request",
                         "Scoped in 1 to 2 weeks",
                         "Projects typically start at $5,000",
@@ -303,7 +303,7 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
               },
               {
                 src: "/custom-software/Group-2085661036.png",
-                alt: "ISO 27001 certificate held by parent company Rank Orbit LLC",
+                alt: "ISO 27001 certified",
                 width: 269,
                 height: 258,
               },

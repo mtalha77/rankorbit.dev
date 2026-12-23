@@ -27,7 +27,7 @@ function ArrowRight() {
 
 const RESCUE_FACTS = [
   "Free 30-minute call",
-  "ISO 27001 certified parent company",
+  "ISO 27001 certified",
   "Code stays in your repos",
   "You own the fixed code",
 ] as const;

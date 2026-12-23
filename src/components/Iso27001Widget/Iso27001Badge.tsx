@@ -15,7 +15,7 @@ export function Iso27001Badge({ widgetSize }: Iso27001BadgeProps) {
     >
       <Image
         src={ISO_BADGE_SRC}
-        alt="ISO 27001 certificate held by parent company Rank Orbit LLC"
+        alt="ISO 27001 certified"
         width={badgeSize}
         height={badgeSize}
         className="h-full w-full object-contain"

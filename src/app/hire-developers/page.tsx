@@ -116,7 +116,7 @@ export default function HireDevelopersPage() {
               },
               {
                 src: "/custom-software/Group-2085661036.png",
-                alt: "ISO 27001 certificate held by parent company Rank Orbit LLC",
+                alt: "ISO 27001 certified",
                 width: 269,
                 height: 258,
               },
