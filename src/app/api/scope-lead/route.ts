@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
+import { sendFormEmails } from "@/lib/email/form-emails";
 import { sendScopeLeadToHubSpot } from "@/lib/hubspot-lead";
 import { normalizeIndustry } from "@/lib/industries";
-import { emptyScopeLead, type ScopeLead } from "@/lib/scope-lead";
+import { emptyScopeLead, scopeLeadName, scopeLeadSource, type ScopeLead } from "@/lib/scope-lead";
 
 function asLead(body: unknown): ScopeLead | null {
   if (!body || typeof body !== "object") return null;
@@ -35,7 +36,34 @@ export async function POST(request: Request) {
       );
     }
 
-    const result = await sendScopeLeadToHubSpot(lead);
+    const source = scopeLeadSource(lead);
+    const name = scopeLeadName(lead) || lead.firstName.trim();
+    // Email the visitor and the team alongside the CRM write, so a CRM failure
+    // never loses the lead and an email failure never blocks the CRM.
+    const [result] = await Promise.all([
+      sendScopeLeadToHubSpot(lead),
+      sendFormEmails({
+        form: "Project request",
+        source: source.startsWith("/") ? source : "/custom-software-development",
+        visitor: { name, email: lead.email.trim() },
+        rows: [
+          ["Name", name],
+          ["Email", lead.email],
+          ["Phone", lead.phone],
+          ["Company", lead.company],
+          ["Industry", lead.industry],
+          ["What you want to build", lead.service],
+          ["Budget", lead.budget],
+          ["Notes", lead.project],
+        ],
+        visitorSubject: "We received your project request | Rank Orbit Dev",
+        visitorHeading: `Thanks, ${lead.firstName.trim()}`,
+        visitorIntro:
+          "We received your project request. Our team will review it and reply by email.",
+        teamSubject: `New project lead: ${name}`,
+        cta: { href: "https://rankorbit.dev/book", label: "Book a call" },
+      }),
+    ]);
     if (!result.ok) {
       return NextResponse.json(
         { error: result.error || "HubSpot submission failed" },

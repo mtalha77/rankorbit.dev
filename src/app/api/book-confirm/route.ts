@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { REPLY_TO, teamRecipients } from "@/lib/email/form-emails";
 import { formatMeetingWhen } from "@/lib/lead-alert";
 
 type BookConfirmPayload = {
@@ -215,9 +216,8 @@ export async function POST(request: Request) {
 
     const apiKey = process.env.RESEND_API_KEY?.trim();
     const from = process.env.RESEND_FROM_EMAIL?.trim();
-    const to = process.env.RESEND_TO_EMAIL?.trim();
 
-    if (!apiKey || !from || !to) {
+    if (!apiKey || !from) {
       return NextResponse.json(
         { error: "Resend is not configured" },
         { status: 500 },
@@ -238,14 +238,14 @@ export async function POST(request: Request) {
       resend.emails.send({
         from,
         to: [payload.email],
-        replyTo: "hello@rankorbit.dev",
+        replyTo: REPLY_TO,
         subject: "You're booked — rankorbit.dev",
         html: visitor.html,
         text: visitor.text,
       }),
       resend.emails.send({
         from,
-        to: [to],
+        to: teamRecipients(),
         replyTo: payload.email,
         subject: `Call booked: ${payload.name}`,
         html: internal.html,
