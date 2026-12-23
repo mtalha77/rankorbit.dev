@@ -240,7 +240,13 @@ export function ScopeConfigurator() {
       const res = await fetch("/api/scope-plan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ firstName: data.get("firstName"), email: data.get("email"), state }),
+        body: JSON.stringify({
+          firstName: data.get("firstName"),
+          email: data.get("email"),
+          business: data.get("business"),
+          phone: data.get("phone"),
+          state,
+        }),
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(json.error || "Could not send the plan");
@@ -542,12 +548,12 @@ export function ScopeConfigurator() {
                   {send.status === "sent" ? (
                     <p className="mt-2 flex items-start gap-2 font-sans text-[14px] text-[#049B56] dark:text-[#05FF85]" role="status">
                       <Check className="mt-0.5 size-4 shrink-0" strokeWidth={2.4} />
-                      Sent. Check your inbox for the full plan and tech stack.
+                      Sent. Check your inbox for your plan.
                     </p>
                   ) : (
                     <form onSubmit={sendPlan} className="mt-2 flex flex-col gap-2">
                       <p className="font-sans text-[13px] leading-snug text-[#52525C] dark:text-zinc-300">
-                        We email you the estimate, launch split and tech stack. Our team gets the same copy, so the call starts from it.
+                        We email you the estimate and launch plan. Our team gets a copy, so the call starts from it.
                       </p>
                       <input
                         name="firstName"
@@ -564,6 +570,24 @@ export function ScopeConfigurator() {
                         autoComplete="email"
                         placeholder="Work email"
                         aria-label="Work email"
+                        className="h-10 rounded-lg border border-zinc-300 bg-white px-3 font-sans text-[14px] text-[#0C1013] outline-none focus:border-[#05C46C] dark:border-white/15 dark:bg-white/[0.04] dark:text-white"
+                      />
+                      <input
+                        name="business"
+                        required
+                        maxLength={160}
+                        autoComplete="organization"
+                        placeholder="Product or business name"
+                        aria-label="Product or business name"
+                        className="h-10 rounded-lg border border-zinc-300 bg-white px-3 font-sans text-[14px] text-[#0C1013] outline-none focus:border-[#05C46C] dark:border-white/15 dark:bg-white/[0.04] dark:text-white"
+                      />
+                      <input
+                        name="phone"
+                        type="tel"
+                        maxLength={40}
+                        autoComplete="tel"
+                        placeholder="Phone number (optional)"
+                        aria-label="Phone number (optional)"
                         className="h-10 rounded-lg border border-zinc-300 bg-white px-3 font-sans text-[14px] text-[#0C1013] outline-none focus:border-[#05C46C] dark:border-white/15 dark:bg-white/[0.04] dark:text-white"
                       />
                       <button

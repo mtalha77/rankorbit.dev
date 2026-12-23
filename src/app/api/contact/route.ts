@@ -5,6 +5,7 @@ type ContactPayload = {
   name: string;
   email: string;
   company: string;
+  phone: string;
   project: string;
   budget: string;
   timeline: string;
@@ -17,6 +18,7 @@ function asPayload(body: unknown): ContactPayload | null {
     name: String(raw.name || "").trim().slice(0, 120),
     email: String(raw.email || "").trim().slice(0, 200),
     company: String(raw.company || "").trim().slice(0, 160),
+    phone: String(raw.phone || "").trim().slice(0, 40),
     project: String(raw.project || "").trim().slice(0, 5000),
     budget: String(raw.budget || "").trim().slice(0, 120),
     timeline: String(raw.timeline || "").trim().slice(0, 120),
@@ -43,7 +45,8 @@ export async function POST(request: Request) {
       rows: [
         ["Name", payload.name],
         ["Email", payload.email],
-        ["Company", payload.company],
+        ["Product or business", payload.company],
+        ["Phone", payload.phone],
         ["Budget", payload.budget],
         ["Timeline", payload.timeline],
         ["Your project", payload.project],

@@ -66,7 +66,7 @@ function planHtml(
   state: ConfigState,
   heading: string,
   intro: string,
-  who: { firstName: string; email: string },
+  who: { firstName: string; email: string; business: string; phone: string },
   forVisitor: boolean,
 ) {
   const plan = buildPlan(state);
@@ -101,7 +101,7 @@ function planHtml(
     <p style="margin:0;${FONT}font-size:40px;line-height:1;font-weight:700;color:#0C1013;">${plan.timeline.w} <span style="font-size:16px;color:#6B7280;">weeks</span></p>
     <p style="margin:6px 0 0;${FONT}font-size:13px;color:#52525C;">Estimate for 2 dedicated developers. We confirm it in a written scope after one call.</p>
   </td></tr>
-  ${section(forVisitor ? "Your details" : "Requested by", detailsTableHtml([["Name", who.firstName], ["Email", who.email]]))}
+  ${section(forVisitor ? "Your details" : "Requested by", detailsTableHtml([["Name", who.firstName], ["Email", who.email], ["Product or business", who.business], ["Phone", who.phone]]))}
   ${section("Your product", list(summary))}
   ${section(plan.later.length ? `Launch first, about ${plan.firstWeeks} weeks` : "Launch scope", list(plan.first.map(label)))}
   ${plan.later.length ? section("Add after launch", list(plan.later.map(label))) : ""}
@@ -123,6 +123,10 @@ export async function POST(request: Request) {
     const body = (await request.json()) as Record<string, unknown>;
     const firstName = String(body.firstName || "").trim().slice(0, 80);
     const email = String(body.email || "").trim().slice(0, 200);
+    const business = String(body.business || "").trim().slice(0, 160);
+    const phone = String(body.phone || "").trim().slice(0, 40);
+    const who = { firstName, email, business, phone };
+    const whoText = [`Name: ${firstName}`, `Email: ${email}`, business ? `Product or business: ${business}` : "", phone ? `Phone: ${phone}` : ""].filter(Boolean).join("\n");
     const state = asState(body.state);
 
     if (!state) return NextResponse.json({ error: "Pick a product type first" }, { status: 400 });
@@ -146,16 +150,16 @@ export async function POST(request: Request) {
         to: [email],
         replyTo: REPLY_TO,
         subject: `Your ${product} plan from Rank Orbit Dev`,
-        html: planHtml(state, `${firstName}, here is your plan`, "This is the plan you built on our scope tool. Share it with your team, and book a call when you want it turned into a written scope.", { firstName, email }, true),
-        text: `${firstName}, here is the plan you built on rankorbit.dev/scope.\n\nYour details\nName: ${firstName}\nEmail: ${email}\n\n${planText(state, false)}\n\nBook a call: https://rankorbit.dev/book\n\n${contactBlockText()}\n\nRank Orbit Dev`,
+        html: planHtml(state, `${firstName}, here is your plan`, "This is the plan you built on our scope tool. Share it with your team, and book a call when you want it turned into a written scope.", who, true),
+        text: `${firstName}, here is the plan you built on rankorbit.dev/scope.\n\nYour details\n${whoText}\n\n${planText(state, false)}\n\nBook a call: https://rankorbit.dev/book\n\n${contactBlockText()}\n\nRank Orbit Dev`,
       }),
       resend.emails.send({
         from,
         to: teamRecipients(),
         replyTo: email,
         subject: `Scope plan requested: ${firstName} (${product})`,
-        html: planHtml(state, `Scope plan sent to ${firstName}`, `${email} asked for a copy of this plan on /scope. They received the same content.`, { firstName, email }, false),
-        text: `Scope plan requested by ${firstName} <${email}> on /scope.\n\n${text}`,
+        html: planHtml(state, `Scope plan sent to ${firstName}`, `${email} asked for a copy of this plan on /scope. They received the same content.`, who, false),
+        text: `Scope plan requested on /scope.\n\n${whoText}\n\n${text}`,
       }),
     ]);
 
@@ -167,6 +171,8 @@ export async function POST(request: Request) {
       ...emptyScopeLead,
       firstName,
       email,
+      phone,
+      company: business,
       service: product,
       project: text,
       source: "/scope",
