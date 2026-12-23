@@ -22,7 +22,7 @@ function SidebarItem({ post }: { post: PublicBlogCard }) {
       <span className="relative size-[4.25rem] shrink-0 overflow-hidden rounded-xl sm:size-[4.5rem]">
         <Image
           src={post.imageSrc}
-          alt=""
+          alt={post.title}
           fill
           sizes="72px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"

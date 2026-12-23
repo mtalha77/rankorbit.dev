@@ -281,7 +281,7 @@ export function DedicatedEngagementModels() {
               >
                 <Image
                   src={active.meta.image}
-                  alt=""
+                  alt="" aria-hidden
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-cover object-center"

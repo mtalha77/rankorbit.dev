@@ -219,7 +219,7 @@ export default function HireTeamPage() {
             >
               <Image
                 src={person.avatar}
-                alt=""
+                alt="" aria-hidden
                 width={88}
                 height={88}
                 className="size-[76px] shrink-0 rounded-full object-cover sm:size-[88px]"

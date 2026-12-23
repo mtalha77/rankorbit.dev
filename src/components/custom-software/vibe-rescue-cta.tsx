@@ -10,7 +10,7 @@ export function VibeRescueCta() {
     >
       <Image
         src="/Neon Circuitry on a Dark Horizon.png"
-        alt=""
+        alt="" aria-hidden
         fill
         sizes="100vw"
         className="object-cover object-center"

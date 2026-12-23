@@ -140,6 +140,7 @@ function TechLogo({
     <img
       src={src}
       alt={alt}
+      aria-hidden={alt === "" ? true : undefined}
       className={className}
       loading="lazy"
     />

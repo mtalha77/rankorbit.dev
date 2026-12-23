@@ -12,14 +12,14 @@ export function FeaturedInCard({ outlet }: FeaturedInCardProps) {
       href={outlet.href}
       target="_blank"
       rel="nofollow noopener noreferrer"
-      aria-label={`Read Rank Orbit coverage on ${outlet.name} (opens in a new tab)`}
+      aria-label={`Read our press release on ${outlet.name} (opens in a new tab)`}
       className="group flex h-full min-h-[188px] cursor-pointer flex-col rounded-[18px] border border-[#0C1013]/10 bg-white p-4 shadow-[0_10px_28px_-22px_rgba(12,16,19,0.35)] transition duration-300 hover:-translate-y-0.5 hover:border-[#0C1013]/22 hover:shadow-[0_18px_40px_-24px_rgba(12,16,19,0.4)] sm:min-h-[200px] sm:rounded-[20px] sm:p-5"
     >
       <div className="flex items-start">
         <span className="relative flex h-[4.25rem] w-full max-w-[11.5rem] items-center sm:h-[4.75rem] sm:max-w-[12.5rem]">
           <Image
             src={outlet.logoSrc}
-            alt=""
+            alt={`${outlet.name} logo`}
             fill
             sizes="220px"
             className="object-contain object-left opacity-100 transition duration-300 group-hover:scale-[1.03]"

@@ -105,7 +105,7 @@ export default function VibeCodeRescuePage() {
                   >
                     <Image
                       src={badge.src}
-                      alt=""
+                      alt={badge.alt}
                       width={badge.width}
                       height={badge.height}
                       className="size-9 shrink-0 object-contain sm:size-12"

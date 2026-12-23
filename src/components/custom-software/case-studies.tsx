@@ -19,7 +19,7 @@ const cases = [
     description:
       "Complete telehealth build with booking, payments, dashboards, and video. Our flagship healthcare case.",
     quote:
-      "We needed booking, payments, dashboards, and video in one product. RankOrbit delivered the full telehealth system we run on.",
+      "We needed booking, payments, dashboards, and video in one product. Rank Orbit Dev delivered the full telehealth system we run on.",
   },
   {
     name: "Caro Health",
@@ -49,7 +49,7 @@ const cases = [
     description:
       "Enterprise, multi-tenant, with insurance verification. Signals we can handle large, complex systems.",
     quote:
-      "Multi-tenant complexity and insurance verification are hard. RankOrbit built a system that scales with us.",
+      "Multi-tenant complexity and insurance verification are hard. Rank Orbit Dev built a system that scales with us.",
   },
   {
     name: "MedDox AI",
@@ -125,7 +125,7 @@ const cases = [
     description:
       "ServiceTitan integration, CRM, and automation. Our strongest proof for the trades niche.",
     quote:
-      "ServiceTitan, CRM, and automation in one system. RankOrbit understood how field service teams actually work.",
+      "ServiceTitan, CRM, and automation in one system. Rank Orbit Dev understood how field service teams actually work.",
   },
   {
     name: "True Blue O’s",
@@ -222,7 +222,7 @@ function CaseLogo({
     return (
       <Image
         src={item.logo}
-        alt=""
+        alt={`${item.name} logo`}
         width={160}
         height={64}
         className="max-h-8 w-auto max-w-[2.75rem] object-contain lg:max-w-[3.75rem]"
@@ -360,7 +360,7 @@ export function CaseStudies({ className }: { className?: string } = {}) {
               <div className="mt-4 flex items-center gap-3">
                 <Image
                   src={current.avatar}
-                  alt=""
+                  alt="" aria-hidden
                   width={80}
                   height={80}
                   className="size-10 shrink-0 rounded-full object-cover"

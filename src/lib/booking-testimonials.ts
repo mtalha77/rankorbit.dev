@@ -34,7 +34,7 @@ export const BOOKING_TESTIMONIALS: BookingTestimonial[] = [
   {
     id: "ed",
     quote:
-      "We needed booking, payments, dashboards, and video in one product. RankOrbit delivered the full telehealth system we run on.",
+      "We needed booking, payments, dashboards, and video in one product. Rank Orbit Dev delivered the full telehealth system we run on.",
     name: "Dr. Ed",
     role: "Teledental",
     avatar: "/custom-software/avatars/avatar-2.jpg",

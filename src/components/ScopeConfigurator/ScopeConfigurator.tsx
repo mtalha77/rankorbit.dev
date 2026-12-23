@@ -510,7 +510,7 @@ export function ScopeConfigurator() {
                     className="group mt-4 flex items-center gap-3 rounded-2xl border border-zinc-200 p-3 transition hover:border-[#05C46C]/70 dark:border-white/10"
                   >
                     <span className="relative block h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-white/5">
-                      <Image src={plan.project.heroSrc} alt="" fill sizes="96px" className="object-cover" />
+                      <Image src={plan.project.heroSrc} alt={`${plan.project.title} project screenshot`} fill sizes="96px" className="object-cover" />
                     </span>
                     <span className="min-w-0">
                       <span className="block font-sans text-[12px] font-semibold tracking-[0.1em] text-[#757472] uppercase dark:text-zinc-400">

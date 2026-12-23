@@ -14,7 +14,7 @@ export function HireClientReview() {
         <blockquote className="relative font-feature text-[16px] leading-[1.5] text-white sm:text-[18px] lg:text-[20px]">
           “I tried managing freelancers myself to keep costs down. One build
           dragged on for almost two years — buggy, fragile, and never really
-          launch-ready. RankOrbit put a senior team on it and shipped a cleaner
+          launch-ready. Rank Orbit Dev put a senior team on it and shipped a cleaner
           product in three months. Same budget slice, far better software.”
         </blockquote>
 

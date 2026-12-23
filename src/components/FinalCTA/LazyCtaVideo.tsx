@@ -29,7 +29,7 @@ export function LazyCtaVideo() {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={FINAL_CTA_VIDEO.poster}
-          alt=""
+          alt="" aria-hidden
           className="absolute inset-0 h-full w-full object-cover object-center"
           decoding="async"
           loading="lazy"

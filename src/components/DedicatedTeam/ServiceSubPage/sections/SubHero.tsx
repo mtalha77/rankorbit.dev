@@ -21,7 +21,7 @@ export function SubHero() {
       <div className="absolute inset-0" aria-hidden>
         <Image
           src={heroImage}
-          alt=""
+          alt="" aria-hidden
           fill
           priority
           sizes="100vw"

@@ -292,7 +292,7 @@ export const nextJsDevelopmentContent: ServiceSubPageContent = {
         slug: "araya",
         title: "Araya",
         summary:
-          "A working healthcare operations MVP built from scratch with Next.js, TypeScript and NestJS microservices on AWS: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
+          "A healthcare operations MVP built from scratch with a Next.js and TypeScript front end on NestJS microservices and AWS: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
         outcome: "The same team has kept shipping on it for more than a year.",
       },
     ],

@@ -300,7 +300,7 @@ export function VideoFrame() {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={VIDEO_SECTION_POSTER_SRC}
-          alt=""
+          alt="Rank Orbit Dev product showcase video preview"
           className="absolute inset-0 h-full w-full object-cover object-center"
           decoding="async"
           loading="lazy"

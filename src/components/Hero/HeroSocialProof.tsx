@@ -44,7 +44,7 @@ export function HeroSocialProof() {
           >
             <Image
               src={src}
-              alt=""
+              alt="" aria-hidden
               width={44}
               height={44}
               className="size-full object-cover"

@@ -6,7 +6,7 @@ import { PROJECTS } from "@/lib/projects";
 
 export const ABOUT_PAGE = {
   hero: {
-    eyebrow: "About Rank Orbit",
+    eyebrow: "About Rank Orbit Dev",
     title:
       "We help businesses turn ideas into polished digital products, with careful design and dependable engineering behind every release.",
     subtitle:

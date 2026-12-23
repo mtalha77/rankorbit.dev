@@ -92,7 +92,7 @@ export const hireReactDevelopersContent: ServiceSubPageContent = {
     badge: "What You Get",
     title: "What your React developers deliver",
     description:
-      "Every engagement is shaped around your product, but these capabilities are available from day one.",
+      "The work our React developers take on most often, shaped to your product and codebase.",
     items: [
       {
         title: "Component libraries",
@@ -154,7 +154,7 @@ export const hireReactDevelopersContent: ServiceSubPageContent = {
     badge: "Our Process",
     title: "How we place and onboard React developers",
     description:
-      "A short, structured path from first conversation to productive pull requests.",
+      "From a first conversation to React developers opening pull requests in your repository.",
     steps: [
       {
         number: "01",
@@ -285,14 +285,14 @@ export const hireReactDevelopersContent: ServiceSubPageContent = {
         slug: "teledental",
         title: "Teledental",
         summary:
-          "A virtual dental clinic built from scratch in React: patient and dentist onboarding, dashboards, on-demand video visits and payments.",
+          "A virtual dental clinic our React developers built from scratch: patient and dentist onboarding, dashboards, on-demand video visits and payments.",
         outcome: "Live in five months, delivered across ten approved milestones.",
       },
       {
         slug: "maverickmotors",
         title: "Maverick Motors",
         summary:
-          "Full-stack polish across every page for an online-only car dealership in Texas, built with React and Tailwind CSS, followed by a four-page redesign from new Figma files.",
+          "Every page of an online-only Texas car dealership polished by our developers in React and Tailwind CSS, then four pages redesigned from new Figma files.",
         outcome: "Four key pages redesigned and polished for three screen sizes, leading to a second contract.",
       },
     ],
@@ -306,7 +306,7 @@ export const hireReactDevelopersContent: ServiceSubPageContent = {
   whyChooseUs: {
     badge: "Why Rank Orbit Dev",
     title: "Why companies hire dedicated React developers through us",
-    description: "Experience, accountability, and flexibility in one partnership.",
+    description: "React developers who join your workflow and take ownership of their work.",
     items: [
       {
         title: "Senior-only bench",

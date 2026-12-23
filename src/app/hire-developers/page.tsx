@@ -46,7 +46,7 @@ export default function HireDevelopersPage() {
       <div className="relative min-h-dvh overflow-hidden bg-[#0C1013] lg:h-dvh">
         <Image
           src="/banner.jpg"
-          alt=""
+          alt="" aria-hidden
           fill
           priority
           sizes="100vw"
@@ -145,7 +145,7 @@ export default function HireDevelopersPage() {
                   >
                     <Image
                       src={badge.src}
-                      alt=""
+                      alt={badge.alt}
                       width={badge.width}
                       height={badge.height}
                       className="size-9 shrink-0 object-contain sm:size-12"

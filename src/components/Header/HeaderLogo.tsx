@@ -62,7 +62,7 @@ export function HeaderLogo({
   return (
     <Link
       href="/"
-      aria-label="Rank Orbit home"
+      aria-label="Rank Orbit Dev home"
       onClick={(e) => {
         e.preventDefault();
         goHome();

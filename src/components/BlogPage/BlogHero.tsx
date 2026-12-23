@@ -26,7 +26,7 @@ export function BlogHero({ query, onQueryChange, onSearch }: BlogHeroProps) {
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <Image
           src={resolveHeroImage("blog")}
-          alt=""
+          alt="" aria-hidden
           fill
           priority
           sizes="100vw"

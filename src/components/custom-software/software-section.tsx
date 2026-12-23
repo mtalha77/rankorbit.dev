@@ -216,7 +216,7 @@ export function SoftwareSection() {
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Image
                     src="/custom-software/avatar-rj.png"
-                    alt=""
+                    alt="" aria-hidden
                     width={64}
                     height={64}
                     className="size-8 shrink-0 rounded-full object-cover"
