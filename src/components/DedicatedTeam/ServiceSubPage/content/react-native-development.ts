@@ -93,7 +93,7 @@ export const reactNativeDevelopmentContent: ServiceSubPageContent = {
     badge: "What You Get",
     title: "Cross-platform app development services our team delivers",
     description:
-      "Every engagement is shaped around your product, but these capabilities are available from day one.",
+      "Each app is scoped to your product. These are the React Native capabilities we cover most often.",
     items: [
       {
         title: "Offline-first experiences",
@@ -318,7 +318,7 @@ export const reactNativeDevelopmentContent: ServiceSubPageContent = {
   whyChooseUs: {
     badge: "Why Rank Orbit Dev",
     title: "Why choose our React Native app development company",
-    description: "Experience, accountability, and flexibility in one partnership.",
+    description: "A mobile team that takes ownership from the first build to the store release.",
     items: [
       {
         title: "Real device focus",
@@ -338,7 +338,7 @@ export const reactNativeDevelopmentContent: ServiceSubPageContent = {
       {
         title: "Open communication",
         description:
-          "Weekly updates, shared boards, and direct access to engineers keep you informed on progress, risks, and next steps.",
+          "Weekly updates, a shared board and direct access to your mobile engineers, so release plans and risks stay visible.",
       },
     ],
   },
@@ -434,7 +434,7 @@ export const reactNativeDevelopmentContent: ServiceSubPageContent = {
     badge: "Get Started",
     title: "Ready to build your mobile app?",
     description:
-      "Tell us about your product and timeline. We will propose a team shape and share a realistic plan within days.",
+      "Tell us about the app you want on iOS and Android and your timeline. We will propose a team shape and share a realistic plan within days.",
     primaryCta: { label: "Book a Call", href: "/book" },
     secondaryCta: { label: "Contact", href: "/contact" },
   },

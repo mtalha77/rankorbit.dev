@@ -25,7 +25,7 @@ function TestimonialCard({ item }: { item: BookingTestimonial }) {
       <figcaption className="mt-7 flex items-center gap-3 border-t border-[#0C1013]/08 pt-5 dark:border-white/10">
         <Image
           src={item.avatar}
-          alt=""
+          alt="" aria-hidden
           width={96}
           height={96}
           className="size-11 shrink-0 rounded-full object-cover"

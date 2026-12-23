@@ -113,7 +113,7 @@ const PLATFORMS = [
 const QUOTES = [
   {
     quote:
-      "We needed booking, payments, dashboards, and video in one product. RankOrbit delivered the full telehealth system we run on.",
+      "We needed booking, payments, dashboards, and video in one product. Rank Orbit Dev delivered the full telehealth system we run on.",
     person: "Dr. Ed",
     company: "Teledental",
   },

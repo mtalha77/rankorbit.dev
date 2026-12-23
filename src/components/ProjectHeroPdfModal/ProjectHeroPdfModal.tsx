@@ -68,7 +68,7 @@ export function ProjectHeroPdfModal({ heroSrc, pdfSrc, projectTitle }: Props) {
         >
           <Image
             src={heroSrc}
-            alt=""
+            alt={`${projectTitle} case study cover`}
             fill
             unoptimized
             className="object-cover object-top [transform:translateZ(0)] scale-[1.012] transition-opacity duration-200 group-hover:opacity-90 group-active:opacity-80"

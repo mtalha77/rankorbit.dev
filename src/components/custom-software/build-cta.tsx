@@ -7,7 +7,7 @@ export function BuildCta() {
     <section id="tell-us" className="relative z-10 overflow-hidden bg-[#0C1013] px-4 py-10 text-white sm:px-8 sm:py-12">
       <Image
         src="/Neon Circuitry on a Dark Horizon.png"
-        alt=""
+        alt="" aria-hidden
         fill
         sizes="100vw"
         className="object-cover object-center"

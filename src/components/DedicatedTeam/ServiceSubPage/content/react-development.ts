@@ -92,7 +92,7 @@ export const reactDevelopmentContent: ServiceSubPageContent = {
     badge: "What You Get",
     title: "React applications we deliver",
     description:
-      "Every engagement is shaped around your product, but these capabilities are available from day one.",
+      "Each build is scoped to your product. These are the React capabilities we cover most often.",
     items: [
       {
         title: "Single-page applications",
@@ -312,7 +312,7 @@ export const reactDevelopmentContent: ServiceSubPageContent = {
   whyChooseUs: {
     badge: "Why Rank Orbit Dev",
     title: "Why work with our React team",
-    description: "Experience, accountability, and flexibility in one partnership.",
+    description: "A React team that takes ownership of what ships to your users.",
     items: [
       {
         title: "Transparent delivery",
@@ -332,7 +332,7 @@ export const reactDevelopmentContent: ServiceSubPageContent = {
       {
         title: "Open communication",
         description:
-          "Weekly updates, shared boards, and direct access to engineers keep you informed on progress, risks, and next steps.",
+          "Weekly updates, a shared board and direct access to the React engineers on your build, so progress and risks are never a surprise.",
       },
     ],
   },
@@ -426,7 +426,7 @@ export const reactDevelopmentContent: ServiceSubPageContent = {
     badge: "Get Started",
     title: "Ready to build with React?",
     description:
-      "Tell us about your product and timeline. We will propose a team shape and share a realistic plan within days.",
+      "Tell us what you are building in React and when you need it. We will propose a team shape and share a realistic plan within days.",
     primaryCta: { label: "Book a Call", href: "/book" },
     secondaryCta: { label: "Contact", href: "/contact" },
   },

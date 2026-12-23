@@ -89,7 +89,7 @@ export function MvpCaseStudies() {
                   <div className="relative aspect-[5/4] overflow-hidden rounded-[1.35rem] sm:rounded-[1.5rem]">
                     <Image
                       src={imageSrc}
-                      alt=""
+                      alt="" aria-hidden
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       className="object-cover object-center"

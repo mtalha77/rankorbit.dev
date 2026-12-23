@@ -241,12 +241,12 @@ export const telehealthAppDevelopmentContent: ServiceSubPageContent = {
       {
         title: "Full platform build",
         description:
-          "Concept to launch with a complete team and a shared roadmap.",
+          "From a care-model concept to a launched telehealth product, with one team and a shared roadmap.",
       },
       {
         title: "Dedicated team",
         description:
-          "A full-stack team that works alongside your CEO, CTO and in-house staff on a live platform.",
+          "A full-stack team that works with your CEO, CTO and in-house staff on a telehealth platform that is already live.",
       },
       {
         title: "Audit and rescue",
@@ -269,12 +269,12 @@ export const telehealthAppDevelopmentContent: ServiceSubPageContent = {
       {
         title: "Dedicated team",
         detail: "Monthly fee for the agreed team",
-        note: "For live platforms that need continuous engineering and fast response.",
+        note: "For live telehealth platforms that need continuous engineering and fast response.",
       },
       {
         title: "Audit",
         detail: "One-off fixed fee",
-        note: "A written review of an existing app with a prioritized plan.",
+        note: "A written review of your existing telehealth app with a prioritized plan.",
       },
     ],
   },
@@ -337,7 +337,7 @@ export const telehealthAppDevelopmentContent: ServiceSubPageContent = {
       {
         title: "You own everything",
         description:
-          "The code, designs and cloud accounts are yours from day one.",
+          "Your code, designs and cloud accounts belong to you from the first day.",
       },
       {
         title: "Transparent delivery",
@@ -391,7 +391,7 @@ export const telehealthAppDevelopmentContent: ServiceSubPageContent = {
         id: "telehealth-ownership",
         question: "Do we own the code?",
         answer:
-          "Yes. The code, designs and cloud accounts are yours from day one.",
+          "Yes. You own the code, designs and cloud accounts from the first day.",
       },
     ],
   },

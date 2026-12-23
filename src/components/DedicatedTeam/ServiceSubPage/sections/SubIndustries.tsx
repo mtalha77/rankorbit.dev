@@ -78,7 +78,7 @@ export function SubIndustries() {
                   <div className="absolute inset-0 origin-center scale-100 transform-gpu backface-hidden transition-transform duration-[1200ms] ease-in-out will-change-transform group-hover:scale-[1.08] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                     <Image
                       src={imageSrc}
-                      alt=""
+                      alt="" aria-hidden
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       className="object-cover object-center brightness-[1.05] contrast-[1.05] saturate-[1.08] transition-[filter] duration-500 ease-out group-hover:brightness-[1.15] motion-reduce:transition-none motion-reduce:group-hover:brightness-[1.05]"

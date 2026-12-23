@@ -113,7 +113,7 @@ export function DedicatedServices() {
                         SERVICE_ICON_BY_HREF[service.href] ??
                         "/services/code.svg"
                       }
-                      alt=""
+                      alt="" aria-hidden
                       width={48}
                       height={48}
                       className="size-12 object-contain transition-[filter] duration-700 ease-out [filter:brightness(0)_saturate(100%)_invert(42%)_sepia(98%)_saturate(500%)_hue-rotate(105deg)_brightness(95%)_contrast(95%)] group-hover:brightness-0 group-hover:invert-0 dark:[filter:brightness(0)_saturate(100%)_invert(78%)_sepia(48%)_saturate(550%)_hue-rotate(95deg)_brightness(105%)_contrast(105%)] dark:group-hover:brightness-0 dark:group-hover:invert-0"

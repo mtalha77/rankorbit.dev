@@ -83,7 +83,7 @@ export function HireTakesMonths() {
                 >
                   <Image
                     src={pillar.icon.src}
-                    alt=""
+                    alt="" aria-hidden
                     width={pillar.icon.width}
                     height={pillar.icon.height}
                     className="h-11 w-auto sm:h-14"

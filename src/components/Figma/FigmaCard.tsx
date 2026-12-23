@@ -29,7 +29,7 @@ export function FigmaCard({ item, priority = false }: FigmaCardProps) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={item.thumbnail}
-            alt=""
+            alt={item.title}
             className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             loading={priority ? "eager" : "lazy"}
             decoding="async"

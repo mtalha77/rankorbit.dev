@@ -65,7 +65,7 @@ export function ProjectHeroWithPdf({ heroSrc, pdfSrc, projectTitle, className = 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={heroSrc}
-            alt=""
+            alt={`${projectTitle} case study cover`}
             width={1920}
             height={1080}
             className="block h-auto max-h-[min(44vh,320px)] w-auto max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] sm:max-h-[min(48vh,380px)] lg:max-h-[min(calc(100dvh-12rem),440px)] xl:max-h-[min(calc(100dvh-12rem),480px)]"

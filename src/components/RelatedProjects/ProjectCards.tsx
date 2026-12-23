@@ -17,7 +17,7 @@ export function ProjectCards({ projects }: { projects: Project[] }) {
             className="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-[#F7F6F2] transition hover:-translate-y-1 hover:border-[#049B56]/50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-[#05FF85]/50"
           >
             <div className="aspect-[16/9] overflow-hidden bg-zinc-200 dark:bg-zinc-900">
-              <SkeletonImage src={p.heroSrc} alt="" className="h-full w-full" imgClassName="h-full w-full object-cover group-hover:scale-[1.03]" />
+              <SkeletonImage src={p.heroSrc} alt={`${p.title} project screenshot`} className="h-full w-full" imgClassName="h-full w-full object-cover group-hover:scale-[1.03]" />
             </div>
             <div className="flex flex-1 flex-col gap-2 p-5">
               <p className="font-sans text-base font-semibold text-[#0C1013] dark:text-white">{p.title}</p>

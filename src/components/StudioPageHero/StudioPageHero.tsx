@@ -66,7 +66,7 @@ export function StudioPageHero({
           <>
             <Image
               src={imageSrc}
-              alt=""
+              alt="" aria-hidden
               fill
               priority
               sizes="100vw"

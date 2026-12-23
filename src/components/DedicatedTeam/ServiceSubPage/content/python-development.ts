@@ -97,7 +97,7 @@ export const pythonDevelopmentContent: ServiceSubPageContent = {
     badge: "What You Get",
     title: "Python solutions we deliver",
     description:
-      "Every engagement is shaped around your product, but these capabilities are available from day one.",
+      "Each engagement is scoped to your product. These are the Python workloads we handle most often.",
     items: [
       {
         title: "Python web app development",
@@ -296,14 +296,14 @@ export const pythonDevelopmentContent: ServiceSubPageContent = {
         slug: "araya",
         title: "Araya",
         summary:
-          "A working healthcare operations MVP built from scratch with Next.js, TypeScript and NestJS microservices on AWS: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
+          "A healthcare operations MVP our team built from scratch on Next.js, TypeScript, NestJS and AWS: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
         outcome: "The same team has kept shipping on it for more than a year.",
       },
       {
         slug: "task",
         title: "TASK",
         summary:
-          "Backend, admin dashboard and mobile app for a marketplace on iOS and Android, with AI campaign proposals and a two-way sync with a partner platform.",
+          "The backend, admin dashboard and mobile app behind a marketplace on iOS and Android, including AI campaign proposals and a two-way sync with a partner platform.",
         outcome: "Live on both app stores, covered by 758 automated tests.",
       },
       {
@@ -324,7 +324,7 @@ export const pythonDevelopmentContent: ServiceSubPageContent = {
   whyChooseUs: {
     badge: "Why Rank Orbit Dev",
     title: "Why teams trust us as their Django development company",
-    description: "Experience, accountability, and flexibility in one partnership.",
+    description: "Python engineers who take ownership of the code they ship.",
     items: [
       {
         title: "Software and data fluency",
@@ -344,7 +344,7 @@ export const pythonDevelopmentContent: ServiceSubPageContent = {
       {
         title: "Open communication",
         description:
-          "Weekly updates, shared boards, and direct access to engineers keep you informed on progress, risks, and next steps.",
+          "Weekly updates, a shared board and direct access to your Python engineers, so data and delivery risks are flagged early.",
       },
     ],
   },
@@ -440,7 +440,7 @@ export const pythonDevelopmentContent: ServiceSubPageContent = {
     badge: "Get Started",
     title: "Ready to build with Python?",
     description:
-      "Tell us about your product and timeline. We will propose a team shape and share a realistic plan within days.",
+      "Tell us about your Python project and timeline. We will propose a team shape and share a realistic plan within days.",
     primaryCta: { label: "Book a Call", href: "/book" },
     secondaryCta: { label: "Contact", href: "/contact" },
   },

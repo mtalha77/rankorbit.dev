@@ -78,7 +78,7 @@ function PersonSlot({
         >
           <div className="absolute inset-0 z-10 overflow-hidden rounded-[8px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={avatar} alt="" className={portraitClassName} />
+            <img src={avatar} alt="" aria-hidden className={portraitClassName} />
           </div>
           <div className="pointer-events-none absolute inset-0 z-20 overflow-visible">
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -15,7 +15,7 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
     >
       <Image
         src={post.imageSrc}
-        alt=""
+        alt={post.title}
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 33vw, 28vw"
         className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"

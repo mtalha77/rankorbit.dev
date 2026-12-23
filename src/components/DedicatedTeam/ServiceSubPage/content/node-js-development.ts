@@ -93,7 +93,7 @@ export const nodeJsDevelopmentContent: ServiceSubPageContent = {
     badge: "What You Get",
     title: "Backend capabilities we deliver",
     description:
-      "Every engagement is shaped around your product, but these capabilities are available from day one.",
+      "Each backend is scoped to your product. These are the Node.js services we build most often.",
     items: [
       {
         title: "Node JS API development",
@@ -285,7 +285,7 @@ export const nodeJsDevelopmentContent: ServiceSubPageContent = {
         slug: "araya",
         title: "Araya",
         summary:
-          "A working healthcare operations MVP built from scratch with Next.js, TypeScript and NestJS microservices on AWS: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
+          "The backend of a healthcare operations MVP, built from scratch as NestJS microservices on AWS behind a Next.js app: organizations and locations, insurance verification, checkout and post-discharge follow-up texts.",
         outcome: "The same team has kept shipping on it for more than a year.",
       },
     ],
@@ -299,7 +299,7 @@ export const nodeJsDevelopmentContent: ServiceSubPageContent = {
   whyChooseUs: {
     badge: "Why Rank Orbit Dev",
     title: "Why choose Rank Orbit Dev as your Node JS development company",
-    description: "Experience, accountability, and flexibility in one partnership.",
+    description: "Backend engineers who take ownership of the services they build.",
     items: [
       {
         title: "Production experience",
@@ -319,7 +319,7 @@ export const nodeJsDevelopmentContent: ServiceSubPageContent = {
       {
         title: "Open communication",
         description:
-          "Weekly updates, shared boards, and direct access to engineers keep you informed on progress, risks, and next steps.",
+          "Weekly updates, a shared board and direct access to your backend engineers, so API changes and risks are flagged early.",
       },
     ],
   },
@@ -415,7 +415,7 @@ export const nodeJsDevelopmentContent: ServiceSubPageContent = {
     badge: "Get Started",
     title: "Ready to build your backend with Node.js?",
     description:
-      "Tell us about your product and timeline. We will propose a team shape and share a realistic plan within days.",
+      "Tell us about the backend you need and your timeline. We will propose a team shape and share a realistic plan within days.",
     primaryCta: { label: "Book a Call", href: "/book" },
     secondaryCta: { label: "Contact", href: "/contact" },
   },

@@ -80,7 +80,7 @@ export function DedicatedIndustries() {
                   >
                     <Image
                       src={imageSrc}
-                      alt=""
+                      alt="" aria-hidden
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       className="object-cover object-center brightness-[1.05] contrast-[1.05] saturate-[1.08] transition-[filter] duration-500 ease-out group-hover:brightness-[1.15] motion-reduce:transition-none motion-reduce:group-hover:brightness-[1.05]"

@@ -91,7 +91,8 @@ export function SubCaseStudies() {
                   <div className="relative aspect-[5/4] overflow-hidden rounded-[1.35rem] sm:rounded-[1.5rem]">
                     <Image
                       src={imageSrc}
-                      alt=""
+                      alt={item.image ? `${item.title} project screenshot` : ""}
+                      aria-hidden={item.image ? undefined : true}
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       className="object-cover object-center"

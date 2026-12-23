@@ -51,7 +51,7 @@ export const TESTIMONIAL_STACK: readonly StackTestimonial[] = [
     name: "Dr. Ed",
     role: "Teledental",
     quote:
-      "We needed booking, payments, dashboards, and video in one product. RankOrbit delivered the full telehealth system we run on.",
+      "We needed booking, payments, dashboards, and video in one product. Rank Orbit Dev delivered the full telehealth system we run on.",
     initials: "DE",
     avatarColor: AVATAR_COLORS[0],
   },
@@ -69,7 +69,7 @@ export const TESTIMONIAL_STACK: readonly StackTestimonial[] = [
     name: "Femi Adeyemo",
     role: "Araya",
     quote:
-      "Multi-tenant complexity and insurance verification are hard. RankOrbit built a system that scales with us.",
+      "Multi-tenant complexity and insurance verification are hard. Rank Orbit Dev built a system that scales with us.",
     initials: "FA",
     avatarColor: AVATAR_COLORS[2],
   },

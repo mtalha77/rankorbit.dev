@@ -127,7 +127,7 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
       <div className="relative min-h-dvh overflow-x-clip">
         <Image
           src="/Collaborative Tech Team Meeting.png"
-          alt=""
+          alt="" aria-hidden
           fill
           priority
           sizes="100vw"
@@ -332,7 +332,7 @@ export function LandingPage({ variant = "services" }: { variant?: "services" | "
                   >
                     <Image
                       src={badge.src}
-                      alt=""
+                      alt={badge.alt}
                       width={badge.width}
                       height={badge.height}
                       className="size-9 shrink-0 object-contain sm:size-12"

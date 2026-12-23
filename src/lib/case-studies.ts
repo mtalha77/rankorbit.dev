@@ -207,7 +207,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     quote: {
-      text: "We needed booking, payments, dashboards, and video in one product. RankOrbit delivered the full telehealth system we run on.",
+      text: "We needed booking, payments, dashboards, and video in one product. Rank Orbit Dev delivered the full telehealth system we run on.",
       name: "Dr. Ed",
       role: "Teledental",
     },
@@ -311,7 +311,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     quote: {
-      text: "Multi-tenant complexity and insurance verification are hard. RankOrbit built a system that scales with us.",
+      text: "Multi-tenant complexity and insurance verification are hard. Rank Orbit Dev built a system that scales with us.",
       name: "Femi Adeyemo",
       role: "Araya",
     },

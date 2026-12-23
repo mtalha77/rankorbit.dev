@@ -95,7 +95,7 @@ export function VibeRescueProblem() {
               <article className="flex flex-col items-center px-2 text-center sm:px-3">
                 <Image
                   src={pillar.icon.src}
-                  alt=""
+                  alt="" aria-hidden
                   width={pillar.icon.width}
                   height={pillar.icon.height}
                   className="h-11 w-auto sm:h-12"
