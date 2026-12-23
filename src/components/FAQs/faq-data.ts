@@ -17,7 +17,7 @@ export type FaqItem = {
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     id: "what-we-do",
-    question: "What does RankOrbit do?",
+    question: "What does Rank Orbit Dev do?",
     answer:
       "We design and build custom digital products, including websites, mobile apps, SaaS platforms, CRMs and internal tools, client portals, workflow automation, and AI-powered solutions. We help businesses turn ideas into software that fits how they work.",
     defaultOpen: true,

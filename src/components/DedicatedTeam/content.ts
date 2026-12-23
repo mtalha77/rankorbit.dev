@@ -7,7 +7,7 @@ import type { FaqItem } from "@/components/FAQs/faq-data";
 export const DEDICATED_HERO = {
   title: "Hire a Dedicated Development Team That Builds Like Your Own",
   subtitle:
-    "RankOrbit assembles senior engineers into a dedicated software development team that works in your tools, overlaps with your time zone, and owns your roadmap. You ship sooner, spend less than local hiring costs, and keep full control of the product.",
+    "Rank Orbit Dev assembles senior engineers into a dedicated software development team that works in your tools, overlaps with your time zone, and owns your roadmap. You ship sooner, spend less than local hiring costs, and keep full control of the product.",
   primaryCta: { label: "Book a Call", href: "/book" },
   secondaryCta: { label: "See Our Work", href: "/projects" },
 } as const;
@@ -221,7 +221,7 @@ export const DEDICATED_TEAM_STRUCTURE = {
   badge: "Team",
   title: "The Team",
   description:
-    "At RankOrbit, our team combines creativity and technical expertise to deliver exceptional design and development solutions. We work closely together to bring innovative ideas to life.",
+    "At Rank Orbit Dev, our team combines creativity and technical expertise to deliver exceptional design and development solutions. We work closely together to bring innovative ideas to life.",
   roles: [
     {
       title: "Tech Lead / Architect",

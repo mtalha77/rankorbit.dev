@@ -71,7 +71,7 @@ export const BRAND = {
    */
   sameAs: [
     "https://www.linkedin.com/company/rankorbitdev/",
-    "https://www.upwork.com/agencies/rankorbit/",
+    "https://www.upwork.com/agencies/rankorbitdev/",
     "https://www.facebook.com/rankorbitdev/",
     "https://www.instagram.com/rankorbit.dev/",
     "https://x.com/rankorbitdev",

@@ -310,7 +310,7 @@ export const reactDevelopmentContent: ServiceSubPageContent = {
     items: [],
   },
   whyChooseUs: {
-    badge: "Why RankOrbit",
+    badge: "Why Rank Orbit Dev",
     title: "Why work with our React team",
     description: "Experience, accountability, and flexibility in one partnership.",
     items: [

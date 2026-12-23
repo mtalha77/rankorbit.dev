@@ -18,14 +18,14 @@ export const ABOUT_PAGE = {
   whoWeAre: {
     heading: "Who we are",
     description:
-      "At RankOrbit, we build digital products that matter to the people who use them. Our designers, strategists, and engineers work as one team to create scalable solutions that help businesses move faster, work smarter, and grow with confidence.",
+      "At Rank Orbit Dev, we build digital products that matter to the people who use them. Our designers, strategists, and engineers work as one team to create scalable solutions that help businesses move faster, work smarter, and grow with confidence.",
   },
 
   storyline: {
     badge: "Story",
     title: "Our storyline",
     description:
-      "We began with a few product pods and grew into dedicated squads. Here is a quick look at how RankOrbit became the studio it is today.",
+      "We began with a few product pods and grew into dedicated squads. Here is a quick look at how Rank Orbit Dev became the studio it is today.",
     items: [
       {
         id: "2023",
@@ -34,7 +34,7 @@ export const ABOUT_PAGE = {
         description:
           "We were a small crew building real software for founders. The same people worked on a project from the first brief to production, and nothing was handed off to another agency.",
         imageSrc: INNOVATION_IMAGES.innovation,
-        imageAlt: "Early RankOrbit product collaboration",
+        imageAlt: "Early Rank Orbit Dev product collaboration",
       },
       {
         id: "2024",
@@ -61,14 +61,14 @@ export const ABOUT_PAGE = {
         description:
           "Our way of working hasn't changed. We join your team, take shared responsibility for results, and leave the code in your repo so the product can keep growing after launch.",
         imageSrc: INNOVATION_IMAGES.growth,
-        imageAlt: "Growing products with RankOrbit",
+        imageAlt: "Growing products with Rank Orbit Dev",
       },
     ],
   },
 
   team: {
     description:
-      "At RankOrbit, design and engineering skills sit side by side. We work as one close team, and that is how strong ideas turn into well-built products.",
+      "At Rank Orbit Dev, design and engineering skills sit side by side. We work as one close team, and that is how strong ideas turn into well-built products.",
   },
 
   featuredWork: {

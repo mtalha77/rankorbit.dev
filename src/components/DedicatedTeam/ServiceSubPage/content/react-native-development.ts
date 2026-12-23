@@ -316,7 +316,7 @@ export const reactNativeDevelopmentContent: ServiceSubPageContent = {
     items: [],
   },
   whyChooseUs: {
-    badge: "Why RankOrbit",
+    badge: "Why Rank Orbit Dev",
     title: "Why choose our React Native app development company",
     description: "Experience, accountability, and flexibility in one partnership.",
     items: [

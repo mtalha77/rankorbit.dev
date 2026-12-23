@@ -304,8 +304,8 @@ export const nextJsDevelopmentContent: ServiceSubPageContent = {
     items: [],
   },
   whyChooseUs: {
-    badge: "Why RankOrbit",
-    title: "Why teams choose RankOrbit as their Next.js development company",
+    badge: "Why Rank Orbit Dev",
+    title: "Why teams choose Rank Orbit Dev as their Next.js development company",
     description: "Framework expertise paired with commercial awareness.",
     items: [
       {

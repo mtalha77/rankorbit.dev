@@ -304,7 +304,7 @@ export const hireReactDevelopersContent: ServiceSubPageContent = {
     items: [],
   },
   whyChooseUs: {
-    badge: "Why RankOrbit",
+    badge: "Why Rank Orbit Dev",
     title: "Why companies hire dedicated React developers through us",
     description: "Experience, accountability, and flexibility in one partnership.",
     items: [
@@ -351,7 +351,7 @@ export const hireReactDevelopersContent: ServiceSubPageContent = {
         id: "react-hire-management",
         question: "Who manages the developers day to day?",
         answer:
-          "You do. Engineers follow your priorities, join your standups, and use your tools. RankOrbit assigns a delivery lead who monitors quality, handles administration, and steps in if anything needs escalating.",
+          "You do. Engineers follow your priorities, join your standups, and use your tools. Rank Orbit Dev assigns a delivery lead who monitors quality, handles administration, and steps in if anything needs escalating.",
       },
       {
         id: "react-hire-ip",

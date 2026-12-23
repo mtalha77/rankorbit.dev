@@ -322,7 +322,7 @@ export const pythonDevelopmentContent: ServiceSubPageContent = {
     items: [],
   },
   whyChooseUs: {
-    badge: "Why RankOrbit",
+    badge: "Why Rank Orbit Dev",
     title: "Why teams trust us as their Django development company",
     description: "Experience, accountability, and flexibility in one partnership.",
     items: [

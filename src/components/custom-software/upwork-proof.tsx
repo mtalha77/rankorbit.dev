@@ -6,7 +6,7 @@ import Image from "next/image";
  * - "Top 1% in the United States by revenue" is a third-party ranking (UpHunt, December 2026:
  *   #210 of 29,599 US agencies). It moves monthly, so re-check it and update the date here.
  */
-export const UPWORK_AGENCY_URL = "https://www.upwork.com/agencies/rankorbit/";
+export const UPWORK_AGENCY_URL = "https://www.upwork.com/agencies/rankorbitdev/";
 export const UPWORK_RANK_LINE = "Top 1% of Upwork agencies in the United States by revenue";
 export const UPWORK_RANK_SOURCE = "UpHunt ranking, December 2026";
 

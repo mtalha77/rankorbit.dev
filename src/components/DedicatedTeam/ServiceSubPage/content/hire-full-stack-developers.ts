@@ -312,7 +312,7 @@ export const hireFullStackDevelopersContent: ServiceSubPageContent = {
     items: [],
   },
   whyChooseUs: {
-    badge: "Why RankOrbit",
+    badge: "Why Rank Orbit Dev",
     title: "What sets our dedicated full-stack developers apart",
     description: "We combine technical depth with delivery discipline.",
     items: [

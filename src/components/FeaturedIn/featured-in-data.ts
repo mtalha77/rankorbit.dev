@@ -278,9 +278,9 @@ export const FEATURED_OUTLETS: readonly FeaturedOutlet[] = [
 ] as const;
 
 export const FEATURED_IN_BADGE = "Featured In";
-export const FEATURED_IN_HEADING = "Featured In";
+export const FEATURED_IN_HEADING = "Press Releases";
 export const FEATURED_IN_DESCRIPTION =
-  "We are featured in leading international publications covering technology and digital innovation.";
+  "Where the press release from our parent company, Rank Orbit, was published.";
 
 export function outletsForFilter(
   filter: FeaturedFilterId,

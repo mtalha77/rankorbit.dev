@@ -8,7 +8,7 @@ export const TEAM_HEADING_LEAD = "THE";
 export const TEAM_HEADING_ACCENT = "TEAM";
 
 export const TEAM_DESCRIPTION =
-  "At RankOrbit, our team combines creativity and technical expertise to deliver exceptional design and development solutions. We work closely together to bring innovative ideas to life.";
+  "At Rank Orbit Dev, our team combines creativity and technical expertise to deliver exceptional design and development solutions. We work closely together to bring innovative ideas to life.";
 
 export type TeamMember = {
   id: string;

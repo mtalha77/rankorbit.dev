@@ -50,7 +50,7 @@ export const MVP_PAGE = {
     badge: "Services",
     title: "MVP Development Services for Startups That Need Real Users, Fast",
     subtitle:
-      "RankOrbit is an MVP development company that works with founders across time zones. Senior engineers build a lean, working product and launch it within weeks.",
+      "Rank Orbit Dev is an MVP development company that works with founders across time zones. Senior engineers build a lean, working product and launch it within weeks.",
     primaryCta: { label: "Book a Call", href: "/book" },
     secondaryCta: { label: "See Our Work", href: "/projects" },
   },
@@ -413,7 +413,7 @@ export const MVP_PAGE = {
   testimonials: {
     badge: "Testimonials",
     title: "From Vision to Reality, Told by Our Clients",
-    description: "What founders say after launching with RankOrbit.",
+    description: "What founders say after launching with Rank Orbit Dev.",
     items: [],
   },
   whyUs: {
@@ -470,7 +470,7 @@ export const MVP_PAGE = {
           "Compare fixed-scope and team-based ways to work with us.",
       },
       {
-        label: "Contact RankOrbit",
+        label: "Contact Rank Orbit Dev",
         href: "/contact",
         description:
           "Tell us about your idea and get a practical recommendation.",

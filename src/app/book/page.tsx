@@ -6,7 +6,7 @@ import { HUBSPOT_BOOKING_FORM_URL } from "@/lib/scheduler";
 export const metadata: Metadata = {
   title: "Book a call | Rank Orbit Dev",
   description:
-    "Share a few details and pick a time to talk about your project with RankOrbit.",
+    "Share a few details and pick a time to talk about your project with Rank Orbit Dev.",
   alternates: canonical("/book"),
   robots: NOINDEX,
 };
