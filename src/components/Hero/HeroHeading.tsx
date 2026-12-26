@@ -16,20 +16,23 @@ const START_DELAY_MS = 320;
 
 /**
  * Figma Rank-Dev home hero headline + support copy.
- * Prefix is static; “Digital Products” types forward, holds, then backfolds — loop.
+ * Prefix is static; “Digital Products” holds, backfolds, then types forward — loop.
+ *
+ * The full headline is in the first paint (server HTML included). It used to
+ * start empty and type in after the scripts loaded, which made the largest
+ * text on the page appear seconds late on phones.
  */
 export function HeroHeading() {
   const reduceMotion = useReducedMotion();
-  const [typedAccent, setTypedAccent] = useState(reduceMotion ? ACCENT : "");
+  const [typedAccent, setTypedAccent] = useState(ACCENT);
 
   useEffect(() => {
-    if (reduceMotion) {
-      setTypedAccent(ACCENT);
-      return;
-    }
+    // Reduced motion: the full word is already shown, so nothing to animate.
+    if (reduceMotion) return;
 
-    let index = 0;
-    let deleting = false;
+    // Start from the full word: hold it, then delete and retype in a loop.
+    let index = ACCENT.length;
+    let deleting = true;
     let raf = 0;
     let elapsed = 0;
     let last = 0;
@@ -40,6 +43,7 @@ export function HeroHeading() {
       if (!started) {
         started = true;
         last = now;
+        pauseUntil = now + HOLD_FULL_MS;
       }
 
       const delta = now - last;
