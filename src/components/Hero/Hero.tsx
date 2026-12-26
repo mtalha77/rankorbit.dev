@@ -2,12 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { preload } from "react-dom";
 import { motion } from "framer-motion";
 import { HeroCtas } from "@/components/Hero/HeroCtas";
 import { HeroHeading } from "@/components/Hero/HeroHeading";
 import { HeroSocialProof } from "@/components/Hero/HeroSocialProof";
-import { HERO_VIDEO_SRC } from "@/lib/media";
+import { HERO_VIDEO_POSTER, HERO_VIDEO_SRC, HERO_VIDEO_SRC_MOBILE } from "@/lib/media";
 
 export function Hero() {
   const pathname = usePathname();
@@ -15,7 +14,6 @@ export function Hero() {
 
   useEffect(() => {
     if (pathname !== "/") return;
-    preload(HERO_VIDEO_SRC, { as: "video" });
     const el = heroVideoRef.current;
     if (!el) return;
 
@@ -59,14 +57,18 @@ export function Hero() {
             key={HERO_VIDEO_SRC}
             ref={heroVideoRef}
             className="absolute inset-0 h-full w-full object-contain object-center max-xl:object-contain xl:object-cover"
-            src={HERO_VIDEO_SRC}
+            poster={HERO_VIDEO_POSTER}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
             aria-hidden
-          />
+          >
+            {/* Phones get the same video at phone width; larger screens are unchanged. */}
+            <source src={HERO_VIDEO_SRC_MOBILE} media="(max-width: 767px)" type="video/mp4" />
+            <source src={HERO_VIDEO_SRC} type="video/mp4" />
+          </video>
           <div className="absolute inset-0 z-[2] bg-[#0a0a0a]/45" aria-hidden />
         </div>
       )}
