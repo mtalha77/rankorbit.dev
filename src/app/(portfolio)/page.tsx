@@ -16,7 +16,7 @@ import { Team } from "@/components/Team/Team";
 import { FeaturedIn } from "@/components/FeaturedIn/FeaturedIn";
 import { Testimonials } from "@/components/Testimonials/Testimonials";
 import { FAQs } from "@/components/FAQs/FAQs";
-import { HERO_VIDEO_SRC } from "@/lib/media";
+import { HERO_VIDEO_POSTER, HERO_VIDEO_POSTER_MOBILE } from "@/lib/media";
 import { preload } from "react-dom";
 
 export const metadata: Metadata = {
@@ -27,7 +27,14 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  preload(HERO_VIDEO_SRC, { as: "video" });
+  // Preload the hero's first frame (an image) at high priority. The video
+  // itself loads behind it, so the hero is visible without waiting for it.
+  preload(HERO_VIDEO_POSTER, {
+    as: "image",
+    fetchPriority: "high",
+    imageSrcSet: `${HERO_VIDEO_POSTER_MOBILE} 720w, ${HERO_VIDEO_POSTER} 1280w`,
+    imageSizes: "100vw",
+  });
 
   return (
     <>

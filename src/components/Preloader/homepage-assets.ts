@@ -5,16 +5,15 @@
  */
 
 import {
-  FIGMA_IMAGES,
-  HERO_VIDEO_SRC,
-  INDUSTRY_IMAGES,
-  INNOVATION_IMAGES,
   LOCAL_OPTIMIZED,
-  TEAM_IMAGES,
 } from "@/lib/media";
 
 export const PRELOADER_MIN_MS = 1400;
-export const PRELOADER_MAX_MS = 16000;
+/**
+ * Longest the loading screen may stay up. It used to be 16 s, which on a slow
+ * phone meant up to 16 s of loading screen before any content.
+ */
+export const PRELOADER_MAX_MS = 3000;
 
 /**
  * Homepage `/` images only — never assets from /projects, /hire-developers, etc.
@@ -25,30 +24,9 @@ export const PRELOADER_BLOCKING_IMAGES: readonly string[] = [
   LOCAL_OPTIMIZED.avatar2,
   LOCAL_OPTIMIZED.avatar4,
   LOCAL_OPTIMIZED.avatar6,
-  // Innovation
-  INNOVATION_IMAGES.innovation,
-  INNOVATION_IMAGES.technology,
-  INNOVATION_IMAGES.development,
-  INNOVATION_IMAGES.growth,
-  // Industries
-  INDUSTRY_IMAGES.healthcare,
-  INDUSTRY_IMAGES["real-estate"],
-  INDUSTRY_IMAGES.ecommerce,
-  INDUSTRY_IMAGES.education,
-  // Homepage Figma preview (3 featured cards)
-  FIGMA_IMAGES.meddox,
-  FIGMA_IMAGES.carl,
-  FIGMA_IMAGES.raale,
-  // Team
-  TEAM_IMAGES["muhammad-talha"],
-  TEAM_IMAGES["musa-raza"],
-  TEAM_IMAGES["abdullah-akhtar"],
-  TEAM_IMAGES["abdullah-sajjad"],
-  TEAM_IMAGES["ahsan-imam"],
-  TEAM_IMAGES["talha-arif"],
+  // Below-the-fold images (innovation, industries, Figma, team) no longer hold
+  // the loading screen: they load on their own as the visitor scrolls.
 ];
-
-export const PRELOADER_HERO_VIDEO = HERO_VIDEO_SRC;
 
 function preloadImage(src: string, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve) => {
@@ -66,40 +44,6 @@ function preloadImage(src: string, signal?: AbortSignal): Promise<void> {
     img.onerror = done;
     signal?.addEventListener("abort", done, { once: true });
     img.src = src;
-  });
-}
-
-function preloadVideo(
-  src: string,
-  readyEvent: "canplay" | "canplaythrough",
-  signal?: AbortSignal,
-): Promise<void> {
-  return new Promise((resolve) => {
-    if (signal?.aborted) {
-      resolve();
-      return;
-    }
-    const video = document.createElement("video");
-    video.preload = "auto";
-    video.muted = true;
-    video.playsInline = true;
-    video.setAttribute("playsinline", "");
-    video.setAttribute("muted", "");
-
-    let settled = false;
-    const done = () => {
-      if (settled) return;
-      settled = true;
-      video.removeEventListener(readyEvent, done);
-      video.removeEventListener("error", done);
-      resolve();
-    };
-
-    video.addEventListener(readyEvent, done, { once: true });
-    video.addEventListener("error", done, { once: true });
-    signal?.addEventListener("abort", done, { once: true });
-    video.src = src;
-    video.load();
   });
 }
 
@@ -142,6 +86,7 @@ function waitForShellHeroVideo(signal?: AbortSignal): Promise<void> {
       if (settled) return;
       settled = true;
       if (listening) {
+        listening.removeEventListener("loadeddata", finish);
         listening.removeEventListener("canplaythrough", finish);
         listening.removeEventListener("error", finish);
         listening = null;
@@ -163,20 +108,16 @@ function waitForShellHeroVideo(signal?: AbortSignal): Promise<void> {
       video.setAttribute("preload", "auto");
 
       if (
-        video.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA ||
+        video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA ||
         video.error != null
       ) {
         finish();
         return;
       }
 
+      video.addEventListener("loadeddata", finish, { once: true });
       video.addEventListener("canplaythrough", finish, { once: true });
       video.addEventListener("error", finish, { once: true });
-      try {
-        video.load();
-      } catch {
-        /* ignore */
-      }
     };
 
     const tick = () => {
@@ -217,11 +158,8 @@ export async function waitForHomepageReady({
   const imageWeight = 0.4;
   const tasks: { weight: number; run: () => Promise<void> }[] = [
     { weight: 0.08, run: () => waitForFonts(signal) },
-    {
-      weight: 0.2,
-      run: () => preloadVideo(PRELOADER_HERO_VIDEO, "canplaythrough", signal),
-    },
-    { weight: 0.32, run: () => waitForShellHeroVideo(signal) },
+    // Wait for the hero video's first frame only, not the whole download.
+    { weight: 0.52, run: () => waitForShellHeroVideo(signal) },
     ...PRELOADER_BLOCKING_IMAGES.map((src) => ({
       weight: imageWeight / PRELOADER_BLOCKING_IMAGES.length,
       run: () => preloadImage(src, signal),

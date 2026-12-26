@@ -31,6 +31,25 @@ export const HERO_VIDEO_SRC = vid(
   1600,
 );
 
+/** Same hero video at phone width, so phones download a much smaller file. */
+export const HERO_VIDEO_SRC_MOBILE = vid(
+  "https://res.cloudinary.com/dlctskgzf/video/upload/v1795194080/hero_viyohl.mp4",
+  720,
+);
+
+/**
+ * First frame of the hero video as an image. Shown while the video loads, so
+ * the hero paints at once instead of waiting for the video download.
+ */
+export const HERO_VIDEO_POSTER = withCloudinaryTransforms(
+  "https://res.cloudinary.com/dlctskgzf/video/upload/v1795194080/hero_viyohl.jpg",
+  "f_auto,q_auto,c_limit,w_1280,so_0",
+);
+export const HERO_VIDEO_POSTER_MOBILE = withCloudinaryTransforms(
+  "https://res.cloudinary.com/dlctskgzf/video/upload/v1795194080/hero_viyohl.jpg",
+  "f_auto,q_auto,c_limit,w_720,so_0",
+);
+
 export const SECOND_VIDEO_SRC = vid(
   "https://res.cloudinary.com/dlctskgzf/video/upload/v1795194974/2nd_video_kmqoqm.mp4",
   1280,
