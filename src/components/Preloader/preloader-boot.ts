@@ -4,7 +4,10 @@ export const PRELOADER_BOOT_SCRIPT = `(function(){
     var path = window.location.pathname;
     var isHome = path === "/" || path === "";
     if (!isHome) return;
-    if (localStorage.getItem("alux_preloader_seen_once") === "yes") {
+    // Phones skip the loading screen: it kept the page hidden for seconds on
+    // slow connections. Larger screens still get it on the first visit.
+    var isPhone = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
+    if (isPhone || localStorage.getItem("alux_preloader_seen_once") === "yes") {
       document.documentElement.classList.add("alux-preloader-seen");
     } else {
       document.documentElement.classList.add("alux-loader-lock", "alux-preloader-active");
