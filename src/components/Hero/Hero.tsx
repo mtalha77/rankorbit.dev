@@ -6,7 +6,12 @@ import { motion } from "framer-motion";
 import { HeroCtas } from "@/components/Hero/HeroCtas";
 import { HeroHeading } from "@/components/Hero/HeroHeading";
 import { HeroSocialProof } from "@/components/Hero/HeroSocialProof";
-import { HERO_VIDEO_POSTER, HERO_VIDEO_SRC, HERO_VIDEO_SRC_MOBILE } from "@/lib/media";
+import {
+  HERO_VIDEO_POSTER,
+  HERO_VIDEO_POSTER_MOBILE,
+  HERO_VIDEO_SRC,
+  HERO_VIDEO_SRC_MOBILE,
+} from "@/lib/media";
 
 export function Hero() {
   const pathname = usePathname();
@@ -53,6 +58,20 @@ export function Hero() {
       {/* Background video — home page only; asset + playback unchanged */}
       {pathname === "/" && (
         <div className="pointer-events-none absolute inset-y-0 left-1/2 z-0 h-full w-screen max-w-[100vw] min-w-full -translate-x-1/2 overflow-hidden bg-[#0a0a0a]">
+          {/* First frame of the video as a plain image, so the hero paints with the
+              page instead of waiting for the video file. The video sits on top and
+              covers it as soon as it can play; same frame, same position. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={HERO_VIDEO_POSTER}
+            srcSet={`${HERO_VIDEO_POSTER_MOBILE} 720w, ${HERO_VIDEO_POSTER} 1280w`}
+            sizes="100vw"
+            alt=""
+            aria-hidden
+            fetchPriority="high"
+            decoding="sync"
+            className="absolute inset-0 h-full w-full object-contain object-center max-xl:object-contain xl:object-cover"
+          />
           <video
             key={HERO_VIDEO_SRC}
             ref={heroVideoRef}
