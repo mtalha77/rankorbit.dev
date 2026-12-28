@@ -31,10 +31,31 @@ export function Hero() {
       void el.play().catch(() => {});
     };
 
-    tryPlay();
+    // The still frame under the video is already on screen, so the video file
+    // does not need to compete with the page for the connection. Larger
+    // screens start it straight away, as before. Phones start it once the
+    // page has finished loading.
+    let cancelled = false;
+    let timer: number | undefined;
+    const start = () => {
+      if (cancelled) return;
+      tryPlay();
+    };
+    const startAfterLoad = () => {
+      timer = window.setTimeout(start, 300);
+    };
+    const isPhone = window.matchMedia("(max-width: 767px)").matches;
+    if (!isPhone || document.readyState === "complete") {
+      start();
+    } else {
+      window.addEventListener("load", startAfterLoad, { once: true });
+    }
     el.addEventListener("loadeddata", tryPlay);
     el.addEventListener("canplay", tryPlay);
     return () => {
+      cancelled = true;
+      if (timer !== undefined) window.clearTimeout(timer);
+      window.removeEventListener("load", startAfterLoad);
       el.removeEventListener("loadeddata", tryPlay);
       el.removeEventListener("canplay", tryPlay);
     };
@@ -77,11 +98,10 @@ export function Hero() {
             ref={heroVideoRef}
             className="absolute inset-0 h-full w-full object-contain object-center max-xl:object-contain xl:object-cover"
             poster={HERO_VIDEO_POSTER}
-            autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             aria-hidden
           >
             {/* Phones get the same video at phone width; larger screens are unchanged. */}
