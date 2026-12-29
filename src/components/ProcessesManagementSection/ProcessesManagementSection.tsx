@@ -13,7 +13,7 @@ const SLIDES = [
     imageUrl: "/strategy%26plannig.png",
     line1: "Strategy",
     line2: "& Planning",
-    body: "You receive a written scope and a fixed quote, typically within three to five working days. Real numbers and a real timeline, not an hourly estimate that moves.",
+    body: "You receive a written scope and a fixed quote, typically within one to two weeks. Real numbers and a real timeline, not an hourly estimate that moves.",
   },
   {
     imageUrl: "/designansdbuild.png",

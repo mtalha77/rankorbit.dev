@@ -26,7 +26,7 @@ export const HOW_IT_WORKS_STEPS: readonly HowItWorksStep[] = [
     number: "01",
     title: "Discovery",
     description:
-      "A 45-minute deep-dive into your product, stack, and first-sprint goal. We leave with a one-page brief.",
+      "A 30-minute deep-dive into your product, stack, and first-sprint goal. We leave with a one-page brief.",
     placement: "top-left",
   },
   {

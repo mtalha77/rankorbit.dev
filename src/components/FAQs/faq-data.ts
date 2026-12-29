@@ -26,7 +26,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: "refine-idea",
     question: "Can you help refine an idea before development?",
     answer:
-      "Yes. We start with a 45-minute discovery session covering your product, stack, and first-sprint goal, and you leave with a one-page brief. We then build prototypes in Figma, so the flow, layout, and feel are validated before any code is written.",
+      "Yes. We start with a 30-minute discovery session covering your product, stack, and first-sprint goal, and you leave with a one-page brief. We then build prototypes in Figma, so the flow, layout, and feel are validated before any code is written.",
   },
   {
     id: "process",
