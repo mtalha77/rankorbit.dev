@@ -155,17 +155,18 @@ export function ServicesNavDropdown() {
             : "invisible pointer-events-none -translate-y-1 scale-[0.92] opacity-0",
         ].join(" ")}
       >
-        <div className="w-max rounded-xl border border-white/10 bg-[#0C1013]/98 px-2 py-3 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.75)] backdrop-blur-xl">
-          <div className="grid grid-cols-3 gap-x-3">
+        <div className="w-[min(58rem,calc(100vw-3rem))] overflow-hidden rounded-2xl border border-white/10 bg-[#0C1013]/98 shadow-[0_24px_48px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+          <div className="grid grid-cols-3 divide-x divide-white/[0.07] p-2">
             {SERVICE_MEGA_GROUPS.map((group) => (
-              <div key={group.title}>
-                <p className="px-3.5 pb-1.5 pt-1 font-sans text-[11px] font-medium uppercase tracking-widest text-[#05FF85]/80">
+              <div key={group.title} className="px-2 py-2">
+                <p className="flex items-center gap-2 px-3 pb-2.5 pt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#05FF85]">
+                  <span className="size-1.5 rounded-full bg-[#05FF85]" aria-hidden />
                   {group.title}
                 </p>
-                <ul className="flex flex-col">
+                <ul className="flex flex-col gap-0.5">
                   {group.items.map((item) => (
                     <SubserviceLink
-                      key={item.href}
+                      key={item.label}
                       item={item}
                       pathname={pathname}
                       onNavigate={closeMenu}
@@ -175,6 +176,24 @@ export function ServicesNavDropdown() {
               </div>
             ))}
           </div>
+          <Link
+            href="/scope"
+            onClick={closeMenu}
+            className="group/scope flex items-center justify-between gap-4 border-t border-white/[0.07] bg-white/[0.03] px-7 py-3.5 font-sans text-sm text-white/70 transition-colors hover:bg-[#05FF85]/10 hover:text-white"
+          >
+            <span>
+              Not sure which one fits?{" "}
+              <span className="font-medium text-white">
+                Sketch your scope and get a plan in minutes
+              </span>
+            </span>
+            <span
+              className="text-[#05FF85] transition-transform duration-300 group-hover/scope:translate-x-1"
+              aria-hidden
+            >
+              &rarr;
+            </span>
+          </Link>
         </div>
       </div>
     </div>
@@ -190,8 +209,7 @@ function SubserviceLink({
   pathname: string;
   onNavigate: () => void;
 }) {
-  const active =
-    pathname === item.href || pathname.startsWith(`${item.href}/`);
+  const active = pathname === item.href;
 
   return (
     <li>
@@ -200,11 +218,25 @@ function SubserviceLink({
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
         className={[
-          "block cursor-pointer whitespace-nowrap px-3.5 py-2.5 font-sans text-[15px] font-medium leading-none tracking-[-0.01em] transition-colors sm:text-base lg:text-[16.5px]",
-          active ? "text-white" : "text-white/70 hover:text-white",
+          "group/item block cursor-pointer rounded-xl px-3 py-2.5 transition-colors duration-200",
+          active ? "bg-white/[0.07]" : "hover:bg-white/[0.06]",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05FF85]/55",
         ].join(" ")}
       >
-        {item.label}
+        <span className="flex items-center gap-1.5 font-sans text-[15.5px] font-medium leading-tight tracking-[-0.01em] text-white">
+          {item.label}
+          <span
+            className="-translate-x-1 text-[#05FF85] opacity-0 transition-[opacity,transform] duration-200 group-hover/item:translate-x-0 group-hover/item:opacity-100"
+            aria-hidden
+          >
+            &rarr;
+          </span>
+        </span>
+        {item.description ? (
+          <span className="mt-1 block font-sans text-[13px] leading-snug text-white/55">
+            {item.description}
+          </span>
+        ) : null}
       </Link>
     </li>
   );

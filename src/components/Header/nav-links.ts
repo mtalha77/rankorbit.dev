@@ -6,6 +6,8 @@ export type NavLink = {
   label: string;
   href: string;
   external?: boolean;
+  /** One short line shown under the label in the Services menu. */
+  description?: string;
   /** Nested links (Services dropdown / Dedicated flyout). */
   children?: readonly NavLink[];
 };
@@ -33,29 +35,61 @@ export type ServiceMegaGroup = {
 
 export const SERVICE_MEGA_GROUPS: readonly ServiceMegaGroup[] = [
   {
-    title: "Build a product",
+    title: "Where are you now?",
     href: "/custom-software-development",
     items: [
-      { label: "MVP Development", href: "/mvp-development" },
-      { label: "Custom Software Development", href: "/custom-software-development" },
-      { label: "Vibe Code Rescue", href: "/vibe-code-rescue" },
+      {
+        label: "MVP Development",
+        href: "/mvp-development",
+        description: "A new idea to a first version, in 3 to 12 weeks",
+      },
+      {
+        label: "Custom Software Development",
+        href: "/custom-software-development",
+        description: "A full product or internal system for a running business",
+      },
+      {
+        label: "Vibe Code Rescue",
+        href: "/vibe-code-rescue",
+        description: "Fix or finish an app that is already built",
+      },
     ],
   },
   {
-    title: "Industries",
+    title: "Your industry",
     href: "/industries",
     items: [
-      { label: "Healthcare Software", href: "/industries/healthcare-software-development" },
-      { label: "Telehealth Apps", href: "/industries/telehealth-app-development" },
-      { label: "All Industries", href: "/industries" },
+      {
+        label: "Healthcare",
+        href: "/industries/healthcare-software-development",
+        description: "Patient platforms, records and billing",
+      },
+      {
+        label: "Telehealth",
+        href: "/industries/telehealth-app-development",
+        description: "Video visits, booking and prescriptions",
+      },
+      {
+        label: "All industries",
+        href: "/industries",
+        description: "Fintech, operations and more",
+      },
     ],
   },
   {
-    title: "Extend your team",
-    href: "/dedicated-development-team",
+    title: "How we work",
+    href: "/models",
     items: [
-      { label: "Dedicated Development Team", href: "/dedicated-development-team" },
-      { label: "Hire Developers", href: "/hire-developers" },
+      {
+        label: "Fixed-scope project",
+        href: "/models",
+        description: "A written scope and a fixed quote",
+      },
+      {
+        label: "Dedicated team",
+        href: "/dedicated-development-team",
+        description: "Engineers who join your team monthly",
+      },
     ],
   },
 ] as const;
