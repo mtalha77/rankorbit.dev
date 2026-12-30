@@ -10,7 +10,7 @@ const comparison = MVP_PAGE.comparison;
 const POINTS = [
   "Tests your riskiest assumption with real users",
   "One core journey, essential features only",
-  "Live in 6 to 12 weeks",
+  "Live in 3 to 12 weeks",
   "Budget tied to learning",
 ] as const;
 
