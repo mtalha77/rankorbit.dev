@@ -138,6 +138,16 @@ export const SEO_ROUTES: readonly SeoRoute[] = [
     primaryKeyword: "react native app development services",
   },
   {
+    path: "/ai-mvp-development",
+    segment: "service",
+    index: true,
+    inSitemap: true,
+    priority: 0.8,
+    changeFrequency: "monthly",
+    primaryKeyword: "ai mvp development",
+    summary: "AI MVP development: a first version of an AI product, tested on real cases, with answer logs, a human review step and a spending cap per user.",
+  },
+  {
     path: "/industries/healthcare-software-development",
     segment: "service",
     index: true,
