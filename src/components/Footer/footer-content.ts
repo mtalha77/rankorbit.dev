@@ -42,3 +42,15 @@ export const FOOTER_NAV_LINKS: FooterNavItem[] = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms & Conditions", href: "/terms" },
 ];
+
+/** Technology and hiring service pages, kept one click from every page. */
+export const FOOTER_SERVICE_LINKS: FooterNavItem[] = [
+  { label: "Dedicated Development Team", href: "/dedicated-development-team" },
+  { label: "Hire Full Stack Developers", href: "/hire-full-stack-developers" },
+  { label: "Hire React Developers", href: "/hire-react-developers" },
+  { label: "Next JS Development", href: "/next-js-development" },
+  { label: "React Development", href: "/react-development" },
+  { label: "Node JS Development", href: "/node-js-development" },
+  { label: "React Native Development", href: "/react-native-development" },
+  { label: "Python Development", href: "/python-development" },
+];

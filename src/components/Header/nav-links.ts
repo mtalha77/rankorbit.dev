@@ -21,19 +21,10 @@ export const DEDICATED_SUB_NAV_LINKS: readonly NavLink[] = [
   { label: "Python Development", href: "/python-development" },
 ] as const;
 
-export const SERVICE_NAV_LINKS: readonly NavLink[] = [
-  {
-    label: "Dedicated Development Team",
-    href: "/dedicated-development-team",
-    children: DEDICATED_SUB_NAV_LINKS,
-  },
-  {
-    label: "MVP Development",
-    href: "/mvp-development",
-  },
-] as const;
-
-/** Desktop Services hover panel — two headings only. */
+/**
+ * Services menu: three groups named by what the buyer wants.
+ * The stack pages in DEDICATED_SUB_NAV_LINKS stay live and are linked from the footer.
+ */
 export type ServiceMegaGroup = {
   title: string;
   href: string;
@@ -42,16 +33,37 @@ export type ServiceMegaGroup = {
 
 export const SERVICE_MEGA_GROUPS: readonly ServiceMegaGroup[] = [
   {
-    title: "Dedicated Development Team",
-    href: "/dedicated-development-team",
-    items: DEDICATED_SUB_NAV_LINKS,
+    title: "Build a product",
+    href: "/custom-software-development",
+    items: [
+      { label: "MVP Development", href: "/mvp-development" },
+      { label: "Custom Software Development", href: "/custom-software-development" },
+      { label: "Vibe Code Rescue", href: "/vibe-code-rescue" },
+    ],
   },
   {
-    title: "MVP Development",
-    href: "/mvp-development",
-    items: [],
+    title: "Industries",
+    href: "/industries",
+    items: [
+      { label: "Healthcare Software", href: "/industries/healthcare-software-development" },
+      { label: "Telehealth Apps", href: "/industries/telehealth-app-development" },
+      { label: "All Industries", href: "/industries" },
+    ],
+  },
+  {
+    title: "Extend your team",
+    href: "/dedicated-development-team",
+    items: [
+      { label: "Dedicated Development Team", href: "/dedicated-development-team" },
+      { label: "Hire Developers", href: "/hire-developers" },
+    ],
   },
 ] as const;
+
+/** Mobile drawer: the same three groups, each expandable. */
+export const SERVICE_NAV_LINKS: readonly NavLink[] = SERVICE_MEGA_GROUPS.map(
+  (group) => ({ label: group.title, href: group.href, children: group.items }),
+);
 
 /** Dedicated Team sub-service hrefs (exact slugs). */
 export const DEDICATED_SUB_NAV_HREFS = DEDICATED_SUB_NAV_LINKS.map(
@@ -59,15 +71,11 @@ export const DEDICATED_SUB_NAV_HREFS = DEDICATED_SUB_NAV_LINKS.map(
 );
 
 export function isServicePath(pathname: string): boolean {
-  if (
-    SERVICE_NAV_LINKS.some(
-      (link) => pathname === link.href || pathname.startsWith(`${link.href}/`),
-    )
-  ) {
-    return true;
-  }
-
-  return DEDICATED_SUB_NAV_HREFS.some(
+  const hrefs = [
+    ...SERVICE_MEGA_GROUPS.flatMap((group) => group.items.map((item) => item.href)),
+    ...DEDICATED_SUB_NAV_HREFS,
+  ];
+  return hrefs.some(
     (href) => pathname === href || pathname.startsWith(`${href}/`),
   );
 }

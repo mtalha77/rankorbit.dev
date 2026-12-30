@@ -11,19 +11,16 @@ import {
 
 /**
  * Desktop Services menu —
- * compact panel under the trigger; Dedicated hover opens a slim subservices flyout.
+ * one panel under the trigger with three groups of links.
  */
 export function ServicesNavDropdown() {
   const pathname = usePathname();
   const groupActive = isServicePath(pathname);
   const [open, setOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
-  const [subOpen, setSubOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const subCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuId = useId();
-  const subMenuId = useId();
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current) {
@@ -32,19 +29,10 @@ export function ServicesNavDropdown() {
     }
   };
 
-  const clearSubCloseTimer = () => {
-    if (subCloseTimerRef.current) {
-      clearTimeout(subCloseTimerRef.current);
-      subCloseTimerRef.current = null;
-    }
-  };
-
   const closeMenu = () => {
     clearCloseTimer();
-    clearSubCloseTimer();
     setPinned(false);
     setOpen(false);
-    setSubOpen(false);
   };
 
   const openMenu = () => {
@@ -57,18 +45,7 @@ export function ServicesNavDropdown() {
     clearCloseTimer();
     closeTimerRef.current = setTimeout(() => {
       setOpen(false);
-      setSubOpen(false);
     }, 140);
-  };
-
-  const openSub = () => {
-    clearSubCloseTimer();
-    setSubOpen(true);
-  };
-
-  const scheduleSubClose = () => {
-    clearSubCloseTimer();
-    subCloseTimerRef.current = setTimeout(() => setSubOpen(false), 120);
   };
 
   const togglePinned = () => {
@@ -108,19 +85,8 @@ export function ServicesNavDropdown() {
   useEffect(
     () => () => {
       clearCloseTimer();
-      clearSubCloseTimer();
     },
     [],
-  );
-
-  const dedicated = SERVICE_MEGA_GROUPS[0]!;
-  const mvp = SERVICE_MEGA_GROUPS[1]!;
-  const dedicatedActive =
-    pathname === dedicated.href || pathname.startsWith(`${dedicated.href}/`);
-  const mvpActive = pathname === mvp.href || pathname.startsWith(`${mvp.href}/`);
-  const dedicatedChildActive = dedicated.items.some(
-    (item) =>
-      pathname === item.href || pathname.startsWith(`${item.href}/`),
   );
 
   return (
@@ -189,104 +155,25 @@ export function ServicesNavDropdown() {
             : "invisible pointer-events-none -translate-y-1 scale-[0.92] opacity-0",
         ].join(" ")}
       >
-        <div className="relative">
-          <div className="w-max min-w-[15rem] max-w-[18rem] rounded-xl border border-white/10 bg-[#0C1013]/98 py-1.5 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.75)] backdrop-blur-xl">
-            <ul className="flex flex-col">
-              <li
-                className="group/dedicated"
-                onMouseEnter={openSub}
-                onMouseLeave={scheduleSubClose}
-                onFocus={openSub}
-              >
-                <div className="relative flex items-center">
-                  <Link
-                    href={dedicated.href}
-                    onClick={closeMenu}
-                    aria-current={dedicatedActive ? "page" : undefined}
-                    className={[
-                      "flex min-w-0 flex-1 cursor-pointer items-center px-3.5 py-2.5 font-sans text-[15px] font-medium leading-none tracking-[-0.01em] transition-colors sm:text-base lg:text-[16.5px]",
-                      dedicatedActive || dedicatedChildActive
-                        ? "text-white"
-                        : "text-white/85 hover:text-white",
-                    ].join(" ")}
-                  >
-                    Dedicated Development Team
-                  </Link>
-
-                  <button
-                    type="button"
-                    aria-expanded={subOpen}
-                    aria-controls={subMenuId}
-                    aria-label="Show Dedicated Team subservices"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      event.stopPropagation();
-                      setSubOpen((prev) => !prev);
-                    }}
-                    className="mr-2 flex size-6 shrink-0 cursor-pointer items-center justify-center text-white/50 transition-colors hover:text-white"
-                  >
-                    <svg
-                      viewBox="0 0 12 12"
-                      className={[
-                        "size-3 transition-transform duration-200 ease-out group-hover/dedicated:rotate-90",
-                        subOpen ? "rotate-90" : "",
-                      ].join(" ")}
-                      fill="none"
-                      aria-hidden
-                    >
-                      <path
-                        d="M4.25 2.5 7.75 6 4.25 9.5"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-                </div>
-              </li>
-
-              <li>
-                <Link
-                  href={mvp.href}
-                  onClick={closeMenu}
-                  aria-current={mvpActive ? "page" : undefined}
-                  className={[
-                    "block cursor-pointer px-3.5 py-2.5 font-sans text-[15px] font-medium leading-none tracking-[-0.01em] transition-colors sm:text-base lg:text-[16.5px]",
-                    mvpActive
-                      ? "text-white"
-                      : "text-white/85 hover:text-white",
-                  ].join(" ")}
-                >
-                  {mvp.title}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div
-            id={subMenuId}
-            role="navigation"
-            aria-label="Dedicated Team subservices"
-            onMouseEnter={openSub}
-            onMouseLeave={scheduleSubClose}
-            className={[
-              "absolute top-0 left-[calc(100%+0.35rem)] w-max min-w-[14rem] max-w-[17rem] rounded-xl border border-white/10 bg-[#101418]/98 py-1.5 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl origin-top-left transition-[opacity,visibility,transform] duration-300 ease-[cubic-bezier(0.2,0.9,0.25,1.15)]",
-              subOpen && open
-                ? "visible translate-x-0 scale-100 opacity-100"
-                : "invisible pointer-events-none -translate-x-1 scale-[0.92] opacity-0",
-            ].join(" ")}
-          >
-            <ul className="flex flex-col">
-              {dedicated.items.map((item) => (
-                <SubserviceLink
-                  key={item.href}
-                  item={item}
-                  pathname={pathname}
-                  onNavigate={closeMenu}
-                />
-              ))}
-            </ul>
+        <div className="w-max rounded-xl border border-white/10 bg-[#0C1013]/98 px-2 py-3 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.75)] backdrop-blur-xl">
+          <div className="grid grid-cols-3 gap-x-3">
+            {SERVICE_MEGA_GROUPS.map((group) => (
+              <div key={group.title}>
+                <p className="px-3.5 pb-1.5 pt-1 font-sans text-[11px] font-medium uppercase tracking-widest text-[#05FF85]/80">
+                  {group.title}
+                </p>
+                <ul className="flex flex-col">
+                  {group.items.map((item) => (
+                    <SubserviceLink
+                      key={item.href}
+                      item={item}
+                      pathname={pathname}
+                      onNavigate={closeMenu}
+                    />
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>
