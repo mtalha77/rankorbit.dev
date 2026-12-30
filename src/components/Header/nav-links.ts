@@ -6,6 +6,8 @@ export type NavLink = {
   label: string;
   href: string;
   external?: boolean;
+  /** One short line shown under the label in the Services menu. */
+  description?: string;
   /** Nested links (Services dropdown / Dedicated flyout). */
   children?: readonly NavLink[];
 };
@@ -21,19 +23,10 @@ export const DEDICATED_SUB_NAV_LINKS: readonly NavLink[] = [
   { label: "Python Development", href: "/python-development" },
 ] as const;
 
-export const SERVICE_NAV_LINKS: readonly NavLink[] = [
-  {
-    label: "Dedicated Development Team",
-    href: "/dedicated-development-team",
-    children: DEDICATED_SUB_NAV_LINKS,
-  },
-  {
-    label: "MVP Development",
-    href: "/mvp-development",
-  },
-] as const;
-
-/** Desktop Services hover panel — two headings only. */
+/**
+ * Services menu: three groups named by what the buyer wants.
+ * The stack pages in DEDICATED_SUB_NAV_LINKS stay live and are linked from the footer.
+ */
 export type ServiceMegaGroup = {
   title: string;
   href: string;
@@ -42,16 +35,69 @@ export type ServiceMegaGroup = {
 
 export const SERVICE_MEGA_GROUPS: readonly ServiceMegaGroup[] = [
   {
-    title: "Dedicated Development Team",
-    href: "/dedicated-development-team",
-    items: DEDICATED_SUB_NAV_LINKS,
+    title: "Where are you now?",
+    href: "/custom-software-development",
+    items: [
+      {
+        label: "MVP Development",
+        href: "/mvp-development",
+        description: "A new idea to a first version, in 3 to 12 weeks",
+      },
+      {
+        label: "Custom Software Development",
+        href: "/custom-software-development",
+        description: "A full product or internal system for a running business",
+      },
+      {
+        label: "Vibe Code Rescue",
+        href: "/vibe-code-rescue",
+        description: "Fix or finish an app that is already built",
+      },
+    ],
   },
   {
-    title: "MVP Development",
-    href: "/mvp-development",
-    items: [],
+    title: "Your industry",
+    href: "/industries",
+    items: [
+      {
+        label: "Healthcare",
+        href: "/industries/healthcare-software-development",
+        description: "Patient platforms, records and billing",
+      },
+      {
+        label: "Telehealth",
+        href: "/industries/telehealth-app-development",
+        description: "Video visits, booking and prescriptions",
+      },
+      {
+        label: "All industries",
+        href: "/industries",
+        description: "Fintech, operations and more",
+      },
+    ],
+  },
+  {
+    title: "How we work",
+    href: "/models",
+    items: [
+      {
+        label: "Fixed-scope project",
+        href: "/models",
+        description: "A written scope and a fixed quote",
+      },
+      {
+        label: "Dedicated team",
+        href: "/dedicated-development-team",
+        description: "Engineers who join your team monthly",
+      },
+    ],
   },
 ] as const;
+
+/** Mobile drawer: the same three groups, each expandable. */
+export const SERVICE_NAV_LINKS: readonly NavLink[] = SERVICE_MEGA_GROUPS.map(
+  (group) => ({ label: group.title, href: group.href, children: group.items }),
+);
 
 /** Dedicated Team sub-service hrefs (exact slugs). */
 export const DEDICATED_SUB_NAV_HREFS = DEDICATED_SUB_NAV_LINKS.map(
@@ -59,15 +105,11 @@ export const DEDICATED_SUB_NAV_HREFS = DEDICATED_SUB_NAV_LINKS.map(
 );
 
 export function isServicePath(pathname: string): boolean {
-  if (
-    SERVICE_NAV_LINKS.some(
-      (link) => pathname === link.href || pathname.startsWith(`${link.href}/`),
-    )
-  ) {
-    return true;
-  }
-
-  return DEDICATED_SUB_NAV_HREFS.some(
+  const hrefs = [
+    ...SERVICE_MEGA_GROUPS.flatMap((group) => group.items.map((item) => item.href)),
+    ...DEDICATED_SUB_NAV_HREFS,
+  ];
+  return hrefs.some(
     (href) => pathname === href || pathname.startsWith(`${href}/`),
   );
 }

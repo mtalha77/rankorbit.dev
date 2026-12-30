@@ -46,7 +46,7 @@ function MobileServiceChild({
   const active = isActivePath(pathname, child.href);
   const nested = child.children ?? [];
   const nestedActive = nested.some((item) => isActivePath(pathname, item.href));
-  const [nestedOpen, setNestedOpen] = useState(active || nestedActive);
+  const [nestedOpen, setNestedOpen] = useState(true);
 
   if (nested.length === 0) {
     return (
@@ -148,7 +148,16 @@ function MobileServiceChild({
                       ].join(" ")}
                       aria-hidden
                     />
-                    <span className="relative z-10">{item.label}</span>
+                    <span className="relative z-10 flex flex-col">
+                      <span>{item.label}</span>
+                      {item.description ? (
+                        <span
+                          className={`text-xs leading-snug ${itemActive ? "text-[#0C1013]/60" : "text-white/45"}`}
+                        >
+                          {item.description}
+                        </span>
+                      ) : null}
+                    </span>
                   </Link>
                 </li>
               );
