@@ -5,7 +5,7 @@ const faqs: FaqItem[] = [
     id: "mvp-how-long",
     question: "How long does MVP development take?",
     answer:
-      "Most MVPs go live in 6 to 12 weeks. One user type and no integration points to about six weeks. Payments, integrations, or role-based access push the schedule to eight to twelve weeks.",
+      "A single-workflow MVP with one user type goes live in 3 to 6 weeks. A multi-role MVP with payments, integrations, or role-based access takes 6 to 12 weeks.",
     defaultOpen: true,
   },
   {
@@ -323,7 +323,7 @@ export const MVP_PAGE = {
     points: [
       "Tests your riskiest assumption with real users",
       "One core journey, essential features only",
-      "Live in 6 to 12 weeks",
+      "Live in 3 to 12 weeks",
       "Budget tied to learning",
     ],
     rows: [
@@ -339,7 +339,7 @@ export const MVP_PAGE = {
       },
       {
         label: "Timeline",
-        mvp: "6 to 12 weeks to production",
+        mvp: "3 to 12 weeks to production",
         full: "6 to 12 months or more",
       },
       {

@@ -7,7 +7,7 @@ const ROWS = [
     engagement: "MVP Development",
     bestFor: "Proving an idea works before committing further budget",
     range: "$10K to $30K",
-    timeline: "3 to 6 weeks",
+    timeline: "3 to 12 weeks",
   },
   {
     engagement: "Full Product Development",
