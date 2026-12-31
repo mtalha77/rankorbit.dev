@@ -11,7 +11,7 @@ import {
 
 /**
  * Desktop Services menu —
- * one panel under the trigger with three groups of links.
+ * one panel under the trigger with groups of links; follows the light or dark theme.
  */
 export function ServicesNavDropdown() {
   const pathname = usePathname();
@@ -155,12 +155,12 @@ export function ServicesNavDropdown() {
             : "invisible pointer-events-none -translate-y-1 scale-[0.92] opacity-0",
         ].join(" ")}
       >
-        <div className="w-[min(58rem,calc(100vw-3rem))] overflow-hidden rounded-2xl border border-white/10 bg-[#0C1013]/98 shadow-[0_24px_48px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl">
-          <div className="grid grid-cols-4 divide-x divide-white/[0.07] p-2">
+        <div className="w-[min(58rem,calc(100vw-3rem))] overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_24px_48px_-18px_rgba(12,16,19,0.28)] dark:border-white/10 dark:bg-[#0C1013] dark:shadow-[0_24px_48px_-18px_rgba(0,0,0,0.8)]">
+          <div className="grid grid-cols-4 divide-x divide-zinc-200 p-2 dark:divide-white/[0.09]">
             {SERVICE_MEGA_GROUPS.map((group) => (
               <div key={group.title} className="px-2 py-2">
-                <p className="flex items-center gap-2 px-3 pb-2.5 pt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#05FF85]">
-                  <span className="size-1.5 rounded-full bg-[#05FF85]" aria-hidden />
+                <p className="flex items-center gap-2 px-3 pb-2.5 pt-1.5 font-sans text-xs font-bold uppercase tracking-[0.06em] whitespace-nowrap text-[#047A45] dark:text-[#05FF85]">
+                  <span className="size-1.5 shrink-0 rounded-full bg-[#049B56] dark:bg-[#05FF85]" aria-hidden />
                   {group.title}
                 </p>
                 <ul className="flex flex-col gap-0.5">
@@ -179,16 +179,16 @@ export function ServicesNavDropdown() {
           <Link
             href="/scope"
             onClick={closeMenu}
-            className="group/scope flex items-center justify-between gap-4 border-t border-white/[0.07] bg-white/[0.03] px-7 py-3.5 font-sans text-sm text-white/70 transition-colors hover:bg-[#05FF85]/10 hover:text-white"
+            className="group/scope flex items-center justify-between gap-4 border-t border-zinc-200 bg-zinc-50 px-7 py-3.5 font-sans text-[15px] text-zinc-700 transition-colors hover:bg-[#049B56]/10 hover:text-zinc-950 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-white/80 dark:hover:bg-[#05FF85]/10 dark:hover:text-white"
           >
             <span>
               Not sure which one fits?{" "}
-              <span className="font-medium text-white">
+              <span className="font-semibold text-zinc-950 dark:text-white">
                 Sketch your scope and get a plan in minutes
               </span>
             </span>
             <span
-              className="text-[#05FF85] transition-transform duration-300 group-hover/scope:translate-x-1"
+              className="text-[#049B56] transition-transform duration-300 group-hover/scope:translate-x-1 dark:text-[#05FF85]"
               aria-hidden
             >
               &rarr;
@@ -219,21 +219,23 @@ function SubserviceLink({
         aria-current={active ? "page" : undefined}
         className={[
           "group/item block cursor-pointer rounded-xl px-3 py-2.5 transition-colors duration-200",
-          active ? "bg-white/[0.07]" : "hover:bg-white/[0.06]",
+          active
+            ? "bg-zinc-100 dark:bg-white/[0.09]"
+            : "hover:bg-zinc-100 dark:hover:bg-white/[0.08]",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05FF85]/55",
         ].join(" ")}
       >
-        <span className="flex items-center gap-1.5 font-sans text-[15.5px] font-medium leading-tight tracking-[-0.01em] text-white">
+        <span className="flex items-center gap-1.5 font-sans text-base font-semibold leading-tight tracking-[-0.01em] text-zinc-950 dark:text-white">
           {item.label}
           <span
-            className="-translate-x-1 text-[#05FF85] opacity-0 transition-[opacity,transform] duration-200 group-hover/item:translate-x-0 group-hover/item:opacity-100"
+            className="-translate-x-1 text-[#049B56] opacity-0 dark:text-[#05FF85] transition-[opacity,transform] duration-200 group-hover/item:translate-x-0 group-hover/item:opacity-100"
             aria-hidden
           >
             &rarr;
           </span>
         </span>
         {item.description ? (
-          <span className="mt-1 block font-sans text-[13px] leading-snug text-white/55">
+          <span className="mt-1 block font-sans text-sm leading-snug text-zinc-600 dark:text-white/75">
             {item.description}
           </span>
         ) : null}
