@@ -1,4 +1,5 @@
 import type { ServiceSubPageContent, ServiceSubPageSlug } from "../types";
+import { aiMvpDevelopmentContent } from "./ai-mvp-development";
 import { healthcareSoftwareDevelopmentContent } from "./healthcare-software-development";
 import { hireFullStackDevelopersContent } from "./hire-full-stack-developers";
 import { hireReactDevelopersContent } from "./hire-react-developers";
@@ -22,6 +23,7 @@ export const SERVICE_SUBPAGE_CONTENT: Record<
   "python-development": pythonDevelopmentContent,
   "healthcare-software-development": healthcareSoftwareDevelopmentContent,
   "telehealth-app-development": telehealthAppDevelopmentContent,
+  "ai-mvp-development": aiMvpDevelopmentContent,
 };
 
 export const SERVICE_SUBPAGE_SLUGS = Object.keys(

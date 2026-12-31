@@ -390,6 +390,7 @@ export const SERVICE_PAGE_WORK: Record<string, string[]> = {
   "/industries/healthcare-software-development": ["teledental", "brello-health", "snatched", "caro-health", "araya"],
   "/industries": ["brello-health", "snatched", "teledental", "caro-health", "araya", "quatta"],
   "/mvp-development": ["araya", "task", "quatta", "alter-house"],
+  "/ai-mvp-development": ["task", "quatta"],
   "/dedicated-development-team": ["brello-health", "snatched", "araya"],
   "/hire-full-stack-developers": ["brello-health", "snatched", "araya"],
   "/react-development": ["teledental", "maverickmotors"],
