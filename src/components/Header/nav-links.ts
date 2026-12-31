@@ -24,7 +24,7 @@ export const DEDICATED_SUB_NAV_LINKS: readonly NavLink[] = [
 ] as const;
 
 /**
- * Services menu: three groups named by what the buyer wants.
+ * Services menu: four groups named by what the buyer wants.
  * The stack pages in DEDICATED_SUB_NAV_LINKS stay live and are linked from the footer.
  */
 export type ServiceMegaGroup = {
@@ -52,6 +52,17 @@ export const SERVICE_MEGA_GROUPS: readonly ServiceMegaGroup[] = [
         label: "Vibe Code Rescue",
         href: "/vibe-code-rescue",
         description: "Fix or finish an app that is already built",
+      },
+    ],
+  },
+  {
+    title: "What are you building?",
+    href: "/ai-mvp-development",
+    items: [
+      {
+        label: "AI Products",
+        href: "/ai-mvp-development",
+        description: "An AI product tested on real cases before launch",
       },
     ],
   },
@@ -94,7 +105,7 @@ export const SERVICE_MEGA_GROUPS: readonly ServiceMegaGroup[] = [
   },
 ] as const;
 
-/** Mobile drawer: the same three groups, each expandable. */
+/** Mobile drawer: the same groups, each expandable. */
 export const SERVICE_NAV_LINKS: readonly NavLink[] = SERVICE_MEGA_GROUPS.map(
   (group) => ({ label: group.title, href: group.href, children: group.items }),
 );
